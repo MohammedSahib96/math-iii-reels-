@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:12,419
+Exam classic: classify every critical point of f(x,y) = x^3 + y^3 - 3xy.
+
+2
+00:00:12,419 --> 00:00:20,699
+Rule: do NOT divide by x, or you'll lose the (0,0) critical point!
+
+3
+00:00:20,699 --> 00:00:29,570
+Set both partials to zero: f_x = 3x^2 - 3y = 0 and f_y = 3y^2 - 3x = 0.
+
+4
+00:00:29,570 --> 00:00:45,714
+Divide both by 3: y = x^2 and x = y^2. Substitute y = x^2 into x = y^2.
+
+5
+00:00:45,714 --> 00:00:58,629
+That gives x^4 - x = 0. Factor out x to get x(x^3 - 1) = 0.
+
+6
+00:00:58,629 --> 00:01:09,930
+Two real roots: x = 0 gives P1(0,0), and x = 1 gives P2(1,1)!
+
+7
+00:01:09,930 --> 00:01:24,018
+Compute the second partials: f_xx = 6x, f_yy = 6y, and f_xy = -3.
+
+8
+00:01:24,018 --> 00:01:34,584
+Plug into the Hessian discriminant: D = f_xx * f_yy - (f_xy)^2.
+
+9
+00:01:34,584 --> 00:01:45,150
+So D(x,y) = (6x)(6y) - (-3)^2 = 36xy - 9.
+
+10
+00:01:45,150 --> 00:02:02,771
+At P1(0,0): D = -9 < 0, so (0,0,0) is a Saddle Point!
+
+11
+00:02:02,771 --> 00:02:21,860
+At P2(1,1): D = 27 > 0 and f_xx = 6 > 0, so f(1,1) = -1 is a Local Minimum!

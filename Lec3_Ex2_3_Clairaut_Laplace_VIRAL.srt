@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:06,170
+Lecture 3: two guaranteed exam classics!
+
+2
+00:00:06,170 --> 00:00:11,655
+Verify Clairaut's Theorem f_xy = f_yx,
+
+3
+00:00:11,655 --> 00:00:17,140
+and prove Laplace's equation u_xx + u_yy = 0!
+
+4
+00:00:17,140 --> 00:00:25,726
+Start with f = x³y² + e^(2x) sin(y).
+
+5
+00:00:25,726 --> 00:00:33,358
+For f_x, hold y constant -> 3x²y² + 2e^(2x) sin(y).
+
+6
+00:00:33,358 --> 00:00:40,990
+For f_y, hold x constant -> 2x³y + e^(2x) cos(y).
+
+7
+00:00:40,990 --> 00:00:52,110
+Now compute mixed partials: differentiate f_x w.r.t. y.
+
+8
+00:00:52,110 --> 00:01:02,118
+Differentiate f_y w.r.t. x: both equal 6x²y + 2e^(2x) cos(y)!
+
+9
+00:01:02,118 --> 00:01:08,790
+Exact match — Clairaut's Theorem verified!
+
+10
+00:01:08,790 --> 00:01:18,852
+For u = e^x cos(y), u_xx = e^x cos(y).
+
+11
+00:01:18,852 --> 00:01:27,856
+Twice in y: cos -> -sin -> -cos, so u_yy = -e^x cos(y).
+
+12
+00:01:27,856 --> 00:01:35,270
+Add them together -> exact ZERO! Save this reel!

@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:14,975
+Use symmetry for r = 2(1 + cos θ): integrate 0 to π and double it!
+
+2
+00:00:14,975 --> 00:00:29,950
+Never forget the polar Jacobian r in dA = r dr dθ.
+
+3
+00:00:29,950 --> 00:00:48,065
+Inner r integral gives 2(1 + 2cos θ + cos^2 θ); multiply by outer 2 → 4.
+
+4
+00:00:48,065 --> 00:01:06,180
+Swap cos^2 θ = (1 + cos 2θ)/2 and combine 1 + 1/2 = 3/2!
+
+5
+00:01:06,180 --> 00:01:21,305
+Both sin π and sin 2π vanish at the limits 0 and π!
+
+6
+00:01:21,305 --> 00:01:36,430
+Final area: 4 × (3π/2) = 6π units^2. All 9 lectures conquered!

@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:05,497
+Welcome to Lecture 2, Example 2 — one of the best exam questions!
+
+2
+00:00:05,497 --> 00:00:10,994
+Find the Fourier series of f(x) = |x| over -π to π, with T = 2π.
+
+3
+00:00:10,994 --> 00:00:15,270
+Watch how even symmetry cuts this work right in half!
+
+4
+00:00:15,270 --> 00:00:22,718
+Plug in -x: |-x| = |x| = f(x), so the function is EVEN!
+
+5
+00:00:22,718 --> 00:00:29,753
+Every single sine term b_n is immediately zero!
+
+6
+00:00:29,753 --> 00:00:35,960
+And on the positive half [0, π], |x| is just plain +x.
+
+7
+00:00:35,960 --> 00:00:43,308
+Since it's even, a₀ = (1/π) times ∫ x dx from 0 to π.
+
+8
+00:00:43,308 --> 00:00:49,186
+Integrating x gives x²/2, which evaluates to π²/2.
+
+9
+00:00:49,186 --> 00:00:54,330
+Divide by π and boom: a₀ = π/2!
+
+10
+00:00:54,330 --> 00:01:04,590
+Use integration by parts: u = x, dv = cos(nx) dx.
+
+11
+00:01:04,590 --> 00:01:13,710
+Every sine term vanishes at both 0 and π!
+
+12
+00:01:13,710 --> 00:01:22,830
+At x = π minus x = 0, we get 2/(n²π) · [(-1)ⁿ − 1]!
+
+13
+00:01:22,830 --> 00:01:31,961
+Even n gives 1 − 1 = 0! Odd n gives −4/(n²π)!
+
+14
+00:01:31,961 --> 00:01:39,352
+Watch the cosine harmonics form the sharp V-shape |x|!
+
+15
+00:01:39,352 --> 00:01:44,570
+Because |x| is continuous, 1/n² converges super fast!

@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:11,645
+Before differentiating the square root, use this shortcut to cut the algebra in half!
+
+2
+00:00:11,645 --> 00:00:24,017
+Prove: x*f_x + y*f_y = 1 and Laplace's equation f_xx + f_yy = 0.
+
+3
+00:00:24,017 --> 00:00:36,390
+Pull 1/2 outside the natural log to rewrite ln(sqrt(x^2+y^2)) cleanly.
+
+4
+00:00:36,390 --> 00:00:53,951
+For f_x, treat y as constant. The 1/2 and 2 cancel to give x/(x^2+y^2).
+
+5
+00:00:53,951 --> 00:01:10,536
+Multiply the arctan denominator by x^2 to get -y/(x^2+y^2), so f_x = (x-y)/(x^2+y^2).
+
+6
+00:01:10,536 --> 00:01:25,170
+By the same step for y: f_y = y/(x^2+y^2) + x/(x^2+y^2) = (x+y)/(x^2+y^2).
+
+7
+00:01:25,170 --> 00:01:39,070
+Multiply f_x by x to get (x^2 - xy), and f_y by y to get (xy + y^2).
+
+8
+00:01:39,070 --> 00:01:50,190
+Combine over the shared denominator x^2+y^2 — -xy and +xy cancel straight out!
+
+9
+00:01:50,190 --> 00:01:59,920
+That leaves (x^2+y^2)/(x^2+y^2) = 1. First identity proven!
+
+10
+00:01:59,920 --> 00:02:22,785
+Apply the quotient rule to f_x: low d-high minus high d-low over low squared.
+
+11
+00:02:22,785 --> 00:02:33,673
+Expanding gives f_xx = (-x^2 + 2xy + y^2) / (x^2+y^2)^2.
+
+12
+00:02:33,673 --> 00:02:42,383
+For f_y, every term flips sign: f_yy = (x^2 - 2xy - y^2) / (x^2+y^2)^2.
+
+13
+00:02:42,383 --> 00:02:54,360
+Add them together: every single term cancels to zero. Laplace's equation verified!

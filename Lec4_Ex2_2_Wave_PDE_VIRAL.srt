@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:11,608
+The 1D wave equation u_tt = c^2 u_xx models strings, sound, and seismic waves.
+
+2
+00:00:11,608 --> 00:00:20,894
+Given u(x,t) = cosh(x-ct) + sinh(x+ct), let's prove it satisfies the PDE.
+
+3
+00:00:20,894 --> 00:00:29,020
+Hyperbolic derivative rules make this proof super fast!
+
+4
+00:00:29,020 --> 00:00:40,230
+Differentiate twice in x with t constant. Trap: d/du[cosh(u)] = +sinh(u), NOT minus!
+
+5
+00:00:40,230 --> 00:00:50,780
+First derivative: u_x = sinh(x-ct) + cosh(x+ct).
+
+6
+00:00:50,780 --> 00:01:01,990
+Second derivative flips back: u_xx = cosh(x-ct) + sinh(x+ct) = u itself!
+
+7
+00:01:01,990 --> 00:01:18,630
+Now differentiate in t: inner derivatives pull out -c and +c.
+
+8
+00:01:18,630 --> 00:01:30,516
+Differentiate again: (-c)(-c) gives +c^2, and (+c)(+c) gives +c^2!
+
+9
+00:01:30,516 --> 00:01:41,610
+Factor out c^2 and we get u_tt = c^2 * u.
+
+10
+00:01:41,610 --> 00:01:56,677
+Compare both sides: u_xx = u and u_tt = c^2*u, so u_tt = c^2*u_xx. Verified!
+
+11
+00:01:56,677 --> 00:02:13,000
+Golden exam takeaway: any g(x-ct) + h(x+ct) solves the 1D wave equation!

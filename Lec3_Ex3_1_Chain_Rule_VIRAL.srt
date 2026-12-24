@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:07,524
+Stop scrolling! This Chain Rule problem is an exam favorite.
+
+2
+00:00:07,524 --> 00:00:16,720
+z = x²y + 3xy⁴, x = sin(2t), y = cos(t) — find dz/dt at t = 0!
+
+3
+00:00:16,720 --> 00:00:25,270
+Always plug in t = 0 FIRST to turn trig into simple numbers!
+
+4
+00:00:25,270 --> 00:00:33,820
+x(0) = sin(0) = 0 and y(0) = cos(0) = 1.
+
+5
+00:00:33,820 --> 00:00:45,686
+z_x = 2xy + 3y⁴ -> at (0, 1), that gives 0 + 3 = 3!
+
+6
+00:00:45,686 --> 00:00:56,640
+z_y = x² + 12xy³ -> at (0, 1), boom, zero!
+
+7
+00:00:56,640 --> 00:01:06,437
+dx/dt = 2 cos(2t) -> at t = 0, that equals 2!
+
+8
+00:01:06,437 --> 00:01:15,480
+dy/dt = -sin(t) -> at t = 0, that equals 0!
+
+9
+00:01:15,480 --> 00:01:26,175
+Multiply down each branch: (3)(2) + (0)(0) = 6!
+
+10
+00:01:26,175 --> 00:01:36,870
+Plug in t₀ first to crush Chain Rule exams in seconds!

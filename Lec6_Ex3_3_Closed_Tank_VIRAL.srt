@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:15,822
+Unlike Lec 5's open tank, a closed 6-face tank has 2 bases: S = 2xy + 2xz + 2yz.
+
+2
+00:00:15,822 --> 00:00:29,300
+Substitute z = 216/(xy) to get S(x,y) = 2xy + 432/y + 432/x.
+
+3
+00:00:29,300 --> 00:00:45,960
+Set S_x = 0 and S_y = 0: by symmetry x = y, so 2x^3 = 432.
+
+4
+00:00:45,960 --> 00:01:02,620
+Divide by 2: x^3 = 216, giving a 6 m × 6 m × 6 m cube!
+
+5
+00:01:02,620 --> 00:01:19,156
+Hessian check: D = (4)(4) - 2^2 = 12 > 0 with S_xx = 4 > 0 — Minimum!
+
+6
+00:01:19,156 --> 00:01:34,420
+Total area of all 6 faces: 6 × 36 = 216 m^2. Verified!

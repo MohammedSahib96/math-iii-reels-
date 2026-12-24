@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:12,020
+Four critical points in one exam classic: f = x^3 + 3xy^2 - 15x - 12y.
+
+2
+00:00:12,020 --> 00:00:21,035
+Set f_x = 0 and divide by 3 to get x^2 + y^2 = 5.
+
+3
+00:00:21,035 --> 00:00:30,050
+Set f_y = 0 and divide by 6 to get xy = 2.
+
+4
+00:00:30,050 --> 00:00:43,002
+Isolate y = 2/x and plug into x^2 + y^2 = 5 to get x^2 + 4/x^2 = 5.
+
+5
+00:00:43,002 --> 00:00:53,364
+Multiply by x^2 and factor: (x^2 - 1)(x^2 - 4) = 0.
+
+6
+00:00:53,364 --> 00:01:02,430
+Pair each x = ±1, ±2 with y = 2/x: (1,2), (-1,-2), (2,1), (-2,-1)!
+
+7
+00:01:02,430 --> 00:01:21,402
+Compute Hessian: D = 36(x^2 - y^2) using f_xx = f_yy = 6x, f_xy = 6y.
+
+8
+00:01:21,402 --> 00:01:36,580
+(1,2) and (-1,-2) have D = -108 < 0: Saddles with f = -26 and +26.
+
+9
+00:01:36,580 --> 00:01:49,860
+(2,1) has D = +108, f_xx = 12: Min (-28). (-2,-1) has f_xx = -12: Max (+28)!

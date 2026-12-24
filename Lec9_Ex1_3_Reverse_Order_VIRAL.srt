@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:13,165
+e^(x^2) has NO elementary antiderivative in x — reverse the order!
+
+2
+00:00:13,165 --> 00:00:26,330
+Original bounds: triangle bounded by x = y, x = 1, and y = 0.
+
+3
+00:00:26,330 --> 00:00:43,303
+Re-slice vertically: y runs from 0 to x, while x runs from 0 to 1.
+
+4
+00:00:43,303 --> 00:00:58,970
+Inner dy integral gives x * e^(x^2) — ready for u-substitution!
+
+5
+00:00:58,970 --> 00:01:13,930
+Let u = x^2, so x dx = (1/2) du. Antiderivative: (1/2) e^(x^2).
+
+6
+00:01:13,930 --> 00:01:27,740
+Evaluate 0 to 1: (1/2)(e - 1) = (e - 1)/2!

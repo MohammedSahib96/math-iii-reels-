@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:07,840
+Lecture 2, Example 3: Half-Range Sine Series of f(x) = 2 on [0, π].
+
+2
+00:00:07,840 --> 00:00:15,680
+Extending oddly sets both a₀ = 0 and a_n = 0 immediately!
+
+3
+00:00:15,680 --> 00:00:24,345
+Use b_n = (2/π) ∫ 2 sin(nx) dx from 0 to π.
+
+4
+00:00:24,345 --> 00:00:33,010
+Multiply 2 × 2 to pull 4/π cleanly outside the integral!
+
+5
+00:00:33,010 --> 00:00:42,816
+Integrate sin(nx) to get −cos(nx)/n from 0 to π.
+
+6
+00:00:42,816 --> 00:00:54,800
+Distribute the minus sign -> (4 / nπ)[1 − (-1)ⁿ]!
+
+7
+00:00:54,800 --> 00:01:04,268
+Even n vanishes! Odd n gives 4 × 2 = 8/(nπ)!
+
+8
+00:01:04,268 --> 00:01:15,840
+Watch the sine harmonics flatten right onto f(x) = 2!

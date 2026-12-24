@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:16,548
+Golden rule: normalize the direction vector BEFORE dotting with the gradient!
+
+2
+00:00:16,548 --> 00:00:41,370
+Compute f_x, f_y, and f_z for f = x^2 e^(2y) cos(z) + z ln(x).
+
+3
+00:00:41,370 --> 00:00:53,574
+At (1,0,0): e^0 = 1, cos 0 = 1, sin 0 = 0, and ln 1 = 0.
+
+4
+00:00:53,574 --> 00:01:04,840
+So the gradient vector is ∇f(1, 0, 0) = <2, 2, 0>.
+
+5
+00:01:04,840 --> 00:01:19,315
+Normalize v = <2, -1, 2>: magnitude is 3, so u_hat = <2/3, -1/3, 2/3>.
+
+6
+00:01:19,315 --> 00:01:33,790
+Dot with <2, 2, 0>: 4/3 - 2/3 + 0 = 2/3! Done!
