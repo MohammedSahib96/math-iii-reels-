@@ -795,6 +795,7 @@
         "title": "Example 1 — Piecewise Step Periodic Function (P5–P6)",
         "problem": "Find $T$, $\\omega_0$, and the Fourier series of $f(x) = -3$ for $-5 < x < 0$, and $f(x) = 3$ for $0 < x < 5$ ($T = 10$).",
         "steps": [
+          "<strong>Start by reading the picture/interval:</strong> A Fourier series turns a repeating wave into a sum of smooth sines and cosines. First, find the total repeat length $T$, half-period $L$, and frequency $\\omega_0$.",
           "Identify the period parameters: The function is defined over $-5 < x < 5$, so the full period is $T = 5 - (-5) = 10$, the half-period is $L = \\frac{T}{2} = 5$, and the fundamental angular frequency is $\\omega_0 = \\frac{2\\pi}{T} = \\frac{\\pi}{5}$.",
           "Set up the DC (average) component $a_0$ by splitting the integral at $x = 0$: $$a_0 = \\frac{1}{T}\\int_{-L}^{L} f(x)\\,dx = \\frac{1}{10}\\left[\\int_{-5}^{0}(-3)\\,dx + \\int_{0}^{5} 3\\,dx\\right]$$",
           "Evaluate both definite integrals for $a_0$: $$a_0 = \\frac{1}{10}\\left([-3x]_{-5}^{0} + [3x]_{0}^{5}\\right) = \\frac{1}{10}\\Big[(0 - 15) + (15 - 0)\\Big] = \\frac{1}{10}(0) = 0$$",
@@ -804,7 +805,8 @@
           "Set up and integrate the sine coefficient $b_n$ using $\\int \\sin(kx)\\,dx = -\\frac{1}{k}\\cos(kx)$: $$b_n = \\frac{1}{5}\\left[\\frac{15}{n\\pi}\\cos\\!\\left(\\frac{n\\pi x}{5}\\right)\\right]_{-5}^{0} + \\frac{1}{5}\\left[-\\frac{15}{n\\pi}\\cos\\!\\left(\\frac{n\\pi x}{5}\\right)\\right]_{0}^{5}$$",
           "Cancel the factor of $5$ and plug in the limits (using $\\cos(0)=1$ and $\\cos(-n\\pi)=\\cos(n\\pi)$): $$b_n = \\frac{3}{n\\pi}\\Big[(1 - \\cos(n\\pi)) + (-\\cos(n\\pi) + 1)\\Big] = \\frac{6}{n\\pi}\\big[1 - \\cos(n\\pi)\\big]$$",
           "Evaluate for even and odd $n$ using $\\cos(n\\pi) = (-1)^n$: If $n$ is even, $1 - 1 = 0 \\Rightarrow b_n = 0$. If $n$ is odd, $1 - (-1) = 2 \\Rightarrow b_n = \\frac{12}{n\\pi}$.",
-          "Substitute $n = 1, 3, 5, \\dots$ into $f(x) = \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{5}\\right)$ and factor out $\\frac{12}{\\pi}$ to write the final Fourier series."
+          "Substitute $n = 1, 3, 5, \\dots$ into $f(x) = \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{5}\\right)$ and factor out $\\frac{12}{\\pi}$ to write the final Fourier series.",
+          "<strong>Quick check:</strong> At $x=0$ the function jumps from $-3$ to $+3$, and our series gives $\\sin(0)=0$ (the exact midpoint of the jump!)."
         ],
         "result": "$$f(x) = \\frac{12}{\\pi}\\left(\\sin\\frac{\\pi x}{5} + \\frac{1}{3}\\sin\\frac{3\\pi x}{5} + \\frac{1}{5}\\sin\\frac{5\\pi x}{5} + \\cdots\\right)$$",
         "tip": "Related problem tip: Whenever $f(x)$ is a pure step flipping from $-A$ to $+A$ on $[-L, L]$, $a_0 = 0$, $a_n = 0$, and $b_n = \\frac{4A}{n\\pi}$ for odd $n$ (here $A = 3 \\Rightarrow \\frac{12}{n\\pi}$!)."
@@ -813,6 +815,7 @@
         "title": "Example 2 — Symmetric Square Wave (P7–P8)",
         "problem": "Find the Fourier series of $f(x) = -k$ for $-\\pi < x < 0$, and $f(x) = k$ for $0 < x < \\pi$ ($T = 2\\pi$).",
         "steps": [
+          "<strong>Start with the big picture:</strong> Every square wave flips symmetrically between $-k$ and $+k$. Whenever a wave is odd, you can skip half the work right away!",
           "Identify the period parameters: Over $-\\pi < x < \\pi$, the full period is $T = \\pi - (-\\pi) = 2\\pi$, half-period is $L = \\pi$, and angular frequency is $\\omega_0 = \\frac{2\\pi}{T} = 1$.",
           "Check parity to save work: $f(-x) = -f(x)$ (symmetric flip from $-k$ to $+k$), so $f(x)$ is an odd function.",
           "Verify $a_0 = 0$: $$a_0 = \\frac{1}{2\\pi}\\left[\\int_{-\\pi}^{0}(-k)\\,dx + \\int_{0}^{\\pi} k\\,dx\\right] = \\frac{1}{2\\pi}(-k\\pi + k\\pi) = 0$$",
@@ -820,7 +823,8 @@
           "Compute $b_n$ using symmetry: $f(x)\\sin(nx)$ is $(\\text{odd})\\times(\\text{odd}) = \\text{even}$, so double the integral over $[0,\\pi]$: $$b_n = \\frac{2}{\\pi}\\int_{0}^{\\pi} k\\sin(nx)\\,dx = \\frac{2k}{\\pi}\\left[-\\frac{\\cos(nx)}{n}\\right]_{0}^{\\pi}$$",
           "Substitute the limits $x=\\pi$ and $x=0$: $$b_n = \\frac{2k}{n\\pi}\\big[-\\cos(n\\pi) - (-1)\\big] = \\frac{2k}{n\\pi}\\big[1 - (-1)^n\\big]$$",
           "Test even vs. odd integers: For even $n$, $1-1=0 \\Rightarrow b_n=0$. For odd $n$, $1-(-1)=2 \\Rightarrow b_n = \\frac{4k}{n\\pi}$.",
-          "Substitute $n = 1, 3, 5, 7, \\dots$ into $\\sum b_n \\sin(nx)$ and factor out $\\frac{4k}{\\pi}$."
+          "Substitute $n = 1, 3, 5, 7, \\dots$ into $\\sum b_n \\sin(nx)$ and factor out $\\frac{4k}{\\pi}$.",
+          "<strong>Quick check:</strong> Plugging $x = \\frac{\\pi}{2}$ gives $\\frac{4k}{\\pi}(1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + \\cdots) = \\frac{4k}{\\pi}\\cdot\\frac{\\pi}{4} = k$, which matches $f(\\frac{\\pi}{2}) = k$!"
         ],
         "result": "$$f(x) = \\frac{4k}{\\pi}\\left(\\sin x + \\frac{1}{3}\\sin 3x + \\frac{1}{5}\\sin 5x + \\frac{1}{7}\\sin 7x + \\cdots\\right)$$",
         "tip": "Test this live in the Interactive Fourier Lab! Notice the sharp corners produce the classic Gibbs overshoot."
@@ -829,6 +833,7 @@
         "title": "Example 3 — Periodic Quadratic Function $f(x) = x^2$ (P9–P10)",
         "problem": "Find the Fourier series of $f(x) = x^2$ over $0 < x < 2\\pi$ with period $T = 2\\pi$.",
         "steps": [
+          "<strong>Remember why $a_0$ is first:</strong> Think of $a_0$ as the vertical shift (average height) of the parabola $x^2$ over $[0, 2\\pi]$ before adding any waves.",
           "Identify parameters: The interval is $0 < x < 2\\pi$, so $T = 2\\pi$, $L = \\pi$, and $\\omega_0 = \\frac{2\\pi}{2\\pi} = 1$.",
           "Compute the DC term $a_0$: $$a_0 = \\frac{1}{2\\pi}\\int_{0}^{2\\pi} x^2\\,dx = \\frac{1}{2\\pi}\\left[\\frac{x^3}{3}\\right]_{0}^{2\\pi} = \\frac{1}{2\\pi}\\cdot\\frac{8\\pi^3}{3} = \\frac{4\\pi^2}{3}$$",
           "Set up $a_n = \\frac{1}{\\pi}\\int_{0}^{2\\pi} x^2\\cos(nx)\\,dx$ and perform tabular integration by parts (derivatives of $u$: $x^2 \\to 2x \\to 2 \\to 0$; integrals of $dv$: $\\cos(nx) \\to \\frac{\\sin(nx)}{n} \\to -\\frac{\\cos(nx)}{n^2} \\to -\\frac{\\sin(nx)}{n^3}$).",
@@ -837,7 +842,8 @@
           "Set up $b_n = \\frac{1}{\\pi}\\int_{0}^{2\\pi} x^2\\sin(nx)\\,dx$ and apply tabular integration by parts (derivatives: $x^2 \\to 2x \\to 2 \\to 0$; integrals: $\\sin(nx) \\to -\\frac{\\cos(nx)}{n} \\to -\\frac{\\sin(nx)}{n^2} \\to \\frac{\\cos(nx)}{n^3}$).",
           "Assemble the antiderivative with alternating signs $(+,-,+)$: $$b_n = \\frac{1}{\\pi}\\left[-\\frac{x^2\\cos(nx)}{n} + \\frac{2x\\sin(nx)}{n^2} + \\frac{2\\cos(nx)}{n^3}\\right]_{0}^{2\\pi}$$",
           "Evaluate $b_n$ at $x=2\\pi$ and $x=0$: Both sine terms are $0$, and $\\frac{2\\cos(2n\\pi)}{n^3} - \\frac{2\\cos(0)}{n^3} = \\frac{2}{n^3}-\\frac{2}{n^3} = 0$. Only the first term remains: $$b_n = \\frac{1}{\\pi}\\left(-\\frac{(2\\pi)^2(1)}{n} - 0\\right) = -\\frac{4\\pi^2}{\\pi n} = -\\frac{4\\pi}{n}$$",
-          "Combine $a_0$, $a_n$, and $b_n$ into $f(x) = a_0 + \\sum_{n=1}^{\\infty}[a_n\\cos(nx) + b_n\\sin(nx)]$."
+          "Combine $a_0$, $a_n$, and $b_n$ into $f(x) = a_0 + \\sum_{n=1}^{\\infty}[a_n\\cos(nx) + b_n\\sin(nx)]$.",
+          "<strong>Watch the limits trap:</strong> Because the interval is $[0, 2\\pi]$ (not $[-\\pi,\\pi]$), $\\cos(2n\\pi) = +1$ always — there is no $(-1)^n$ sign change!"
         ],
         "result": "$$f(x) = \\frac{4\\pi^2}{3} + 4\\sum_{n=1}^{\\infty}\\frac{\\cos(nx)}{n^2} - 4\\pi\\sum_{n=1}^{\\infty}\\frac{\\sin(nx)}{n}$$",
         "tip": "Check the integration limits carefully: on $[0, 2\\pi]$, $\\cos(2n\\pi) = +1$ so no $(-1)^n$ sign alternates!"
@@ -846,13 +852,15 @@
         "title": "Example 4 — Sawtooth Wave / Linear Ramp f(x) = x (P10–P11)",
         "problem": "Find the Fourier series of $f(x) = x$ over $-\\pi < x < \\pi$ with period $T = 2\\pi$.",
         "steps": [
+          "<strong>Use symmetry first!</strong> Since $f(x)=x$ is a straight diagonal line through the origin, its positive and negative halves cancel out completely, so $a_0=0$ and $a_n=0$.",
           "Identify parameters: The interval is $-\\pi < x < \\pi$, so $T = 2\\pi$, $L = \\pi$, and $\\omega_0 = 1$.",
           "Check parity first: $f(-x) = -x = -f(x)$ is strictly odd on the symmetric interval $[-\\pi,\\pi]$, so $a_0 = 0$ and $a_n = 0$ immediately.",
           "Set up $b_n$ using evenness of $x\\sin(nx)$: $$b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x\\sin(nx)\\,dx = \\frac{2}{\\pi}\\int_{0}^{\\pi} x\\sin(nx)\\,dx$$",
           "Apply integration by parts with $u = x,\\; dv = \\sin(nx)\\,dx \\implies du = dx,\\; v = -\\frac{\\cos(nx)}{n}$: $$b_n = \\frac{2}{\\pi}\\left(\\left[-\\frac{x\\cos(nx)}{n}\\right]_{0}^{\\pi} + \\frac{1}{n}\\int_{0}^{\\pi}\\cos(nx)\\,dx\\right)$$",
           "Integrate the remaining cosine term: $$b_n = \\frac{2}{\\pi}\\left[-\\frac{x\\cos(nx)}{n} + \\frac{\\sin(nx)}{n^2}\\right]_{0}^{\\pi}$$",
           "Evaluate upper minus lower limits using $\\sin(n\\pi)=\\sin(0)=0$ and $\\cos(n\\pi)=(-1)^n$: $$b_n = \\frac{2}{\\pi}\\left(-\\frac{\\pi(-1)^n}{n} - 0\\right) = -\\frac{2(-1)^n}{n} = \\frac{2(-1)^{n+1}}{n}$$",
-          "Compute the first four coefficients ($n=1,2,3,4$): $b_1 = +2,\\; b_2 = -1,\\; b_3 = +\\frac{2}{3},\\; b_4 = -\\frac{1}{2}$, then factor out $2$."
+          "Compute the first four coefficients ($n=1,2,3,4$): $b_1 = +2,\\; b_2 = -1,\\; b_3 = +\\frac{2}{3},\\; b_4 = -\\frac{1}{2}$, then factor out $2$.",
+          "<strong>Quick check:</strong> Notice the signs alternate ($+, -, +, -$) starting positive for $n=1$."
         ],
         "result": "$$f(x) = 2\\left(\\sin x - \\frac{1}{2}\\sin 2x + \\frac{1}{3}\\sin 3x - \\frac{1}{4}\\sin 4x + \\cdots\\right)$$",
         "tip": "Memorize the alternating sign: (−1)^(n+1) starts positive (+1 for n=1, −1/2 for n=2, +1/3 for n=3)."
@@ -918,10 +926,12 @@
         "title": "Example 1 — Parity Classification Practice (P24)",
         "problem": "Classify (1) $x\\sin(x)$, (2) $\\frac{\\cos(x)}{x}$, (3) $x + x^2$ as even, odd, or neither.",
         "steps": [
+          "<strong>Simple memory trick:</strong> Think of <em>Even</em> as a mirror across the $y$-axis (like $x^2$ or $\\cos x$), and <em>Odd</em> as rotating $180^\\circ$ around the origin (like $x$ or $\\sin x$). Always replace every $x$ with $(-x)$ and simplify carefully!",
           "Recall the parity tests: A function is Even if $f(-x) = f(x)$, Odd if $f(-x) = -f(x)$, and Neither otherwise. Also remember $\\sin(-x) = -\\sin(x)$ and $\\cos(-x) = \\cos(x)$.",
           "Part (1) — Test $f(x) = x\\sin(x)$: Substitute $-x$ for $x$: $$f(-x) = (-x)\\sin(-x) = (-x)\\big(-\\sin(x)\\big) = +x\\sin(x) = f(x)$$ Since $f(-x) = f(x)$, it is Even.",
           "Part (2) — Test $f(x) = \\frac{\\cos(x)}{x}$: Substitute $-x$ for $x$: $$f(-x) = \\frac{\\cos(-x)}{-x} = \\frac{\\cos(x)}{-x} = -\\frac{\\cos(x)}{x} = -f(x)$$ Since $f(-x) = -f(x)$, it is Odd.",
-          "Part (3) — Test $f(x) = x + x^2$: Substitute $-x$ for $x$: $$f(-x) = (-x) + (-x)^2 = -x + x^2$$ Compare with $f(x) = x + x^2$ (not equal) and $-f(x) = -x - x^2$ (not equal). Therefore it is Neither."
+          "Part (3) — Test $f(x) = x + x^2$: Substitute $-x$ for $x$: $$f(-x) = (-x) + (-x)^2 = -x + x^2$$ Compare with $f(x) = x + x^2$ (not equal) and $-f(x) = -x - x^2$ (not equal). Therefore it is Neither.",
+          "<strong>Watch the signs:</strong> $(-x)^2 = +x^2$ (even power kills the minus!), while $(-x)^1 = -x$ and $\\sin(-x) = -\\sin x$ (minus pulls outside)."
         ],
         "result": "(1) Even   |   (2) Odd   |   (3) Neither",
         "tip": "Quick rule: $\\text{Odd} \\times \\text{Odd} = \\text{Even}$, $\\frac{\\text{Even}}{\\text{Odd}} = \\text{Odd}$, $\\text{Even} + \\text{Odd} = \\text{Neither}$."
@@ -930,6 +940,7 @@
         "title": "Example 2 — Even Function f(x) = |x| (P25)",
         "problem": "Find the Fourier series of $f(x) = |x|$ on $-\\pi < x < \\pi$ ($T = 2\\pi$).",
         "steps": [
+          "<strong>Why $|x|$ is even:</strong> Absolute value always turns negative numbers positive, so $|-x| = |x|$. That immediately sets every sine term $b_n = 0$!",
           "Check parity on $[-\\pi,\\pi]$ ($L=\\pi$): $f(-x) = |-x| = |x| = f(x)$, so $f(x)$ is Even. Immediately, $b_n = 0$ for all $n$.",
           "Compute $a_0$ using symmetry (on $[0,\\pi]$, $|x| = x$): $$a_0 = \\frac{1}{\\pi}\\int_{0}^{\\pi} x\\,dx = \\frac{1}{\\pi}\\left[\\frac{x^2}{2}\\right]_{0}^{\\pi} = \\frac{1}{\\pi}\\cdot\\frac{\\pi^2}{2} = \\frac{\\pi}{2}$$",
           "Set up $a_n$ using the even-function formula: $$a_n = \\frac{2}{\\pi}\\int_{0}^{\\pi} x\\cos(nx)\\,dx$$",
@@ -937,7 +948,8 @@
           "Finish the remaining integral: $$a_n = \\frac{2}{\\pi}\\left[\\frac{x\\sin(nx)}{n} + \\frac{\\cos(nx)}{n^2}\\right]_{0}^{\\pi}$$",
           "Evaluate upper minus lower limits using $\\sin(n\\pi)=\\sin(0)=0$ and $\\cos(0)=1$: $$a_n = \\frac{2}{\\pi}\\left(\\frac{\\cos(n\\pi)}{n^2} - \\frac{1}{n^2}\\right) = \\frac{2}{n^2\\pi}\\big[(-1)^n - 1\\big]$$",
           "Classify by parity of $n$: Even $n$ gives $1-1=0 \\Rightarrow a_n=0$. Odd $n$ gives $(-1)-1=-2 \\Rightarrow a_n = -\\frac{4}{n^2\\pi}$.",
-          "Plug in $n = 1, 3, 5, \\dots$ ($n^2 = 1, 9, 25, \\dots$) and factor out $-\\frac{4}{\\pi}$."
+          "Plug in $n = 1, 3, 5, \\dots$ ($n^2 = 1, 9, 25, \\dots$) and factor out $-\\frac{4}{\\pi}$.",
+          "<strong>Quick check:</strong> At $x=0$, $|0|=0$. Plugging $x=0$ into our answer gives $\\frac{\\pi}{2} - \\frac{4}{\\pi}(1 + \\frac{1}{9} + \\frac{1}{25} + \\cdots) = \\frac{\\pi}{2} - \\frac{4}{\\pi}\\cdot\\frac{\\pi^2}{8} = 0$!"
         ],
         "result": "$$f(x) = \\frac{\\pi}{2} - \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos 3x}{9} + \\frac{\\cos 5x}{25} + \\cdots\\right)$$",
         "tip": "Because $|x|$ is continuous, its coefficients decay like $\\frac{1}{n^2}$ — much faster than the square wave ($\\frac{1}{n}$)!"
@@ -946,12 +958,14 @@
         "title": "Example 3 — Half-Range Sine Series of f(x) = 2 (P27)",
         "problem": "Expand $f(x) = 2$ on $0 < x < \\pi$ ($L = \\pi$) into a Half-Range Sine Series.",
         "steps": [
+          "<strong>Why 'half-range'?</strong> The function $f(x)=2$ is only given on $[0,\\pi]$. To make a <em>Sine</em> series, imagine mirroring it upside-down onto $[-\\pi, 0]$ so it becomes an odd square wave!",
           "Identify the half-range parameters: $f(x) = 2$ is defined on $0 < x < \\pi$, so $L = \\pi$ and $\\frac{n\\pi x}{L} = nx$.",
           "Extend $f(x)$ oddly to $[-\\pi,\\pi]$ to obtain a Half-Range Sine Series: this forces $a_0 = 0$ and $a_n = 0$.",
           "Set up the sine coefficient formula: $$b_n = \\frac{2}{L}\\int_{0}^{L} f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)dx = \\frac{2}{\\pi}\\int_{0}^{\\pi} 2\\sin(nx)\\,dx = \\frac{4}{\\pi}\\int_{0}^{\\pi}\\sin(nx)\\,dx$$",
           "Integrate and evaluate the limits: $$b_n = \\frac{4}{\\pi}\\left[-\\frac{\\cos(nx)}{n}\\right]_{0}^{\\pi} = \\frac{4}{n\\pi}\\big[-\\cos(n\\pi) + \\cos(0)\\big] = \\frac{4}{n\\pi}\\big[1 - (-1)^n\\big]$$",
           "Simplify for even and odd $n$: Even $n$ gives $1-1=0 \\Rightarrow b_n=0$. Odd $n$ gives $1-(-1)=2 \\Rightarrow b_n = \\frac{8}{n\\pi}$.",
-          "Substitute $n = 1, 3, 5, \\dots$ into $\\sum b_n\\sin(nx)$ and factor out $\\frac{8}{\\pi}$."
+          "Substitute $n = 1, 3, 5, \\dots$ into $\\sum b_n\\sin(nx)$ and factor out $\\frac{8}{\\pi}$.",
+          "<strong>Quick check:</strong> This is the exact same wave as Lecture 1 Example 2 with $k=2$, so $\\frac{4(2)}{n\\pi} = \\frac{8}{n\\pi}$!"
         ],
         "result": "$$f(x) = \\frac{8}{\\pi}\\left(\\sin x + \\frac{\\sin 3x}{3} + \\frac{\\sin 5x}{5} + \\cdots\\right)$$",
         "tip": "Notice this is identical to Example 2 of Lec 1 with k = 2!"
@@ -960,6 +974,7 @@
         "title": "Example 4 — Half-Range Cosine & Sine of f(x) = 1 − x (P28)",
         "problem": "Expand f(x) = 1 − x on 0 < x < 1 (L = 1) into (a) Cosine and (b) Sine series.",
         "steps": [
+          "<strong>Don't miss $L=1$:</strong> The interval is $0 < x < 1$, NOT $0 < x < \\pi$! Always plug $L=1$ into $\\frac{n\\pi x}{L}$ so the angle inside $\\sin$ and $\\cos$ becomes $n\\pi x$.",
           "Identify half-period: $f(x) = 1 - x$ is defined on $0 < x < 1$, so $L = 1$ and $\\frac{n\\pi x}{L} = n\\pi x$.",
           "(a) Cosine Series — compute $a_0$: $$a_0 = \\frac{1}{1}\\int_{0}^{1}(1-x)\\,dx = \\left[x - \\frac{x^2}{2}\\right]_{0}^{1} = \\left(1 - \\frac{1}{2}\\right) - 0 = \\frac{1}{2}$$",
           "(a) Cosine Series — integrate $a_n = 2\\int_{0}^{1}(1-x)\\cos(n\\pi x)\\,dx$ by parts ($u = 1-x,\\; du = -dx,\\; v = \\frac{\\sin(n\\pi x)}{n\\pi}$): $$a_n = 2\\left[\\frac{(1-x)\\sin(n\\pi x)}{n\\pi} - \\frac{\\cos(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{1}$$",
@@ -967,7 +982,8 @@
           "(a) Simplify: Even $n$ gives $a_n = 0$; odd $n$ gives $a_n = \\frac{4}{n^2\\pi^2}$.",
           "(b) Sine Series — integrate $b_n = 2\\int_{0}^{1}(1-x)\\sin(n\\pi x)\\,dx$ by parts ($u = 1-x,\\; du = -dx,\\; v = -\\frac{\\cos(n\\pi x)}{n\\pi}$): $$b_n = 2\\left[-\\frac{(1-x)\\cos(n\\pi x)}{n\\pi} - \\frac{\\sin(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{1}$$",
           "(b) Evaluate limits: At $x=1$, $(1-1)=0$ and $\\sin(n\\pi)=0$. At $x=0$, the bracket equals $-\\frac{(1)(1)}{n\\pi} - 0 = -\\frac{1}{n\\pi}$. Therefore: $$b_n = 2\\left(0 - \\left(-\\frac{1}{n\\pi}\\right)\\right) = \\frac{2}{n\\pi}$$",
-          "Substitute $n=1,2,3,\\dots$ for both series (odd $n$ for cosine, all positive integers $n$ for sine)."
+          "Substitute $n=1,2,3,\\dots$ for both series (odd $n$ for cosine, all positive integers $n$ for sine).",
+          "<strong>Notice the difference:</strong> The cosine series converges faster ($\\frac{1}{n^2}$) because an even extension of $1-x$ connects smoothly with NO jumps!"
         ],
         "result": "$$(a)\\; f(x) = \\frac{1}{2} + \\frac{4}{\\pi^2}\\left(\\cos\\pi x + \\frac{\\cos 3\\pi x}{9} + \\cdots\\right)$$ $$(b)\\; f(x) = \\frac{2}{\\pi}\\left(\\sin\\pi x + \\frac{\\sin 2\\pi x}{2} + \\frac{\\sin 3\\pi x}{3} + \\cdots\\right)$$",
         "tip": "Use $L = 1$ carefully: always write $\\frac{n\\pi x}{L} = n\\pi x$ inside $\\sin$ and $\\cos$!"
@@ -1028,11 +1044,13 @@
         "title": "Example 1.1 & 1.2 — Multivariable Function Evaluation (P36–P37)",
         "problem": "Ex 1.1: Evaluate $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ at $(\\frac{\\pi}{2}, 1)$ and $(1, e-1)$. Ex 1.2: Evaluate $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ at $(1, \\frac{\\pi}{2}, 1)$.",
         "steps": [
+          "<strong>How multivariable plugging works:</strong> Just substitute each letter ($x$, $y$, $z$) with its given number one-by-one before touching any $\\cos$, $\\sin$, or $\\ln$.",
           "Ex 1.1(a) — Plug $(x,y) = \\left(\\frac{\\pi}{2}, 1\\right)$ directly into $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) + \\ln\\!\\left(\\frac{\\pi}{2}+1\\right)$$",
           "Simplify using $\\cos\\!\\left(\\frac{\\pi}{2}\\right) = 0$ and common denominator $\\frac{\\pi}{2}+1 = \\frac{\\pi+2}{2}$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + 0 + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
           "Ex 1.1(b) — Plug $(x,y) = (1, e-1)$ into $f(x,y)$: $$f(1,e-1) = (1)^2(e-1) + \\cos(e-1) + \\ln(1 + e - 1) = (e-1) + \\cos(e-1) + \\ln(e)$$",
           "Use $\\ln(e) = 1$, so $(e-1) + 1 = e$ cancels the $-1$: $$f(1,e-1) = e + \\cos(e-1)$$",
-          "Ex 1.2 — Plug $(x,y,z) = \\left(1, \\frac{\\pi}{2}, 1\\right)$ into $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$: $$w = (1)^2\\!\\left(\\frac{\\pi}{2}\\right)(1) + e^{2(1)}\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1} = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$"
+          "Ex 1.2 — Plug $(x,y,z) = \\left(1, \\frac{\\pi}{2}, 1\\right)$ into $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$: $$w = (1)^2\\!\\left(\\frac{\\pi}{2}\\right)(1) + e^{2(1)}\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1} = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
+          "<strong>Remember these exact values:</strong> $\\cos(\\frac{\\pi}{2}) = 0$, $\\sin(\\frac{\\pi}{2}) = 1$, and $\\ln(e) = 1$."
         ],
         "result": "$$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\quad f(1, e-1) = e + \\cos(e-1), \\quad w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
         "tip": "Substitute every coordinate first before simplifying trig or ln terms."
@@ -1041,10 +1059,12 @@
         "title": "Example 2.1 & 2.2 — First-Order Partial Derivatives (P38)",
         "problem": "Ex 2.1: $f = x^3y^2 + 4x^2y - 7y^3 + 5x$. Ex 2.2: $f = e^{2x}\\sin(3x+2y)$.",
         "steps": [
+          "<strong>The golden rule of partial derivatives:</strong> When you see $\\frac{\\partial}{\\partial x}$, highlight every $x$ and pretend every $y$ is just a plain number like $5$! When you see $\\frac{\\partial}{\\partial y}$, highlight every $y$ and pretend every $x$ is just $5$.",
           "Ex 2.1 — Find $f_x$ for $f = x^3y^2 + 4x^2y - 7y^3 + 5x$ by treating $y$ as a constant (so $\\frac{\\partial}{\\partial x}(-7y^3)=0$): $$f_x = 3x^2y^2 + 8xy + 0 + 5 = 3x^2y^2 + 8xy + 5$$",
           "Ex 2.1 — Find $f_y$ by treating $x$ as a constant (so $\\frac{\\partial}{\\partial y}(5x)=0$): $$f_y = x^3(2y) + 4x^2(1) - 21y^2 + 0 = 2x^3y + 4x^2 - 21y^2$$",
           "Ex 2.2 — Find $f_x$ for $f = e^{2x}\\sin(3x+2y)$ using the Product Rule ($x$ appears in BOTH factors): $$f_x = \\underbrace{(2e^{2x})}_{\\text{deriv of }e^{2x}}\\sin(3x+2y) + e^{2x}\\underbrace{\\big(3\\cos(3x+2y)\\big)}_{\\text{deriv of }\\sin(3x+2y)} = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big]$$",
-          "Ex 2.2 — Find $f_y$: Here $e^{2x}$ is strictly a constant factor, so just differentiate $\\sin(3x+2y)$ with respect to $y$ (chain factor $2$): $$f_y = 2e^{2x}\\cos(3x+2y)$$"
+          "Ex 2.2 — Find $f_y$: Here $e^{2x}$ is strictly a constant factor, so just differentiate $\\sin(3x+2y)$ with respect to $y$ (chain factor $2$): $$f_y = 2e^{2x}\\cos(3x+2y)$$",
+          "<strong>Watch for the Product Rule:</strong> If the letter you are differentiating appears in TWO things multiplied together (like $e^{2x}$ and $\\sin(3x+2y)$), you MUST use $(uv)' = u'v + uv'$."
         ],
         "result": "$f_x = 3x^2y^2+8xy+5,\\ f_y = 2x^3y+4x^2-21y^2 \\mid f_x = e^{2x}(2\\sin(3x+2y)+3\\cos(3x+2y)),\\ f_y = 2e^{2x}\\cos(3x+2y)$",
         "tip": "Watch for the product rule when x appears in BOTH factors of a product."
@@ -1053,12 +1073,14 @@
         "title": "Example 2.3 & 2.4 — Clairaut’s Theorem & Laplace PDE (P39–P40)",
         "problem": "Ex 2.3: Verify $f_{xy} = f_{yx}$ for $f = x^3y^2 + e^{2x}\\sin(y)$. Ex 2.4: Show $u = e^x\\cos(y)$ satisfies $u_{xx} + u_{yy} = 0$.",
         "steps": [
+          "<strong>Plain-English meaning:</strong> Clairaut's theorem says differentiating in $x$ then $y$ gives the exact same answer as differentiating in $y$ then $x$. Laplace's equation checks whether $u_{xx} + u_{yy} = 0$ (curving up in $x$ cancels curving down in $y$).",
           "Ex 2.3 — First partials of $f = x^3y^2 + e^{2x}\\sin(y)$: $$f_x = 3x^2y^2 + 2e^{2x}\\sin y, \\qquad f_y = 2x^3y + e^{2x}\\cos y$$",
           "Ex 2.3 — Pure second partials (differentiate $f_x$ w.r.t. $x$, and $f_y$ w.r.t. $y$): $$f_{xx} = 6xy^2 + 4e^{2x}\\sin y, \\qquad f_{yy} = 2x^3 - e^{2x}\\sin y$$",
           "Ex 2.3 — Mixed partials (Clairaut's check): Differentiate $f_x$ w.r.t. $y$, and $f_y$ w.r.t. $x$: $$f_{xy} = 6x^2y + 2e^{2x}\\cos y, \\qquad f_{yx} = 6x^2y + 2e^{2x}\\cos y \\implies f_{xy} = f_{yx}\\;\\checkmark$$",
           "Ex 2.4 — Differentiate $u = e^x\\cos(y)$ twice in $x$: $$u_x = e^x\\cos y \\implies u_{xx} = e^x\\cos y$$",
           "Ex 2.4 — Differentiate $u = e^x\\cos(y)$ twice in $y$: $$u_y = -e^x\\sin y \\implies u_{yy} = -e^x\\cos y$$",
-          "Ex 2.4 — Sum to verify Laplace's PDE: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$"
+          "Ex 2.4 — Sum to verify Laplace's PDE: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$",
+          "<strong>Quick check:</strong> If your mixed partials $f_{xy}$ and $f_{yx}$ don't match on a normal smooth function, stop and re-check one derivative — it's an instant typo detector!"
         ],
         "result": "$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos(y) \\mid u_{xx} + u_{yy} = 0$",
         "tip": "If $f_{xy} \\neq f_{yx}$ on a smooth function, immediately re-check your algebra!"
@@ -1067,13 +1089,15 @@
         "title": "Example 3.1, 3.2 & 3.3 — Multivariable Chain Rule (P41–P43)",
         "problem": "Ex 3.1: $z = x^2y + 3xy^4$, $x = \\sin(2t)$, $y = \\cos(t)$, find $\\frac{dz}{dt}$ at $t = 0$. Ex 3.2: $z = e^x\\cos y$, $x = u^2 - v^2$, $y = 2uv$. Ex 3.3: $z = f(x,y)$, $x = r\\cos\\theta$, $y = r\\sin\\theta$.",
         "steps": [
+          "<strong>Think of the Chain Rule like a road map:</strong> To get from $z$ to $t$, you can travel through $x$ OR through $y$. Multiply derivatives along each road, then ADD the roads together: $\\frac{dz}{dt} = z_x x_t + z_y y_t$.",
           "Ex 3.1 — Compute the partials of $z = x^2y + 3xy^4$: $$z_x = 2xy + 3y^4, \\qquad z_y = x^2 + 12xy^3$$",
           "Ex 3.1 — Compute the single-variable derivatives of $x=\\sin(2t)$ and $y=\\cos(t)$: $$\\frac{dx}{dt} = 2\\cos(2t), \\qquad \\frac{dy}{dt} = -\\sin(t)$$",
           "Ex 3.1 — Evaluate all intermediate variables at $t = 0$: $x = \\sin(0) = 0$, $y = \\cos(0) = 1$, $\\frac{dx}{dt} = 2\\cos(0) = 2$, $\\frac{dy}{dt} = -\\sin(0) = 0$, $z_x = 2(0)(1) + 3(1)^4 = 3$, $z_y = 0^2 + 12(0)(1)^3 = 0$.",
           "Ex 3.1 — Substitute into the Chain Rule: $$\\frac{dz}{dt} = z_x\\frac{dx}{dt} + z_y\\frac{dy}{dt} = (3)(2) + (0)(0) = 6$$",
           "Ex 3.2 — For $z = e^x\\cos y$ with $x = u^2-v^2,\\; y = 2uv$, compute: $z_x = e^x\\cos y$, $z_y = -e^x\\sin y$, $x_u = 2u$, $x_v = -2v$, $y_u = 2v$, $y_v = 2u$.",
           "Ex 3.2 — Sum products along both branches for $z_u$ and $z_v$: $$z_u = z_x x_u + z_y y_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = z_x x_v + z_y y_v = -2e^x(v\\cos y + u\\sin y)$$",
-          "Ex 3.3 — For polar $x = r\\cos\\theta,\\; y = r\\sin\\theta$, compute $\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta$ and $\\frac{\\partial y}{\\partial\\theta} = r\\cos\\theta$, then apply the Chain Rule: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta) = r(f_y\\cos\\theta - f_x\\sin\\theta)$$"
+          "Ex 3.3 — For polar $x = r\\cos\\theta,\\; y = r\\sin\\theta$, compute $\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta$ and $\\frac{\\partial y}{\\partial\\theta} = r\\cos\\theta$, then apply the Chain Rule: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta) = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
+          "<strong>Numerical tip:</strong> Plug in $t=0$ right away to turn messy trig expressions into small integers before multiplying!"
         ],
         "result": "Ex 3.1: $\\frac{dz}{dt} = 6 \\mid$ Ex 3.2: $z_u, z_v$ above $\\mid$ Ex 3.3: $r(f_y\\cos\\theta - f_x\\sin\\theta)$",
         "tip": "Always evaluate intermediate values $x, y$ at $t_0$ immediately for numerical Chain Rule questions."
@@ -1082,12 +1106,14 @@
         "title": "Example 4.1, 4.2 & 4.3 — Implicit Differentiation (P43–P45)",
         "problem": "Ex 4.1: $x^3+y^3-6xy=0$. Ex 4.2: $x^3+y^3+z^3+6xyz=1$. Ex 4.3: $e^{xz}+yz^2-xyz=5$ at $(0,1,2)$.",
         "steps": [
+          "<strong>Why implicit differentiation is so easy:</strong> Move everything to one side so the equation equals $0$ (call it $F=0$). Then just divide partial derivatives and <strong>put a minus sign in front</strong>: $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
           "Ex 4.1 — Rewrite as $F(x,y) = x^3 + y^3 - 6xy = 0$. Compute $F_x = 3x^2 - 6y$ and $F_y = 3y^2 - 6x$.",
           "Ex 4.1 — Apply $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ and factor out $3$: $$\\frac{dy}{dx} = -\\frac{3x^2 - 6y}{3y^2 - 6x} = -\\frac{x^2 - 2y}{y^2 - 2x} = \\frac{2y - x^2}{y^2 - 2x}$$",
           "Ex 4.2 — Rewrite as $F(x,y,z) = x^3 + y^3 + z^3 + 6xyz - 1 = 0$. Compute $F_x = 3x^2+6yz$, $F_y = 3y^2+6xz$, $F_z = 3z^2+6xy$.",
           "Ex 4.2 — Divide numerator and denominator by $3$ and apply the implicit formula (keep the minus sign!): $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$",
           "Ex 4.3 — For $F(x,y,z) = e^{xz} + yz^2 - xyz - 5 = 0$, find $F_x = ze^{xz} - yz$ and $F_z = xe^{xz} + 2yz - xy$.",
-          "Ex 4.3 — Evaluate at $(0,1,2)$: $F_x(0,1,2) = 2e^0 - (1)(2) = 2 - 2 = 0$, and $F_z(0,1,2) = 0 + 2(1)(2) - 0 = 4$. Thus: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z} = -\\frac{0}{4} = 0$$"
+          "Ex 4.3 — Evaluate at $(0,1,2)$: $F_x(0,1,2) = 2e^0 - (1)(2) = 2 - 2 = 0$, and $F_z(0,1,2) = 0 + 2(1)(2) - 0 = 4$. Thus: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z} = -\\frac{0}{4} = 0$$",
+          "<strong>Most common mistake:</strong> Forgetting the minus sign in front of the fraction! Always circle that minus sign on your exam paper."
         ],
         "result": "$$\\text{4.1: } \\frac{2y-x^2}{y^2-2x}, \\qquad \\text{4.2: } -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\text{4.3: } \\frac{\\partial z}{\\partial x} = 0$$",
         "tip": "Don’t forget Practice Exercises on P45: $f(x,y) = x^2\\tan(y) - y^3e^{3x}$, $\\arctan(y/x)$, $w = x^2y + yz^2$ at $(u,v)=(1,2)$, and $x^2+2y^2+3z^2+4xyz=10$ at $(1,1,1)$."
@@ -1152,13 +1178,15 @@
         "title": "Example 1.1 — Log & Arctan Identity + Laplace (P46–P47)",
         "problem": "For $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$, show $x f_x + y f_y = 1$ and $f_{xx} + f_{yy} = 0$.",
         "steps": [
+          "<strong>Clever algebra trick first:</strong> Rewrite $\\ln\\sqrt{u}$ as $\\frac{1}{2}\\ln(u)$ before differentiating! It removes the square root completely and makes every fraction twice as simple.",
           "Use the logarithm power rule to remove the square root before differentiating: $$f(x,y) = \\ln(x^2+y^2)^{1/2} + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
           "Compute $f_x$ (treat $y$ as constant). For $\\tan^{-1}(y/x)$, multiply by $\\frac{\\partial}{\\partial x}(y/x) = -\\frac{y}{x^2}$: $$f_x = \\frac{1}{2}\\cdot\\frac{2x}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(-\\frac{y}{x^2}\\right) = \\frac{x}{x^2+y^2} - \\frac{y}{x^2+y^2} = \\frac{x-y}{x^2+y^2}$$",
           "Compute $f_y$ (treat $x$ as constant). Multiply by $\\frac{\\partial}{\\partial y}(y/x) = \\frac{1}{x}$: $$f_y = \\frac{1}{2}\\cdot\\frac{2y}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(\\frac{1}{x}\\right) = \\frac{y}{x^2+y^2} + \\frac{x}{x^2+y^2} = \\frac{x+y}{x^2+y^2}$$",
           "Verify the first identity $xf_x + yf_y = 1$: Multiply numerators and combine over the common denominator $x^2+y^2$ (note $-xy + xy = 0$): $$xf_x + yf_y = \\frac{x(x-y) + y(x+y)}{x^2+y^2} = \\frac{x^2 - xy + xy + y^2}{x^2+y^2} = \\frac{x^2+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
           "Compute $f_{xx}$ using the Quotient Rule on $\\frac{x-y}{x^2+y^2}$: $$f_{xx} = \\frac{(1)(x^2+y^2) - (x-y)(2x)}{(x^2+y^2)^2} = \\frac{x^2+y^2-2x^2+2xy}{(x^2+y^2)^2} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}$$",
           "Compute $f_{yy}$ using the Quotient Rule on $\\frac{x+y}{x^2+y^2}$: $$f_{yy} = \\frac{(1)(x^2+y^2) - (x+y)(2y)}{(x^2+y^2)^2} = \\frac{x^2+y^2-2xy-2y^2}{(x^2+y^2)^2} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
-          "Add $f_{xx} + f_{yy}$ to verify Laplace's PDE: every numerator term cancels exactly: $$f_{xx} + f_{yy} = \\frac{(-x^2+x^2) + (2xy-2xy) + (y^2-y^2)}{(x^2+y^2)^2} = 0\\;\\checkmark$$"
+          "Add $f_{xx} + f_{yy}$ to verify Laplace's PDE: every numerator term cancels exactly: $$f_{xx} + f_{yy} = \\frac{(-x^2+x^2) + (2xy-2xy) + (y^2-y^2)}{(x^2+y^2)^2} = 0\\;\\checkmark$$",
+          "<strong>Watch the Chain Rule on $\\tan^{-1}(y/x)$:</strong> Treat $y$ as a constant when differentiating $y/x = yx^{-1}$ in $x$, which gives $-y x^{-2} = -\\frac{y}{x^2}$."
         ],
         "result": "$$x\\frac{\\partial f}{\\partial x} + y\\frac{\\partial f}{\\partial y} = 1 \\quad \\text{and} \\quad \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} = 0$$",
         "tip": "Rewrite $\\ln\\sqrt{u}$ as $\\frac{1}{2}\\ln(u)$ FIRST — it cuts the algebra in half!"
@@ -1167,11 +1195,13 @@
         "title": "Example 1.2 & 1.3 — Ratio Identity & Hyperbolic/Sech (P47–P48)",
         "problem": "Ex 1.2: $z_1 = \\sin(xy) \\Rightarrow \\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$. Ex 1.3: $f = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
         "steps": [
+          "<strong>Know your sign table:</strong> Ordinary trig and hyperbolic functions look similar, so watch the signs carefully: $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$ and $(\\operatorname{sech} u)' = -\\operatorname{sech} u\\tanh u$.",
           "Ex 1.2 — Differentiate $z_1 = \\sin(xy)$ with respect to $x$ and $y$: $$\\frac{\\partial z_1}{\\partial x} = y\\cos(xy), \\qquad \\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$$",
           "Ex 1.2 — Divide the first by $y$ and the second by $x$ to verify equality: $$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\cos(xy) = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y}\\;\\checkmark$$",
           "Ex 1.3 — Recall the derivative rules: $\\frac{d}{du}[\\cot^{-1}u] = -\\frac{1}{1+u^2}$, $\\frac{d}{du}[\\tanh u] = \\operatorname{sech}^2 u$, and $\\frac{d}{du}[\\operatorname{sech} u] = -\\operatorname{sech} u\\tanh u$.",
           "Ex 1.3 — Differentiate $f = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$ w.r.t. $x$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\frac{1}{y} = -\\frac{y}{x^2+y^2}$): $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "Ex 1.3 — Differentiate w.r.t. $y$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\left(-\\frac{x}{y^2}\\right) = +\\frac{x}{x^2+y^2}$): $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
+          "Ex 1.3 — Differentiate w.r.t. $y$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\left(-\\frac{x}{y^2}\\right) = +\\frac{x}{x^2+y^2}$): $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+          "<strong>Clean fraction tip:</strong> $\\frac{1}{1 + x^2/y^2}\\cdot\\frac{1}{y} = \\frac{y^2}{x^2+y^2}\\cdot\\frac{1}{y} = \\frac{y}{x^2+y^2}$ (multiply top and bottom by $y^2$ to kill the inner fraction!)."
         ],
         "result": "Exact partials verified against P48.",
         "tip": "Notice the sign difference: $\\frac{d}{du}[\\cot^{-1}(u)] = -\\frac{1}{1+u^2}$, $\\frac{d}{du}[\\operatorname{sech}(u)] = -\\operatorname{sech}(u)\\tanh(u)$."
@@ -1180,11 +1210,13 @@
         "title": "Example 2.1 & 2.2 — Arctan Second Partials & 1D Wave PDE (P48–P50)",
         "problem": "Ex 2.1: $z = \\tan^{-1}(y/x)$. Ex 2.2: Show $u = \\cosh(x-ct) + \\sinh(x+ct)$ satisfies $u_{tt} = c^2 u_{xx}$.",
         "steps": [
+          "<strong>How to check a Wave PDE:</strong> Don't panic when you see $u_{tt} = c^2 u_{xx}$! Just treat it like a check: find $u_{xx}$, find $u_{tt}$, and confirm the second equals $c^2$ times the first.",
           "Ex 2.1 — First partials of $z = \\tan^{-1}(y/x)$: $$z_x = \\frac{1}{1+(y/x)^2}\\left(-\\frac{y}{x^2}\\right) = -\\frac{y}{x^2+y^2}, \\qquad z_y = \\frac{1}{1+(y/x)^2}\\left(\\frac{1}{x}\\right) = \\frac{x}{x^2+y^2}$$",
           "Ex 2.1 — Pure second partials via Quotient Rule: $$z_{xx} = -\\frac{0 - y(2x)}{(x^2+y^2)^2} = \\frac{2xy}{(x^2+y^2)^2}, \\qquad z_{yy} = \\frac{0 - x(2y)}{(x^2+y^2)^2} = -\\frac{2xy}{(x^2+y^2)^2}$$ Their sum is $z_{xx}+z_{yy} = 0$ (Laplace verified!).",
           "Ex 2.1 — Mixed partial check: $$z_{xy} = \\frac{-(x^2+y^2) - (-y)(2y)}{(x^2+y^2)^2} = \\frac{y^2-x^2}{(x^2+y^2)^2} = z_{yx}\\;\\checkmark$$",
           "Ex 2.2 — Differentiate $u = \\cosh(x-ct) + \\sinh(x+ct)$ twice w.r.t. $x$ (recall $(\\cosh)'=\\sinh$ and $(\\sinh)'=\\cosh$): $$u_x = \\sinh(x-ct) + \\cosh(x+ct) \\implies u_{xx} = \\cosh(x-ct) + \\sinh(x+ct) = u$$",
-          "Ex 2.2 — Differentiate twice w.r.t. $t$ (chain factors $-c$ and $+c$ appear twice, giving $(-c)^2 = c^2$ and $(+c)^2 = c^2$): $$u_t = -c\\sinh(x-ct) + c\\cosh(x+ct) \\implies u_{tt} = c^2\\big[\\cosh(x-ct) + \\sinh(x+ct)\\big] = c^2 u = c^2 u_{xx}\\;\\checkmark$$"
+          "Ex 2.2 — Differentiate twice w.r.t. $t$ (chain factors $-c$ and $+c$ appear twice, giving $(-c)^2 = c^2$ and $(+c)^2 = c^2$): $$u_t = -c\\sinh(x-ct) + c\\cosh(x+ct) \\implies u_{tt} = c^2\\big[\\cosh(x-ct) + \\sinh(x+ct)\\big] = c^2 u = c^2 u_{xx}\\;\\checkmark$$",
+          "<strong>Hyperbolic sign reminder:</strong> Unlike $\\sin$ and $\\cos$, BOTH $(\\sinh u)' = +\\cosh u$ and $(\\cosh u)' = +\\sinh u$ are positive!"
         ],
         "result": "Laplace & Wave Equations Verified!",
         "tip": "Any function of the form g(x−ct) + h(x+ct) satisfies the 1D wave equation (d’Alembert’s solution)."
@@ -1193,11 +1225,13 @@
         "title": "Example 3.1 & 3.2 — Cylinder & Box Rates of Change (P50–P51)",
         "problem": "Ex 3.1: Cylinder $r = 2+t^2+\\sin t$, $h = 3+\\ln(t+1)+\\cosh t$ at $t=0$. Ex 3.2: Box $L=13,\\ W=9,\\ H=5$; $\\dot{L}=+2,\\ \\dot{W}=-4,\\ \\dot{H}=+2$.",
         "steps": [
+          "<strong>4-step related rates recipe:</strong> (1) Write the geometry formula ($V$ or $S$), (2) List the dimensions at $t=0$, (3) List their rates of change ($\\dot{r}, \\dot{h}, \\dots$) with $+$ for growing and $-$ for shrinking, (4) Plug into the Chain Rule.",
           "Ex 3.1 — Evaluate dimensions at $t=0$ for $r=2+t^2+\\sin t$ and $h=3+\\ln(t+1)+\\cosh t$: $r(0) = 2+0+0 = 2\\text{ cm}$, and $h(0) = 3+0+1 = 4\\text{ cm}$.",
           "Ex 3.1 — Differentiate $r(t)$ and $h(t)$ at $t=0$: $\\dot{r}(t) = 2t+\\cos t \\implies \\dot{r}(0) = 1\\text{ cm/s}$; $\\dot{h}(t) = \\frac{1}{t+1}+\\sinh t \\implies \\dot{h}(0) = 1+0 = 1\\text{ cm/s}$.",
           "Ex 3.1 — Apply the Chain Rule to $V = \\pi r^2 h$: $$\\frac{dV}{dt} = 2\\pi r h \\frac{dr}{dt} + \\pi r^2 \\frac{dh}{dt} = 2\\pi(2)(4)(1) + \\pi(2)^2(1) = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\ \\text{cm}^3/\\text{s}$$",
           "Ex 3.2 — Box Volume $V = LWH$ with $L=13,\\; W=9,\\; H=5$ and $\\dot{L}=+2,\\; \\dot{W}=-4,\\; \\dot{H}=+2$: $$\\frac{dV}{dt} = WH\\dot{L} + LH\\dot{W} + LW\\dot{H} = (45)(2) + (65)(-4) + (117)(2) = 90 - 260 + 234 = +64\\ \\text{cm}^3/\\text{s}$$",
-          "Ex 3.2 — Box Surface Area $S = 2(LW + LH + WH)$: $$\\frac{dS}{dt} = 2(W+H)\\dot{L} + 2(L+H)\\dot{W} + 2(L+W)\\dot{H} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\ \\text{cm}^2/\\text{s}$$"
+          "Ex 3.2 — Box Surface Area $S = 2(LW + LH + WH)$: $$\\frac{dS}{dt} = 2(W+H)\\dot{L} + 2(L+H)\\dot{W} + 2(L+W)\\dot{H} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\ \\text{cm}^2/\\text{s}$$",
+          "<strong>Physical meaning:</strong> For the box, $\\frac{dS}{dt} = 0$ means at that exact instant, the surface area isn't growing or shrinking because the shrinking width cancels the growing length and height!"
         ],
         "result": "Cylinder: $20\\pi\\ \\text{cm}^3/\\text{s} \\mid$ Box: $\\frac{dV}{dt} = +64\\ \\text{cm}^3/\\text{s},\\ \\frac{dS}{dt} = 0\\ \\text{cm}^2/\\text{s}$",
         "tip": "Always include negative signs for decreasing rates (like Ẇ = −4 cm/s)."
@@ -1206,11 +1240,13 @@
         "title": "Example 3.3, 4.1 & 4.2 — Second Mixed Chain Rule & Implicit Surfaces (P51–P53)",
         "problem": "Ex 3.3: $w=f(x,y)$, $x=u\\sin^2 v$, $y=u\\cos^2 v$. Ex 4.1: $x^3+y^3+z^3+6xyz=1$ at $(0,1,1)$. Ex 4.2: $x\\cosh(z)+y\\tanh(z)+\\cot^{-1}(xz)=2$.",
         "steps": [
+          "<strong>Stay organized with mixed chain rule:</strong> When differentiating $w_u = f_x x_u + f_y y_u$ w.r.t. $v$, remember BOTH $f_x$ and $f_y$ still depend on $x(u,v)$ and $y(u,v)$, so use the Chain Rule again on them!",
           "Ex 3.3 — For $w=f(x,y)$ with $x=u\\sin^2 v,\\; y=u\\cos^2 v$, compute $x_u=\\sin^2 v$, $y_u=\\cos^2 v$, $x_v=2u\\sin v\\cos v = u\\sin(2v)$, $y_v=-u\\sin(2v)$.",
           "Ex 3.3 — Find $w_u$: $$w_u = f_x x_u + f_y y_u = f_x\\sin^2 v + f_y\\cos^2 v$$",
           "Ex 3.3 — Differentiate $w_u$ w.r.t. $v$ using Product + Chain Rule (factor out $\\sin(2v)$): $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
           "Ex 4.1 — For $F = x^3+y^3+z^3+6xyz-1=0$, evaluate partials at $(0,1,1)$: $F_x = 3x^2+6yz = 6$, $F_y = 3y^2+6xz = 3$, $F_z = 3z^2+6xy = 3$. Thus: $$\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$$",
-          "Ex 4.2 — For $F = x\\cosh z + y\\tanh z + \\cot^{-1}(xz) - 2 = 0$, compute $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$ and $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$, then form $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
+          "Ex 4.2 — For $F = x\\cosh z + y\\tanh z + \\cot^{-1}(xz) - 2 = 0$, compute $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$ and $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$, then form $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
+          "<strong>Double-check signs:</strong> Every implicit partial derivative formula has a minus sign out front: $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
         ],
         "result": "Ex 4.1: $\\frac{\\partial z}{\\partial x} = -2,\\ \\frac{\\partial z}{\\partial y} = -1$",
         "tip": "Memorize P54–P57 Reference Sheet! Exam problems intentionally mix hyperbolic + inverse trig functions."
@@ -1272,13 +1308,15 @@
         "title": "Example 2.1 — Cubic Polynomial $f(x,y) = x^3 + y^3 - 3xy$ (P59–P61)",
         "problem": "Locate and classify all critical points of $f(x,y) = x^3 + y^3 - 3xy$.",
         "steps": [
+          "<strong>Think of a mountain landscape:</strong> Critical points are where the ground is completely flat ($f_x = 0$ AND $f_y = 0$). Then the $D$-test tells us whether that flat spot is a valley (Min), a hilltop (Max), or a horse saddle (Saddle Point)!",
           "Compute first partial derivatives and set both equal to zero: $$f_x = 3x^2 - 3y = 0 \\implies y = x^2, \\qquad f_y = 3y^2 - 3x = 0 \\implies x = y^2$$",
           "Substitute $y = x^2$ into $y^2 - x = 0$: $$(x^2)^2 - x = 0 \\implies x^4 - x = 0 \\implies x(x^3 - 1) = 0$$",
           "Solve for real roots (never divide by $x$!): $x = 0 \\implies y = 0$ gives $P_1(0,0)$; $x = 1 \\implies y = 1^2 = 1$ gives $P_2(1,1)$.",
           "Compute all three second partial derivatives: $$f_{xx} = 6x, \\qquad f_{yy} = 6y, \\qquad f_{xy} = -3$$",
           "Form the Hessian discriminant: $$D(x,y) = f_{xx}f_{yy} - (f_{xy})^2 = (6x)(6y) - (-3)^2 = 36xy - 9$$",
           "Classify $P_1(0,0)$: $D(0,0) = 36(0)(0) - 9 = -9 < 0 \\implies$ Saddle Point at $(0, 0, f(0,0)) = (0, 0, 0)$.",
-          "Classify $P_2(1,1)$: $D(1,1) = 36(1)(1) - 9 = 27 > 0$ AND $f_{xx}(1,1) = 6 > 0 \\implies$ Local Minimum with value $f(1,1) = 1^3+1^3-3(1)(1) = -1$."
+          "Classify $P_2(1,1)$: $D(1,1) = 36(1)(1) - 9 = 27 > 0$ AND $f_{xx}(1,1) = 6 > 0 \\implies$ Local Minimum with value $f(1,1) = 1^3+1^3-3(1)(1) = -1$.",
+          "<strong>Never divide by $x$!</strong> Always factor $x(x^3-1)=0$ instead of dividing by $x$, otherwise you accidentally throw away the $x=0$ answer."
         ],
         "result": "Saddle: (0, 0, 0)   |   Local Minimum: f(1, 1) = −1",
         "tip": "Use the Interactive Hessian Classifier in the Labs tab to double-check your D values!"
@@ -1287,12 +1325,14 @@
         "title": "Example 2.2 — Quartic Function $f(x,y) = x^4 + y^4 - 4xy + 1$ (P61–P62)",
         "problem": "Find and classify all extrema and saddle points of $f(x,y) = x^4 + y^4 - 4xy + 1$.",
         "steps": [
+          "<strong>Exact same game plan as Ex 2.1:</strong> Isolate $y$ from $f_x=0$, plug into $f_y=0$, factor out $x$, and test every single $(x,y)$ pair with $D = f_{xx}f_{yy} - f_{xy}^2$.",
           "Compute first partials and set to zero: $$f_x = 4x^3 - 4y = 0 \\implies y = x^3, \\qquad f_y = 4y^3 - 4x = 0 \\implies x = y^3$$",
           "Substitute $y = x^3$ into $y^3 - x = 0$: $$(x^3)^3 - x = 0 \\implies x^9 - x = 0 \\implies x(x^8 - 1) = 0$$",
           "Extract real roots ($x^8=1 \\implies x = \\pm 1$): $x=0 \\Rightarrow y=0$; $x=1 \\Rightarrow y=1$; $x=-1 \\Rightarrow y=-1$. Critical points: $(0,0)$, $(1,1)$, $(-1,-1)$.",
           "Compute second partials and Hessian discriminant: $$f_{xx} = 12x^2, \\quad f_{yy} = 12y^2, \\quad f_{xy} = -4 \\implies D(x,y) = 144x^2y^2 - 16$$",
           "Classify $P_1(0,0)$: $D(0,0) = -16 < 0 \\implies$ Saddle Point at $(0,0,1)$.",
-          "Classify $P_2(1,1)$ and $P_3(-1,-1)$: $D = 144(1)(1) - 16 = 128 > 0$ and $f_{xx} = 12 > 0 \\implies$ Local Minimum at both points with value $f(\\pm 1,\\pm 1) = 1+1-4+1 = -1$."
+          "Classify $P_2(1,1)$ and $P_3(-1,-1)$: $D = 144(1)(1) - 16 = 128 > 0$ and $f_{xx} = 12 > 0 \\implies$ Local Minimum at both points with value $f(\\pm 1,\\pm 1) = 1+1-4+1 = -1$.",
+          "<strong>Quick memory rule:</strong> $D < 0$ is ALWAYS a saddle point. You don't even need to check the sign of $f_{xx}$ when $D < 0$!"
         ],
         "result": "Saddle: (0,0,1)   |   Local Mins: f(1,1) = −1, f(−1,−1) = −1",
         "tip": "Never divide by $x$ when solving $x^9 = x$ — you would lose the $x = 0$ critical point!"
@@ -1301,11 +1341,13 @@
         "title": "Example 3.1 — Hyperbolic Surface $\\cosh(x) + \\frac{1}{4}y^4 - 2y^2$ (P62–P64)",
         "problem": "Find and classify all critical points of $f(x,y) = \\cosh(x) + \\frac{1}{4}y^4 - 2y^2$.",
         "steps": [
+          "<strong>Nice bonus here:</strong> Because there are NO mixed $xy$ terms, $f_{xy} = 0$, which makes $D = f_{xx}f_{yy}$ super fast to compute!",
           "Compute first partials and set to zero: $$f_x = \\sinh(x) = 0 \\implies x = 0, \\qquad f_y = y^3 - 4y = y(y^2 - 4) = 0 \\implies y = 0,\\; 2,\\; -2$$",
           "List all three critical points: $P_1(0,0)$, $P_2(0,2)$, and $P_3(0,-2)$.",
           "Compute second partials and Hessian discriminant: $$f_{xx} = \\cosh(x), \\quad f_{yy} = 3y^2 - 4, \\quad f_{xy} = 0 \\implies D(x,y) = \\cosh(x)(3y^2 - 4)$$",
           "Classify $(0,0)$: $\\cosh(0) = 1$, so $D(0,0) = 1(0 - 4) = -4 < 0 \\implies$ Saddle Point at $(0, 0, \\cosh 0) = (0, 0, 1)$.",
-          "Classify $(0,2)$ and $(0,-2)$: $D(0,\\pm 2) = 1(12 - 4) = 8 > 0$ and $f_{xx}(0,\\pm 2) = 1 > 0 \\implies$ Local Minimum with value $f(0,\\pm 2) = 1 + \\frac{16}{4} - 2(4) = 1+4-8 = -3$."
+          "Classify $(0,2)$ and $(0,-2)$: $D(0,\\pm 2) = 1(12 - 4) = 8 > 0$ and $f_{xx}(0,\\pm 2) = 1 > 0 \\implies$ Local Minimum with value $f(0,\\pm 2) = 1 + \\frac{16}{4} - 2(4) = 1+4-8 = -3$.",
+          "<strong>Key fact:</strong> $\\sinh(x) = 0$ ONLY at $x = 0$ (unlike $\\sin(x)$, it never repeats!)."
         ],
         "result": "Saddle: $(0,0,1) \\mid$ Local Mins: $f(0,\\pm 2) = -3$",
         "tip": "Remember sinh(x) = 0 has only ONE real root: x = 0."
@@ -1314,11 +1356,13 @@
         "title": "Example 3.2 — Inverse Tangent Extrema (P64–P65)",
         "problem": "Classify critical points of $f(x,y) = \\tan^{-1}(xy) - \\frac{1}{2}x^2 - \\frac{1}{2}y^2$.",
         "steps": [
+          "<strong>What does $D = 0$ mean?</strong> It means the Second Derivative Test isn't strong enough to decide — it does NOT mean 'no extremum'! You MUST check the actual sign of $f(x,y)$ near $(0,0)$.",
           "Compute first partials and set to zero: $$f_x = \\frac{y}{1+x^2y^2} - x = 0, \\qquad f_y = \\frac{x}{1+x^2y^2} - y = 0$$",
           "Notice symmetry: $x(1+x^2y^2)=y$ and $y(1+x^2y^2)=x$ gives $x=y$ (at real values), leading to $x\\!\\left(\\frac{1}{1+x^4} - 1\\right) = 0 \\implies x = 0$, so $P_1(0,0)$.",
           "Compute second partials at $(0,0)$: $f_{xx}(0,0) = -1$, $f_{yy}(0,0) = -1$, and $f_{xy}(0,0) = 1$.",
           "Compute Hessian discriminant: $$D(0,0) = (-1)(-1) - (1)^2 = 1 - 1 = 0 \\implies \\text{Test Inconclusive!}$$",
-          "Analyze the sign directly near $(0,0)$: Using $\\tan^{-1}(u) \\le u$ for $u \\ge 0$ and $\\tan^{-1}(xy) \\le xy \\le \\frac{1}{2}(x^2+y^2)$, we have $f(x,y) \\le 0$ everywhere with $f(0,0) = 0 \\implies$ strict Local Maximum at $(0,0,0)$."
+          "Analyze the sign directly near $(0,0)$: Using $\\tan^{-1}(u) \\le u$ for $u \\ge 0$ and $\\tan^{-1}(xy) \\le xy \\le \\frac{1}{2}(x^2+y^2)$, we have $f(x,y) \\le 0$ everywhere with $f(0,0) = 0 \\implies$ strict Local Maximum at $(0,0,0)$.",
+          "<strong>Simple reasoning:</strong> Since $f(0,0) = 0$ and $f(x,y) \\le 0$ everywhere around $(0,0)$, the origin is the highest point — a local maximum!"
         ],
         "result": "$D(0,0) = 0$ (Test Inconclusive) $\\Rightarrow$ Local Maximum $f(0,0) = 0$",
         "tip": "If D = 0 on an exam, ALWAYS write \"Test inconclusive\" and check the sign of f(x,y) near (0,0)."
@@ -1327,11 +1371,13 @@
         "title": "Example 4.1 — Open Rectangular Tank Min Surface Area (P65–P66)",
         "problem": "Open-top tank has fixed volume $V = 32\\ \\text{m}^3$. Find $x, y, z$ minimizing surface area $S = xy + 2xz + 2yz$.",
         "steps": [
+          "<strong>Translate English into math first:</strong> 'Open-top tank' = NO lid = only 5 faces (1 bottom $xy$ + 4 side walls $2xz + 2yz$). Use the fixed volume $xyz = 32$ to eliminate $z$ so you only deal with $x$ and $y$.",
           "Use the volume constraint $V = xyz = 32$ to eliminate $z$: $$z = \\frac{32}{xy}$$",
           "Substitute into the open-top surface area $S = xy + 2xz + 2yz$ (5 faces, no lid): $$S(x,y) = xy + 2x\\!\\left(\\frac{32}{xy}\\right) + 2y\\!\\left(\\frac{32}{xy}\\right) = xy + \\frac{64}{y} + \\frac{64}{x}$$",
           "Take first partials and set to zero: $$S_x = y - \\frac{64}{x^2} = 0 \\implies x^2y = 64, \\qquad S_y = x - \\frac{64}{y^2} = 0 \\implies xy^2 = 64$$",
           "Equate $x^2y = xy^2$ (with $x,y>0$) to get $x = y$, then substitute into $x^3 = 64 \\implies x = 4\\text{ m},\\; y = 4\\text{ m},\\; z = \\frac{32}{16} = 2\\text{ m}$.",
-          "Verify minimum using the Second Derivative Test: $S_{xx} = \\frac{128}{x^3} = 2$, $S_{yy} = \\frac{128}{y^3} = 2$, $S_{xy} = 1$. Thus $D = (2)(2) - 1^2 = 3 > 0$ and $S_{xx} = 2 > 0 \\implies$ Local Minimum with $S_{\\min} = 16+16+16 = 48\\text{ m}^2$."
+          "Verify minimum using the Second Derivative Test: $S_{xx} = \\frac{128}{x^3} = 2$, $S_{yy} = \\frac{128}{y^3} = 2$, $S_{xy} = 1$. Thus $D = (2)(2) - 1^2 = 3 > 0$ and $S_{xx} = 2 > 0 \\implies$ Local Minimum with $S_{\\min} = 16+16+16 = 48\\text{ m}^2$.",
+          "<strong>Golden check:</strong> Every open-top minimum-area tank is a square base ($x = y$) with height equal to half the base ($z = x/2$). Here $4 \\times 4 \\times 2$ matches!"
         ],
         "result": "Dimensions: $4\\ \\text{m} \\times 4\\ \\text{m} \\times 2\\ \\text{m} \\mid S_{\\min} = 48\\ \\text{m}^2$",
         "tip": "Open-top tank has a square base (x=y) and height z = x/2!"
@@ -1340,11 +1386,13 @@
         "title": "Example 4.2 — Shortest Distance from Origin to Plane (P66–P67)",
         "problem": "Find shortest distance from O(0,0,0) to plane 2x + 3y − z = 14.",
         "steps": [
+          "<strong>Smart calculus trick:</strong> Minimizing $\\sqrt{x^2+y^2+z^2}$ is annoying because of the square root. Minimizing the <em>squared</em> distance $d^2 = x^2+y^2+z^2$ gives the EXACT same $(x,y,z)$ point with way easier derivatives!",
           "Express $z$ from the plane $2x + 3y - z = 14$ as $z = 2x + 3y - 14$. Minimize squared distance (no square root needed!): $$f(x,y) = d^2 = x^2 + y^2 + (2x + 3y - 14)^2$$",
           "Compute first partials and set to zero: $$f_x = 2x + 4(2x+3y-14) = 10x + 12y - 56 = 0 \\implies 5x + 6y = 28$$ $$f_y = 2y + 6(2x+3y-14) = 12x + 20y - 84 = 0 \\implies 3x + 5y = 21$$",
           "Solve the $2\\times 2$ linear system: multiply eq.1 by $3$ ($15x+18y=84$) and eq.2 by $5$ ($15x+25y=105$). Subtracting gives $7y = 21 \\implies y = 3$, then $5x + 18 = 28 \\implies x = 2$, and $z = 4 + 9 - 14 = -1$.",
           "Verify minimum via Hessian: $f_{xx} = 10,\\; f_{yy} = 20,\\; f_{xy} = 12 \\implies D = (10)(20) - 12^2 = 200 - 144 = 56 > 0$ and $f_{xx} = 10 > 0 \\implies$ Minimum.",
-          "Compute the actual shortest distance: $$d_{\\min} = \\sqrt{2^2 + 3^2 + (-1)^2} = \\sqrt{4+9+1} = \\sqrt{14} \\approx 3.742\\text{ units}$$"
+          "Compute the actual shortest distance: $$d_{\\min} = \\sqrt{2^2 + 3^2 + (-1)^2} = \\sqrt{4+9+1} = \\sqrt{14} \\approx 3.742\\text{ units}$$",
+          "<strong>Instant check:</strong> Compare with Lecture 7's distance formula: $\\frac{|2(0)+3(0)-1(0)-14|}{\\sqrt{4+9+1}} = \\frac{14}{\\sqrt{14}} = \\sqrt{14}$!"
         ],
         "result": "$$P(2, 3, -1), \\qquad d_{\\min} = \\sqrt{14} \\approx 3.742\\,\\text{units}$$",
         "tip": "Double-check using the Lec 7 plane distance formula: $\\frac{|-14|}{\\sqrt{4+9+1}} = \\frac{14}{\\sqrt{14}} = \\sqrt{14}$! Instant verification!"
@@ -1403,11 +1451,13 @@
         "title": "Example 1.1 & 1.2 — Partials & Laplace PDE (P69–P71)",
         "problem": "Ex 1.1: $f = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$. Ex 1.2: Verify Laplace for $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$.",
         "steps": [
+          "<strong>Stay calm with big expressions:</strong> Break $f$ into 3 separate pieces and differentiate each piece one at a time, treating the other variable as a constant.",
           "Ex 1.1 — Recall derivative formulas: $(\\sec u)' = \\sec u\\tan u$, $(\\cot^{-1} u)' = -\\frac{1}{1+u^2}$, and $(\\operatorname{csch} u)' = -\\operatorname{csch} u\\coth u$.",
           "Ex 1.1 — Compute $f_x$ for $f = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$: $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
           "Ex 1.1 — Compute $f_y$ (note $\\frac{\\partial}{\\partial y}(x/y) = -\\frac{x}{y^2}$ flips the minus sign on $\\cot^{-1}$ to $+$): $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$",
           "Ex 1.2 — Differentiate $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$ twice in $x$: $$u_x = -2e^{-2y}\\sin(2x) + 2e^{2y}\\cos(2x) \\implies u_{xx} = -4e^{-2y}\\cos(2x) - 4e^{2y}\\sin(2x) = -4u$$",
-          "Ex 1.2 — Differentiate twice in $y$: $$u_y = -2e^{-2y}\\cos(2x) + 2e^{2y}\\sin(2x) \\implies u_{yy} = +4e^{-2y}\\cos(2x) + 4e^{2y}\\sin(2x) = +4u$$ Sum: $u_{xx} + u_{yy} = -4u + 4u = 0$ (Laplace verified!)."
+          "Ex 1.2 — Differentiate twice in $y$: $$u_y = -2e^{-2y}\\cos(2x) + 2e^{2y}\\sin(2x) \\implies u_{yy} = +4e^{-2y}\\cos(2x) + 4e^{2y}\\sin(2x) = +4u$$ Sum: $u_{xx} + u_{yy} = -4u + 4u = 0$ (Laplace verified!).",
+          "<strong>Laplace shortcut:</strong> Anytime you see $e^{\\pm ky}\\cos(kx)$, expect $u_{xx} = -k^2u$ and $u_{yy} = +k^2u$ — they always add to $0$!"
         ],
         "result": "Laplace Equation $u_{xx} + u_{yy} = 0$ Verified!",
         "tip": "When $u = e^{\\pm ky}\\cos(kx)$ or $\\sin(kx)$, $u_{xx} = -k^2u$ and $u_{yy} = +k^2u$ — they ALWAYS cancel!"
@@ -1416,10 +1466,12 @@
         "title": "Example 2.1 — Circular Cone Volume Rate (P71–P72)",
         "problem": "$V = \\frac{1}{3}\\pi r^2 h$ with $r = 2\\cosh(t)+\\sin(t)$, $h = 4e^{2t}+\\cos(t)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
         "steps": [
+          "<strong>Cone vs. Cylinder reminder:</strong> A cone is always $\\frac{1}{3}$ the volume of a cylinder ($V = \\frac{1}{3}\\pi r^2 h$). Don't forget that $\\frac{1}{3}$!",
           "Evaluate dimensions at $t=0$: $r(0) = 2\\cosh(0)+\\sin(0) = 2(1)+0 = 2\\text{ cm}$, and $h(0) = 4e^0+\\cos(0) = 4+1 = 5\\text{ cm}$.",
           "Differentiate $r(t)$ and $h(t)$ and evaluate at $t=0$: $$\\dot{r}(t) = 2\\sinh(t)+\\cos(t) \\implies \\dot{r}(0) = 0+1 = 1\\text{ cm/s}$$ $$\\dot{h}(t) = 8e^{2t}-\\sin(t) \\implies \\dot{h}(0) = 8-0 = 8\\text{ cm/s}$$",
           "Compute partial derivatives of $V = \\frac{1}{3}\\pi r^2 h$: $$V_r = \\frac{2}{3}\\pi r h = \\frac{2}{3}\\pi(2)(5) = \\frac{20\\pi}{3}, \\qquad V_h = \\frac{1}{3}\\pi r^2 = \\frac{1}{3}\\pi(2)^2 = \\frac{4\\pi}{3}$$",
-          "Substitute into the Chain Rule: $$\\frac{dV}{dt} = V_r\\dot{r} + V_h\\dot{h} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{20\\pi+32\\pi}{3} = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$"
+          "Substitute into the Chain Rule: $$\\frac{dV}{dt} = V_r\\dot{r} + V_h\\dot{h} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{20\\pi+32\\pi}{3} = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$",
+          "<strong>List your 4 numbers at $t=0$:</strong> $r=2, h=5, \\dot{r}=1, \\dot{h}=8$. Having them neatly listed prevents every arithmetic slip."
         ],
         "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{52\\pi}{3}\\,\\text{cm}^3/\\text{s} \\approx 54.45\\,\\text{cm}^3/\\text{s}$$",
         "tip": "Write V_r and V_h cleanly BEFORE substituting numbers to avoid fraction mistakes."
@@ -1428,10 +1480,12 @@
         "title": "Example 2.2 & 2.3 — Chain Rule & Implicit $\\coth^{-1}$ (P72–P74)",
         "problem": "Ex 2.2: $w=f(x,y)$, $x=\\sec^{-1}(u+v)$, $y=\\tanh(u-v)$. Ex 2.3: $x\\cosh(z) + y\\operatorname{sech}(z) + \\coth^{-1}(xz) = 3$.",
         "steps": [
+          "<strong>Watch the inner derivative!</strong> For $y = \\tanh(u-v)$, differentiating w.r.t. $u$ multiplies by $+1$, while differentiating w.r.t. $v$ multiplies by $-1$.",
           "Ex 2.2 — Differentiate $x = \\sec^{-1}(u+v)$ and $y = \\tanh(u-v)$ w.r.t. $u$ and $v$: $$x_u = x_v = \\frac{1}{|u+v|\\sqrt{(u+v)^2-1}}, \\qquad y_u = \\operatorname{sech}^2(u-v), \\qquad y_v = -\\operatorname{sech}^2(u-v)$$",
           "Ex 2.2 — Substitute into the Chain Rule $w_u = f_x x_u + f_y y_u$ and $w_v = f_x x_v + f_y y_v$: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} + f_y\\operatorname{sech}^2(u-v), \\qquad w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} - f_y\\operatorname{sech}^2(u-v)$$",
           "Ex 2.3 — Set $F(x,y,z) = x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) - 3 = 0$ and compute all three partials (recall $(\\coth^{-1}u)' = \\frac{1}{1-u^2}$): $$F_x = \\cosh z + \\frac{z}{1-x^2z^2}, \\qquad F_y = \\operatorname{sech} z, \\qquad F_z = x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$$",
-          "Ex 2.3 — Apply the implicit differentiation formulas: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$"
+          "Ex 2.3 — Apply the implicit differentiation formulas: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
+          "<strong>Implicit derivative reminder:</strong> Move the constant to the left ($F=0$), compute $F_x, F_y, F_z$ separately, and keep the minus sign out front."
         ],
         "result": "Verified against P73–P74.",
         "tip": "Notice $\\frac{\\partial y}{\\partial v}$ picks up a minus sign from $(u - v)$!"
@@ -1440,6 +1494,7 @@
         "title": "Example 3.1 — Four Critical Points $f = x^3+3xy^2-15x-12y$ (P74–P75)",
         "problem": "Find and classify all extrema and saddle points.",
         "steps": [
+          "<strong>Clean up the equations first:</strong> Always divide out common factors ($3$ from $f_x=0$ and $6$ from $f_y=0$) BEFORE substituting — the algebra becomes 10 times smaller!",
           "Take first partials, set to zero, and simplify by dividing out constants: $$f_x = 3x^2+3y^2-15 = 0 \\implies x^2+y^2 = 5, \\qquad f_y = 6xy-12 = 0 \\implies xy = 2$$",
           "Isolate $y = \\frac{2}{x}$ from the second equation and substitute into the first: $$x^2 + \\left(\\frac{2}{x}\\right)^2 = 5 \\implies x^2 + \\frac{4}{x^2} = 5 \\xrightarrow{\\times x^2} x^4 - 5x^2 + 4 = 0$$",
           "Factor the quadratic in $x^2$: $$(x^2 - 1)(x^2 - 4) = 0 \\implies x = \\pm 1,\\; \\pm 2$$",
@@ -1447,7 +1502,8 @@
           "Compute second partials and Hessian discriminant: $$f_{xx} = 6x, \\quad f_{yy} = 6x, \\quad f_{xy} = 6y \\implies D(x,y) = (6x)(6x) - (6y)^2 = 36(x^2 - y^2)$$",
           "Classify $(1,2)$ and $(-1,-2)$: $D = 36(1 - 4) = -108 < 0 \\implies$ Saddle Points with $f(1,2) = -26$ and $f(-1,-2) = +26$.",
           "Classify $(2,1)$: $D = 36(4-1) = 108 > 0$ and $f_{xx}(2,1) = 12 > 0 \\implies$ Local Minimum $f(2,1) = 8+6-30-12 = -28$.",
-          "Classify $(-2,-1)$: $D = 108 > 0$ and $f_{xx}(-2,-1) = -12 < 0 \\implies$ Local Maximum $f(-2,-1) = -8-6+30+12 = +28$."
+          "Classify $(-2,-1)$: $D = 108 > 0$ and $f_{xx}(-2,-1) = -12 < 0 \\implies$ Local Maximum $f(-2,-1) = -8-6+30+12 = +28$.",
+          "<strong>Notice the symmetry:</strong> Opposite pairs $(2,1)$ and $(-2,-1)$ give opposite values ($-28$ and $+28$)."
         ],
         "result": "Saddles: (1,2,−26), (−1,−2,26) | Min: (2,1,−28) | Max: (−2,−1,28)",
         "tip": "Classic exam favorite — symmetric pairs give opposite values $\\pm 28$ and $\\pm 26$!"
@@ -1456,11 +1512,13 @@
         "title": "Example 3.2 — Max Cone Volume (Fixed Slant Height) (P75–P76)",
         "problem": "Find $r$ and $h$ maximizing volume of a right circular cone with slant height $L = 3\\sqrt{3}\\ \\text{cm}$.",
         "steps": [
+          "<strong>Draw a right triangle inside the cone:</strong> Radius $r$ is the base, height $h$ is the vertical side, and slant height $L = 3\\sqrt{3}$ is the hypotenuse. By Pythagoras, $r^2 + h^2 = L^2 = 27$.",
           "Relate radius, height, and fixed slant height $L = 3\\sqrt{3}$ by Pythagoras: $$r^2 + h^2 = (3\\sqrt{3})^2 = 27 \\implies r^2 = 27 - h^2$$",
           "Substitute $r^2$ into the cone volume formula $V = \\frac{1}{3}\\pi r^2 h$: $$V(h) = \\frac{\\pi}{3}(27 - h^2)h = \\frac{\\pi}{3}(27h - h^3)$$",
           "Differentiate w.r.t. $h$ and set to zero (taking positive height $h>0$): $$V'(h) = \\frac{\\pi}{3}(27 - 3h^2) = \\pi(9 - h^2) = 0 \\implies h = 3\\text{ cm}$$",
           "Find radius $r$ and verify maximum via the Second Derivative Test: $r = \\sqrt{27 - 9} = \\sqrt{18} = 3\\sqrt{2}\\text{ cm}$; $V''(h) = -2\\pi h \\implies V''(3) = -6\\pi < 0$ (Maximum!).",
-          "Compute maximum volume: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$"
+          "Compute maximum volume: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$",
+          "<strong>Quick check:</strong> Verify $r^2 + h^2 = (3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27$."
         ],
         "result": "$$h = 3\\,\\text{cm}, \\quad r = 3\\sqrt{2}\\,\\text{cm}, \\qquad V_{\\max} = 18\\pi\\,\\text{cm}^3 \\approx 56.55\\,\\text{cm}^3$$",
         "tip": "Verify Pythagorean check: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$."
@@ -1469,11 +1527,13 @@
         "title": "Example 3.3 — Closed 6-Face Tank Min Surface Area (P76–P77)",
         "problem": "Closed tank (6 faces) holds $V = 216\\ \\text{m}^3$. Find $x, y, z$ minimizing $S = 2xy + 2xz + 2yz$.",
         "steps": [
+          "<strong>Closed vs. Open tank:</strong> A <em>CLOSED</em> tank has a lid, so count all <strong>6 faces</strong> ($2xy + 2xz + 2yz$). Compare with Lecture 5's open-top tank (only 5 faces)!",
           "Use the volume constraint $xyz = 216$ to write $z = \\frac{216}{xy}$.",
           "Substitute into the CLOSED tank surface area (all 6 faces, top AND bottom!): $$S(x,y) = 2xy + 2x\\!\\left(\\frac{216}{xy}\\right) + 2y\\!\\left(\\frac{216}{xy}\\right) = 2xy + \\frac{432}{y} + \\frac{432}{x}$$",
           "Set first partials to zero: $$S_x = 2y - \\frac{432}{x^2} = 0 \\implies x^2y = 216, \\qquad S_y = 2x - \\frac{432}{y^2} = 0 \\implies xy^2 = 216$$",
           "For $x,y>0$, $x^2y = xy^2 \\implies x = y$. Substitute into $x^3 = 216 \\implies x = y = 6\\text{ m}$, and $z = \\frac{216}{36} = 6\\text{ m}$ (a cube!).",
-          "Verify minimum via Hessian: $S_{xx} = \\frac{864}{x^3} = 4$, $S_{yy} = \\frac{864}{y^3} = 4$, $S_{xy} = 2 \\implies D = (4)(4) - 2^2 = 12 > 0$ and $S_{xx}=4>0$ (Minimum!). $S_{\\min} = 6(36) = 216\\text{ m}^2$."
+          "Verify minimum via Hessian: $S_{xx} = \\frac{864}{x^3} = 4$, $S_{yy} = \\frac{864}{y^3} = 4$, $S_{xy} = 2 \\implies D = (4)(4) - 2^2 = 12 > 0$ and $S_{xx}=4>0$ (Minimum!). $S_{\\min} = 6(36) = 216\\text{ m}^2$.",
+          "<strong>Golden check:</strong> A closed tank with minimum surface area is ALWAYS a perfect cube: $x = y = z = \\sqrt[3]{V} = \\sqrt[3]{216} = 6$."
         ],
         "result": "Cube: $6\\ \\text{m} \\times 6\\ \\text{m} \\times 6\\ \\text{m} \\mid S_{\\min} = 216\\ \\text{m}^2$",
         "tip": "Closed tank minimum is ALWAYS a cube (x = y = z = ∛V). Compare with Lec 5 open-top tank!"
@@ -1528,12 +1588,14 @@
         "title": "Example 1.1 — Magnitudes, Angle & Both Projections (P89–P90)",
         "problem": "$\\vec{A} = \\langle 2, -3, 6 \\rangle$ and $\\vec{B} = \\langle 1, 2, -2 \\rangle$. Find $\\|\\vec{A}\\|$, $\\|\\vec{B}\\|$, $\\vec{u}_A$, $\\vec{A}\\cdot\\vec{B}$, $\\theta$, and both projections.",
         "steps": [
+          "<strong>Read vectors component-by-component:</strong> Every 3D vector $\\langle x, y, z\\rangle$ is just an arrow from $(0,0,0)$ to $(x,y,z)$. Its length uses 3D Pythagoras: $\\sqrt{x^2+y^2+z^2}$.",
           "Compute the magnitude of each vector using $\\|\\vec{V}\\| = \\sqrt{v_1^2 + v_2^2 + v_3^2}$: $$\\|\\vec{A}\\| = \\sqrt{2^2+(-3)^2+6^2} = \\sqrt{4+9+36} = \\sqrt{49} = 7$$ $$\\|\\vec{B}\\| = \\sqrt{1^2+2^2+(-2)^2} = \\sqrt{1+4+4} = \\sqrt{9} = 3$$",
           "Form the unit vector along $\\vec{A}$ by dividing every component by $\\|\\vec{A}\\| = 7$: $$\\hat{u}_A = \\frac{\\vec{A}}{\\|\\vec{A}\\|} = \\left\\langle \\frac{2}{7},\\; -\\frac{3}{7},\\; \\frac{6}{7} \\right\\rangle$$",
           "Compute the dot product component-by-component: $$\\vec{A}\\cdot\\vec{B} = (2)(1) + (-3)(2) + (6)(-2) = 2 - 6 - 12 = -16$$",
           "Solve for the angle $\\theta$ using $\\cos\\theta = \\frac{\\vec{A}\\cdot\\vec{B}}{\\|\\vec{A}\\|\\,\\|\\vec{B}\\|}$: $$\\cos\\theta = \\frac{-16}{(7)(3)} = -\\frac{16}{21} \\approx -0.7619 \\implies \\theta = \\cos^{-1}\\!\\left(-\\frac{16}{21}\\right) \\approx 139.63^\\circ$$",
           "Compute the vector projection of $\\vec{B}$ onto $\\vec{A}$ (divide by $\\|\\vec{A}\\|^2 = 49$): $$\\operatorname{proj}_{\\vec{A}}\\vec{B} = \\frac{\\vec{A}\\cdot\\vec{B}}{\\|\\vec{A}\\|^2}\\vec{A} = \\frac{-16}{49}\\langle 2,-3,6\\rangle = \\left\\langle -\\frac{32}{49},\\; \\frac{48}{49},\\; -\\frac{96}{49} \\right\\rangle$$",
-          "Compute the vector projection of $\\vec{A}$ onto $\\vec{B}$ (divide by $\\|\\vec{B}\\|^2 = 9$): $$\\operatorname{proj}_{\\vec{B}}\\vec{A} = \\frac{\\vec{A}\\cdot\\vec{B}}{\\|\\vec{B}\\|^2}\\vec{B} = \\frac{-16}{9}\\langle 1,2,-2\\rangle = \\left\\langle -\\frac{16}{9},\\; -\\frac{32}{9},\\; \\frac{32}{9} \\right\\rangle$$"
+          "Compute the vector projection of $\\vec{A}$ onto $\\vec{B}$ (divide by $\\|\\vec{B}\\|^2 = 9$): $$\\operatorname{proj}_{\\vec{B}}\\vec{A} = \\frac{\\vec{A}\\cdot\\vec{B}}{\\|\\vec{B}\\|^2}\\vec{B} = \\frac{-16}{9}\\langle 1,2,-2\\rangle = \\left\\langle -\\frac{16}{9},\\; -\\frac{32}{9},\\; \\frac{32}{9} \\right\\rangle$$",
+          "<strong>Notice the difference in projections:</strong> When projecting onto $\\vec{A}$, divide by $\\|\\vec{A}\\|^2$ and multiply by $\\vec{A}$. When projecting onto $\\vec{B}$, divide by $\\|\\vec{B}\\|^2$ and multiply by $\\vec{B}$!"
         ],
         "result": "$\\vec{A}\\cdot\\vec{B} = -16 \\mid \\theta \\approx 139.63^{\\circ} \\mid \\operatorname{proj}_{\\vec{A}}\\vec{B}$ & $\\operatorname{proj}_{\\vec{B}}\\vec{A}$ verified above.",
         "tip": "Verify in the 3D Vector Lab — these exact numbers are preloaded!"
@@ -1542,9 +1604,11 @@
         "title": "Example 1.2 & 1.3 — Orthogonality & Work Done (P90–P91)",
         "problem": "Ex 1.2: Find $c$ so $\\vec{u}=\\langle c,4,-3\\rangle \\perp \\vec{v}=\\langle 3,-c,2\\rangle$. Ex 1.3: Work done by $\\vec{F}=\\langle 4,2,5\\rangle\\ \\text{N}$ over $\\vec{D}=\\langle 3,-4,6\\rangle\\ \\text{m}$.",
         "steps": [
+          "<strong>Dot product cheat sheet:</strong> Dot product gives a single NUMBER (scalar). If that number is $0$, the two arrows meet at a perfect $90^\\circ$ right angle!",
           "Ex 1.2 — Two vectors are orthogonal ($\\perp$) if and only if their dot product equals zero: $$\\vec{u}\\cdot\\vec{v} = (c)(3) + (4)(-c) + (-3)(2) = 0$$",
           "Ex 1.2 — Simplify and solve for $c$: $$3c - 4c - 6 = 0 \\implies -c = 6 \\implies c = -6$$",
-          "Ex 1.3 — Work is the scalar dot product $W = \\vec{F}\\cdot\\vec{D}$: $$W = (4)(3) + (2)(-4) + (5)(6) = 12 - 8 + 30 = 34\\ \\text{J}$$"
+          "Ex 1.3 — Work is the scalar dot product $W = \\vec{F}\\cdot\\vec{D}$: $$W = (4)(3) + (2)(-4) + (5)(6) = 12 - 8 + 30 = 34\\ \\text{J}$$",
+          "<strong>Physics link:</strong> Work is just Force dotted with Displacement ($W = \\vec{F}\\cdot\\vec{D}$), measured in Joules."
         ],
         "result": "c = −6   |   W = 34 Joules",
         "tip": "Work is a SCALAR (dot product), whereas Torque is a VECTOR (cross product)."
@@ -1553,12 +1617,14 @@
         "title": "Example 2.1–2.4 — Cross Product, Volume, Torque & Coplanarity (P92–P94)",
         "problem": "Ex 2.1: Triangle $P_1(1,1,1),\\ P_2(2,3,4),\\ P_3(4,1,5)$. Ex 2.2: Volume $\\vec{u}=\\langle 2,-1,3\\rangle,\\ \\vec{v}=\\langle 1,3,-1\\rangle,\\ \\vec{w}=\\langle 3,2,4\\rangle$. Ex 2.3: Torque $\\vec{r}=\\langle 1,2,1\\rangle,\\ \\vec{F}=\\langle 2,1,-3\\rangle$. Ex 2.4: Coplanarity of 4 points.",
         "steps": [
+          "<strong>How not to mess up a cross product:</strong> Cover up column 1 for $\\mathbf{i}$, column 2 for $\\mathbf{j}$ (and ALWAYS flip its sign with a minus!), and column 3 for $\\mathbf{k}$.",
           "Ex 2.1 — Build two edge vectors from $P_1(1,1,1)$: $\\vec{A} = \\overrightarrow{P_1P_2} = \\langle 1,2,3\\rangle$ and $\\vec{B} = \\overrightarrow{P_1P_3} = \\langle 3,0,4\\rangle$.",
           "Ex 2.1 — Compute the $3\\times 3$ cross product determinant (remember the minus sign on $\\mathbf{j}$!): $$\\vec{A}\\times\\vec{B} = \\big((2)(4)-(3)(0)\\big)\\mathbf{i} - \\big((1)(4)-(3)(3)\\big)\\mathbf{j} + \\big((1)(0)-(2)(3)\\big)\\mathbf{k} = \\langle 8, 5, -6\\rangle$$",
           "Ex 2.1 — Compute parallelogram and triangle areas: $$\\|\\vec{A}\\times\\vec{B}\\| = \\sqrt{8^2+5^2+(-6)^2} = \\sqrt{64+25+36} = \\sqrt{125} = 5\\sqrt{5} \\implies \\text{Area}_{\\triangle} = \\frac{5\\sqrt{5}}{2} \\approx 5.59$$",
           "Ex 2.2 — Parallelepiped volume via scalar triple product $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})$: $$\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 2(12+2) - (-1)(4+3) + 3(2-9) = 28 + 7 - 21 = 14\\text{ cubic units}$$",
           "Ex 2.3 — Torque $\\vec{\\tau} = \\vec{r}\\times\\vec{F}$: $$\\vec{\\tau} = \\langle 1,2,1\\rangle\\times\\langle 2,1,-3\\rangle = (-6-1)\\mathbf{i} - (-3-2)\\mathbf{j} + (1-4)\\mathbf{k} = \\langle -7, 5, -3\\rangle\\ \\text{N}\\cdot\\text{m}$$ $$\\|\\vec{\\tau}\\| = \\sqrt{49+25+9} = \\sqrt{83} \\approx 9.11\\ \\text{N}\\cdot\\text{m}$$",
-          "Ex 2.4 — Coplanarity test: compute the scalar triple product of the three edge vectors from $A$: $$\\overrightarrow{AB}\\cdot(\\overrightarrow{AC}\\times\\overrightarrow{AD}) = -9 - 36 + 45 = 0 \\implies \\text{All 4 points are Coplanar!}$$"
+          "Ex 2.4 — Coplanarity test: compute the scalar triple product of the three edge vectors from $A$: $$\\overrightarrow{AB}\\cdot(\\overrightarrow{AC}\\times\\overrightarrow{AD}) = -9 - 36 + 45 = 0 \\implies \\text{All 4 points are Coplanar!}$$",
+          "<strong>Geometry shortcut:</strong> Area of a triangle is simply HALF the length of the cross product $\\frac{1}{2}\\|\\vec{A}\\times\\vec{B}\\|$."
         ],
         "result": "$\\text{Area}_{\\triangle} = \\frac{5\\sqrt{5}}{2} \\mid \\text{Vol} = 14 \\mid \\vec{\\tau} = \\langle -7, 5, -3 \\rangle \\mid$ Coplanar ($\\det = 0$)",
         "tip": "Check the $\\mathbf{j}$-component minus sign in EVERY $3\\times 3$ determinant: $\\mathbf{i}(+) - \\mathbf{j}(-) + \\mathbf{k}(+)$."
@@ -1567,11 +1633,13 @@
         "title": "Example 3.1–3.5 — 3D Lines, Intersection & Distances (P95–P97)",
         "problem": "All 5 line examples from Lec 7 Section 3.",
         "steps": [
+          "<strong>Two ingredients make every 3D line:</strong> You only ever need (1) one starting point $P_0(x_0, y_0, z_0)$ and (2) one direction arrow $\\vec{V} = \\langle a, b, c\\rangle$. Then write $x=x_0+at,\\; y=y_0+bt,\\; z=z_0+ct$.",
           "Ex 3.1 — Given $P_0(3,-2,4)$ and direction $\\vec{V}=\\langle 2,5,-3\\rangle$, write parametric and symmetric equations: $$x=3+2t,\\; y=-2+5t,\\; z=4-3t \\qquad \\Longleftrightarrow \\qquad \\frac{x-3}{2} = \\frac{y+2}{5} = \\frac{z-4}{-3}$$",
           "Ex 3.2 — Substitute the line equations into the plane $2x+y+2z=12$, combine terms to get $7t+6=12 \\implies t=\\frac{6}{7}$, then plug back into the line: $$P\\!\\left(\\frac{13}{7},\\; \\frac{18}{7},\\; \\frac{20}{7}\\right)$$",
           "Ex 3.3 — Point-to-line distance for $S(1,1,5)$: form $\\overrightarrow{P_0S}\\times\\vec{V} = \\langle 2,6,1\\rangle$ and divide magnitudes: $$d = \\frac{\\|\\overrightarrow{P_0S}\\times\\vec{V}\\|}{\\|\\vec{V}\\|} = \\frac{\\sqrt{4+36+1}}{\\sqrt{9}} = \\frac{\\sqrt{41}}{3} \\approx 2.134$$",
           "Ex 3.4 — Line through $A(2,4,1)$ and $B(5,1,7)$: compute $\\vec{V} = B - A = \\langle 3,-3,6\\rangle$, then use point $A$: $$x = 2+3t,\\quad y = 4-3t,\\quad z = 1+6t$$",
-          "Ex 3.5 — Distance between parallel lines $L_1, L_2$: pick a point $P_1\\in L_1$ and $S\\in L_2$, compute $\\overrightarrow{P_1S}\\times\\vec{V} = \\langle -5,-2,1\\rangle$: $$d = \\frac{\\sqrt{25+4+1}}{\\sqrt{11}} = \\sqrt{\\frac{30}{11}} \\approx 1.651$$"
+          "Ex 3.5 — Distance between parallel lines $L_1, L_2$: pick a point $P_1\\in L_1$ and $S\\in L_2$, compute $\\overrightarrow{P_1S}\\times\\vec{V} = \\langle -5,-2,1\\rangle$: $$d = \\frac{\\sqrt{25+4+1}}{\\sqrt{11}} = \\sqrt{\\frac{30}{11}} \\approx 1.651$$",
+          "<strong>Tip for parallel lines:</strong> Just pick ANY point on line 1 and measure its point-to-line distance to line 2!"
         ],
         "result": "All 5 worked line results verified against P95–P97.",
         "tip": "For parallel lines, simply pick ANY point on $L_1$ and compute its distance to $L_2$!"
@@ -1580,11 +1648,13 @@
         "title": "Example 4.1–4.5 — Planes, Angles, Distances & Intersection Line (P98–P100)",
         "problem": "All 5 plane examples from Lec 7 Section 4.",
         "steps": [
+          "<strong>Two ingredients make every plane:</strong> (1) one point $P_0$ on the plane, and (2) one normal vector $\\vec{N} = \\langle A,B,C\\rangle$ sticking straight out at $90^\\circ$ from the plane.",
           "Ex 4.1 — Plane through 3 points: form two vectors $\\langle 1,-1,3\\rangle$ and $\\langle -1,-3,2\\rangle$, take their cross product for normal $\\vec{N} = \\langle 7,-5,-4\\rangle$, then substitute one point to get $7x - 5y - 4z = 6$.",
           "Ex 4.2 — Plane perpendicular to the intersection of two planes: $\\vec{N} = \\langle 2,1,-1\\rangle\\times\\langle 1,2,1\\rangle = \\langle 3,-3,3\\rangle \\sim \\langle 1,-1,1\\rangle \\implies x - y + z = 0$.",
           "Ex 4.3 — Angle between planes uses $\\cos\\theta = \\frac{|\\vec{N}_1\\cdot\\vec{N}_2|}{\\|\\vec{N}_1\\|\\|\\vec{N}_2\\|} = \\frac{4}{3\\sqrt{2}} \\implies \\theta \\approx 19.47^\\circ$. Distance from $(1,1,1)$ to $2x-3y+7z=11$: $$d = \\frac{|2(1)-3(1)+7(1)-11|}{\\sqrt{4+9+49}} = \\frac{|-5|}{\\sqrt{62}} = \\frac{5}{\\sqrt{62}}$$",
           "Ex 4.4 — Parallel planes (ensure matching $(A,B,C)$ coefficients first!): $$d = \\frac{|D_1 - D_2|}{\\sqrt{A^2+B^2+C^2}} = \\frac{|20 - 5|}{\\sqrt{2^2+2^2+1^2}} = \\frac{15}{3} = 5\\text{ units}$$",
-          "Ex 4.5 — Line of intersection of two planes: direction vector $\\vec{V} = \\langle 1,1,1\\rangle\\times\\langle 1,-2,3\\rangle = \\langle 5,-2,-3\\rangle$. Set $z=0$ to find a common point $\\left(\\frac{4}{3}, -\\frac{1}{3}, 0\\right)$: $$x = \\frac{4}{3}+5t,\\quad y = -\\frac{1}{3}-2t,\\quad z = -3t$$"
+          "Ex 4.5 — Line of intersection of two planes: direction vector $\\vec{V} = \\langle 1,1,1\\rangle\\times\\langle 1,-2,3\\rangle = \\langle 5,-2,-3\\rangle$. Set $z=0$ to find a common point $\\left(\\frac{4}{3}, -\\frac{1}{3}, 0\\right)$: $$x = \\frac{4}{3}+5t,\\quad y = -\\frac{1}{3}-2t,\\quad z = -3t$$",
+          "<strong>Parallel planes trap:</strong> Before subtracting $|D_1 - D_2|$, make sure the numbers in front of $x, y, z$ are EXACTLY the same in both equations!"
         ],
         "result": "All 5 plane results verified against P98–P100.",
         "tip": "Remember for parallel planes: make the $(A, B, C)$ coefficients MATCH before using $\\frac{|D_1 - D_2|}{\\|\\vec{N}\\|}$!"
@@ -1638,10 +1708,12 @@
         "title": "Example 1.1 — Directional Derivative (P104)",
         "problem": "$f(x,y,z) = x^2e^{2y}\\cos(z) + z\\ln(x)$ at $P_0(1,0,0)$ in direction $\\vec{v} = 2\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k}$.",
         "steps": [
+          "<strong>Think of standing on a hill:</strong> The gradient $\\nabla f$ points straight uphill (steepest climb). The directional derivative $D_{\\vec{u}}f$ asks: 'If I walk in direction $\\vec{v}$, how steep is the hill?'",
           "Compute all three partial derivatives of $f(x,y,z) = x^2e^{2y}\\cos z + z\\ln x$: $$f_x = 2xe^{2y}\\cos z + \\frac{z}{x}, \\qquad f_y = 2x^2e^{2y}\\cos z, \\qquad f_z = -x^2e^{2y}\\sin z + \\ln x$$",
           "Evaluate $\\nabla f$ at $P_0(1,0,0)$ using $e^0=1,\\; \\cos 0=1,\\; \\sin 0=0,\\; \\ln 1=0$: $$\\nabla f(1,0,0) = \\langle 2(1)(1)(1)+0,\\; 2(1)(1)(1),\\; 0+0\\rangle = \\langle 2, 2, 0\\rangle$$",
           "Normalize direction vector $\\vec{v} = \\langle 2,-1,2\\rangle$ BEFORE dotting (never skip this step!): $$\\|\\vec{v}\\| = \\sqrt{2^2+(-1)^2+2^2} = \\sqrt{9} = 3 \\implies \\hat{u} = \\left\\langle \\frac{2}{3},\\; -\\frac{1}{3},\\; \\frac{2}{3} \\right\\rangle$$",
-          "Compute the directional derivative via the dot product: $$D_{\\hat{u}}f(1,0,0) = \\nabla f\\cdot\\hat{u} = (2)\\!\\left(\\frac{2}{3}\\right) + (2)\\!\\left(-\\frac{1}{3}\\right) + (0)\\!\\left(\\frac{2}{3}\\right) = \\frac{4}{3} - \\frac{2}{3} = \\frac{2}{3}$$"
+          "Compute the directional derivative via the dot product: $$D_{\\hat{u}}f(1,0,0) = \\nabla f\\cdot\\hat{u} = (2)\\!\\left(\\frac{2}{3}\\right) + (2)\\!\\left(-\\frac{1}{3}\\right) + (0)\\!\\left(\\frac{2}{3}\\right) = \\frac{4}{3} - \\frac{2}{3} = \\frac{2}{3}$$",
+          "<strong>#1 Exam Trap:</strong> ALWAYS divide $\\vec{v}$ by its length $\\|\\vec{v}\\|$ to make it a unit vector (length = 1) before taking the dot product!"
         ],
         "result": "$$D_{\\hat{u}} f(1, 0, 0) = \\frac{2}{3}$$",
         "tip": "Forgetting to divide $\\vec{v}$ by $\\|\\vec{v}\\| = 3$ is the #1 mistake on directional derivative exam questions!"
@@ -1650,11 +1722,13 @@
         "title": "Example 1.2 — Max Rate of Change (Hyperbolic) (P105)",
         "problem": "$f(x,y) = \\cosh(xy) + \\cot^{-1}(x-y)$ at $P_0(1,1)$. Find $\\nabla f$, max rate, and $\\vec{u}_{\\max}$.",
         "steps": [
+          "<strong>Two golden gradient facts:</strong> The fastest possible increase is $\\|\\nabla f\\|$ (length of the gradient), and it happens in the exact direction of $\\nabla f$ itself!",
           "Compute partial derivatives of $f(x,y) = \\cosh(xy) + \\cot^{-1}(x-y)$ (recall $(\\cosh u)'=\\sinh u$ and $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$): $$f_x = y\\sinh(xy) - \\frac{1}{1+(x-y)^2}, \\qquad f_y = x\\sinh(xy) + \\frac{1}{1+(x-y)^2}$$",
           "Evaluate at $P_0(1,1)$ (note $(1-1)^2 = 0$, so $\\frac{1}{1+0} = 1$): $$\\nabla f(1,1) = \\langle \\sinh(1) - 1,\\; \\sinh(1) + 1\\rangle$$",
           "Compute the maximum rate of change $\\|\\nabla f(1,1)\\|$ (the $\\mp 2\\sinh(1)$ cross terms cancel!): $$\\|\\nabla f(1,1)\\| = \\sqrt{(\\sinh 1 - 1)^2 + (\\sinh 1 + 1)^2} = \\sqrt{2\\sinh^2(1) + 2}$$",
           "Simplify using the hyperbolic identity $\\sinh^2(1) + 1 = \\cosh^2(1)$: $$\\|\\nabla f(1,1)\\| = \\sqrt{2\\cosh^2(1)} = \\sqrt{2}\\cosh(1) \\approx 2.182$$",
-          "Direction of steepest ascent is the unit vector $\\hat{u}_{\\max} = \\frac{\\nabla f(1,1)}{\\|\\nabla f(1,1)\\|}$."
+          "Direction of steepest ascent is the unit vector $\\hat{u}_{\\max} = \\frac{\\nabla f(1,1)}{\\|\\nabla f(1,1)\\|}$.",
+          "<strong>Algebra identity:</strong> Remember $\\sinh^2(u) + 1 = \\cosh^2(u)$ — it turns messy square roots into clean single terms."
         ],
         "result": "$$\\|\\nabla f(1,1)\\| = \\sqrt{2}\\cosh(1) \\approx 2.182, \\qquad \\hat{u}_{\\max} = \\frac{\\nabla f(1,1)}{\\sqrt{2}\\cosh(1)}$$",
         "tip": "Use the hyperbolic identity $\\sinh^2(u) + 1 = \\cosh^2(u)$ to simplify cleanly!"
@@ -1663,10 +1737,12 @@
         "title": "Example 2.1 & 2.2 — Tangent Planes & Normal Lines (P107)",
         "problem": "Ex 2.1: $x^3+2y^2+z^3+3xyz=7$ at $(1,1,1)$. Ex 2.2: Explicit surface at $(0,0)$.",
         "steps": [
+          "<strong>Why gradient gives the tangent plane:</strong> For any surface $F(x,y,z) = C$, the gradient $\\nabla F(P_0)$ sticks straight out perpendicular to the surface — so it IS the normal vector $\\vec{N}$ of the tangent plane!",
           "Write the implicit surface as $F(x,y,z) = x^3 + 2y^2 + z^3 + 3xyz - 7 = 0$ and compute partials: $$F_x = 3x^2+3yz, \\qquad F_y = 4y+3xz, \\qquad F_z = 3z^2+3xy$$",
           "Evaluate the normal vector $\\vec{N} = \\nabla F(1,1,1)$: $$F_x(1,1,1)=6, \\quad F_y(1,1,1)=7, \\quad F_z(1,1,1)=6 \\implies \\vec{N} = \\langle 6, 7, 6\\rangle$$",
           "Write the tangent plane equation and simplify: $$6(x-1) + 7(y-1) + 6(z-1) = 0 \\implies 6x + 7y + 6z = 19$$",
-          "Write the normal line in both symmetric and parametric forms: $$\\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6} \\qquad (x=1+6t,\\; y=1+7t,\\; z=1+6t)$$"
+          "Write the normal line in both symmetric and parametric forms: $$\\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6} \\qquad (x=1+6t,\\; y=1+7t,\\; z=1+6t)$$",
+          "<strong>Instant check:</strong> Plug $P_0(1,1,1)$ back into $6x+7y+6z=19$: $6+7+6=19$, so the point sits right on your plane!"
         ],
         "result": "$$6x + 7y + 6z = 19, \\qquad \\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6}$$",
         "tip": "Verify $P_0(1,1,1)$ sits ON your plane: $6+7+6 = 19$ ✓."
@@ -1675,10 +1751,12 @@
         "title": "Example 3.1 — Circular Helix Kinematics (P109)",
         "problem": "$\\vec{r}(t) = 3\\cos(2t)\\mathbf{i} + 3\\sin(2t)\\mathbf{j} + 4t\\mathbf{k}$. Find $\\vec{v}(t)$, speed, $\\vec{a}(t)$, and $\\vec{T}(\\frac{\\pi}{4})$.",
         "steps": [
+          "<strong>Motion in 3D is just 3 separate 1D motions:</strong> Differentiate the $x$, $y$, and $z$ parts of position $\\vec{r}(t)$ to get velocity $\\vec{v}(t)$, then differentiate again to get acceleration $\\vec{a}(t)$.",
           "Differentiate $\\vec{r}(t) = 3\\cos(2t)\\mathbf{i} + 3\\sin(2t)\\mathbf{j} + 4t\\mathbf{k}$ component-by-component to get velocity $\\vec{v}(t)$: $$\\vec{v}(t) = -6\\sin(2t)\\mathbf{i} + 6\\cos(2t)\\mathbf{j} + 4\\mathbf{k}$$",
           "Compute speed $\\|\\vec{v}(t)\\|$ using $\\sin^2(2t)+\\cos^2(2t)=1$: $$\\|\\vec{v}(t)\\| = \\sqrt{36\\sin^2(2t) + 36\\cos^2(2t) + 16} = \\sqrt{36+16} = \\sqrt{52} = 2\\sqrt{13}\\ \\text{m/s (Constant!)}$$",
           "Differentiate $\\vec{v}(t)$ to get acceleration $\\vec{a}(t)$: $$\\vec{a}(t) = -12\\cos(2t)\\mathbf{i} - 12\\sin(2t)\\mathbf{j} + 0\\mathbf{k}$$",
-          "Evaluate $\\vec{v}$ at $t=\\frac{\\pi}{4}$ (so $2t=\\frac{\\pi}{2}$, $\\sin\\frac{\\pi}{2}=1$, $\\cos\\frac{\\pi}{2}=0$) and divide by speed $2\\sqrt{13}$: $$\\vec{v}\\!\\left(\\frac{\\pi}{4}\\right) = \\langle -6, 0, 4\\rangle \\implies \\mathbf{T}\\!\\left(\\frac{\\pi}{4}\\right) = \\left\\langle -\\frac{3}{\\sqrt{13}},\\; 0,\\; \\frac{2}{\\sqrt{13}} \\right\\rangle$$"
+          "Evaluate $\\vec{v}$ at $t=\\frac{\\pi}{4}$ (so $2t=\\frac{\\pi}{2}$, $\\sin\\frac{\\pi}{2}=1$, $\\cos\\frac{\\pi}{2}=0$) and divide by speed $2\\sqrt{13}$: $$\\vec{v}\\!\\left(\\frac{\\pi}{4}\\right) = \\langle -6, 0, 4\\rangle \\implies \\mathbf{T}\\!\\left(\\frac{\\pi}{4}\\right) = \\left\\langle -\\frac{3}{\\sqrt{13}},\\; 0,\\; \\frac{2}{\\sqrt{13}} \\right\\rangle$$",
+          "<strong>Speed vs. Velocity:</strong> Velocity $\\vec{v}(t)$ is a vector (arrow); speed $\\|\\vec{v}(t)\\|$ is just its length (a positive number)."
         ],
         "result": "$$v = 2\\sqrt{13}\\,\\text{m/s}, \\qquad \\mathbf{T}\\!\\left(\\frac{\\pi}{4}\\right) = \\left\\langle -\\frac{3}{\\sqrt{13}},\\, 0,\\, \\frac{2}{\\sqrt{13}} \\right\\rangle$$",
         "tip": "Check $\\|\\vec{T}(\\frac{\\pi}{4})\\| = \\sqrt{\\frac{9}{13} + \\frac{4}{13}} = 1$ ✓."
@@ -1687,10 +1765,12 @@
         "title": "Example 3.2 — Space Probe Trajectory (P110)",
         "problem": "$\\vec{r}(t) = \\sinh(2t)\\mathbf{i} + \\cosh(2t)\\mathbf{j} + \\tan^{-1}(t)\\mathbf{k}$. Find $\\vec{v}(0)$, $\\|\\vec{v}(0)\\|$, and $\\vec{a}(0)$.",
         "steps": [
+          "<strong>Stay neat with $\\tan^{-1}(t)$:</strong> Its first derivative is $(1+t^2)^{-1}$. When differentiating a second time for acceleration, use the power/chain rule: $-1(1+t^2)^{-2}(2t) = -\\frac{2t}{(1+t^2)^2}$.",
           "Differentiate $\\vec{r}(t) = \\sinh(2t)\\mathbf{i} + \\cosh(2t)\\mathbf{j} + \\tan^{-1}(t)\\mathbf{k}$ to find velocity $\\vec{v}(t)$: $$\\vec{v}(t) = \\left\\langle 2\\cosh(2t),\\; 2\\sinh(2t),\\; \\frac{1}{1+t^2} \\right\\rangle$$",
           "Evaluate $\\vec{v}(0)$ and speed $\\|\\vec{v}(0)\\|$: $$\\vec{v}(0) = \\langle 2(1),\\; 0,\\; 1\\rangle = \\langle 2, 0, 1\\rangle \\implies \\|\\vec{v}(0)\\| = \\sqrt{4+0+1} = \\sqrt{5} \\approx 2.236$$",
           "Differentiate $\\vec{v}(t)$ to find acceleration $\\vec{a}(t)$ (use chain rule on $(1+t^2)^{-1}$): $$\\vec{a}(t) = \\left\\langle 4\\sinh(2t),\\; 4\\cosh(2t),\\; -\\frac{2t}{(1+t^2)^2} \\right\\rangle$$",
-          "Evaluate $\\vec{a}(0)$: $$\\vec{a}(0) = \\langle 0,\\; 4(1),\\; 0\\rangle = \\langle 0, 4, 0\\rangle$$"
+          "Evaluate $\\vec{a}(0)$: $$\\vec{a}(0) = \\langle 0,\\; 4(1),\\; 0\\rangle = \\langle 0, 4, 0\\rangle$$",
+          "<strong>Quick check at $t=0$:</strong> Plug $t=0$ into every component using $\\sinh(0)=0$ and $\\cosh(0)=1$."
         ],
         "result": "$\\vec{v}(0) = \\langle 2,0,1\\rangle \\mid \\|\\vec{v}(0)\\| = \\sqrt{5} \\approx 2.236 \\mid \\vec{a}(0) = \\langle 0,4,0\\rangle$",
         "tip": "Notice $a(t)$ in the $\\mathbf{k}$-component uses the chain rule on $(1+t^2)^{-1} \\Rightarrow -\\frac{2t}{(1+t^2)^2}$."
@@ -1746,9 +1826,11 @@
         "title": "Example 1.1 — Rectangular Region (P112–P113)",
         "problem": "Evaluate $\\iint_R (x^2 + 2y)\\,dA$ over $R = [0, 2] \\times [0, 1]$.",
         "steps": [
+          "<strong>Think of a double integral like slicing a loaf of bread:</strong> Integrate the INNER integral first (pretend the outer letter is a constant number!), get a clean expression, then integrate the OUTER integral.",
           "Set up the iterated integral over $R = [0,2]\\times[0,1]$: $$I = \\int_{0}^{1}\\int_{0}^{2}(x^2 + 2y)\\,dx\\,dy$$",
           "Evaluate the inner integral with respect to $x$ (hold $y$ constant): $$\\int_{0}^{2}(x^2 + 2y)\\,dx = \\left[\\frac{x^3}{3} + 2xy\\right]_{0}^{2} = \\left(\\frac{8}{3} + 4y\\right) - 0 = \\frac{8}{3} + 4y$$",
-          "Evaluate the outer integral with respect to $y$: $$\\int_{0}^{1}\\left(\\frac{8}{3} + 4y\\right)dy = \\left[\\frac{8y}{3} + 2y^2\\right]_{0}^{1} = \\frac{8}{3} + 2 = \\frac{14}{3}$$"
+          "Evaluate the outer integral with respect to $y$: $$\\int_{0}^{1}\\left(\\frac{8}{3} + 4y\\right)dy = \\left[\\frac{8y}{3} + 2y^2\\right]_{0}^{1} = \\frac{8}{3} + 2 = \\frac{14}{3}$$",
+          "<strong>Rectangle shortcut:</strong> On a rectangle $[0,2]\\times[0,1]$, you can integrate in either order ($dx\\,dy$ or $dy\\,dx$) and get the exact same $\\frac{14}{3}$!"
         ],
         "result": "$$I = \\frac{14}{3}$$",
         "tip": "By Fubini’s Theorem, integrating dy dx gives the exact same answer 14/3!"
@@ -1757,10 +1839,12 @@
         "title": "Example 1.2 — Area Between Curves (P113–P114)",
         "problem": "Find area $R$ bounded by $y = x^2$ and $y = 2x$.",
         "steps": [
+          "<strong>Always sketch the two curves first!</strong> Setting $x^2 = 2x$ tells you where they cross ($x=0$ and $x=2$). Then pick a test point in the middle ($x=1$) to see which curve sits higher.",
           "Find the intersection points by setting $x^2 = 2x$: $$x^2 - 2x = 0 \\implies x(x - 2) = 0 \\implies x = 0,\\; 2$$",
           "Determine which curve is on top between $0$ and $2$: at $x=1$, $y=2(1)=2 > y=1^2=1$, so $y=2x$ is upper and $y=x^2$ is lower.",
           "Evaluate the inner integral in $y$: $$\\int_{x^2}^{2x} 1\\,dy = [y]_{x^2}^{2x} = 2x - x^2$$",
-          "Evaluate the outer integral in $x$: $$A = \\int_{0}^{2}(2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_{0}^{2} = 4 - \\frac{8}{3} = \\frac{4}{3}\\,\\text{units}^2$$"
+          "Evaluate the outer integral in $x$: $$A = \\int_{0}^{2}(2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_{0}^{2} = 4 - \\frac{8}{3} = \\frac{4}{3}\\,\\text{units}^2$$",
+          "<strong>Why top minus bottom:</strong> Area must be positive, so the inner integral always runs from the LOWER curve ($x^2$) up to the UPPER curve ($2x$)."
         ],
         "result": "$$A = \\frac{4}{3}\\,\\text{units}^2$$",
         "tip": "Always confirm which curve is on TOP: at $x = 1$, $2(1) = 2 > 1^2 = 1$."
@@ -1769,11 +1853,13 @@
         "title": "Example 1.3 — Changing Order of Integration (P114–P115)",
         "problem": "Evaluate $\\int_0^1 \\int_y^1 e^{x^2}\\,dx\\,dy$.",
         "steps": [
+          "<strong>When should you reverse the order?</strong> Whenever the inner integral looks impossible (like $\\int e^{x^2}\\,dx$)! Flipping from $dx\\,dy$ to $dy\\,dx$ brings an extra $x$ outside, making $u$-substitution super easy.",
           "Recognize why reversing is required: $\\int e^{x^2}\\,dx$ has no elementary antiderivative, so we CANNOT integrate with respect to $x$ first.",
           "Sketch the region from $0 \\le y \\le 1$ and $y \\le x \\le 1$: it is the triangle bounded by $x=y$ (left), $x=1$ (right), and $y=0$ (bottom).",
           "Re-slice vertically ($dy\\,dx$): As $x$ runs from $0$ to $1$, $y$ runs from $y=0$ up to $y=x$: $$I = \\int_{0}^{1}\\int_{0}^{x} e^{x^2}\\,dy\\,dx$$",
           "Evaluate the inner integral ($e^{x^2}$ is constant w.r.t. $y$): $$\\int_{0}^{x} e^{x^2}\\,dy = e^{x^2}[y]_{0}^{x} = xe^{x^2}$$",
-          "Use $u$-substitution on the outer integral ($u = x^2 \\implies du = 2x\\,dx \\implies x\\,dx = \\frac{1}{2}du$): $$I = \\int_{0}^{1} xe^{x^2}\\,dx = \\left[\\frac{1}{2}e^{x^2}\\right]_{0}^{1} = \\frac{1}{2}(e^1 - e^0) = \\frac{e - 1}{2}$$"
+          "Use $u$-substitution on the outer integral ($u = x^2 \\implies du = 2x\\,dx \\implies x\\,dx = \\frac{1}{2}du$): $$I = \\int_{0}^{1} xe^{x^2}\\,dx = \\left[\\frac{1}{2}e^{x^2}\\right]_{0}^{1} = \\frac{1}{2}(e^1 - e^0) = \\frac{e - 1}{2}$$",
+          "<strong>Double-check the triangle:</strong> Draw the lines $y=0$, $x=1$, and $y=x$ so your new vertical slices go from bottom ($y=0$) to top ($y=x$)."
         ],
         "result": "$$I = \\frac{e - 1}{2}$$",
         "tip": "Impossible inner integral $e^{x^2} dx$? Always reverse the order of integration!"
@@ -1782,10 +1868,12 @@
         "title": "Example 2.1 — Polar Double Integral on Quarter-Disk (P116–P117)",
         "problem": "Evaluate $\\iint_R (x^2+y^2)\\,dA$ on $x^2+y^2 \\le 4$ in the first quadrant.",
         "steps": [
+          "<strong>When to switch to Polar:</strong> Whenever you see $x^2 + y^2$ or a circle/disk/quarter-disk, Polar coordinates turn curved boundaries into simple constant numbers!",
           "Convert to polar coordinates: $x^2+y^2 = r^2$, Jacobian area element $dA = r\\,dr\\,d\\theta$. First-quadrant disk of radius $2$ gives $0 \\le r \\le 2$ and $0 \\le \\theta \\le \\frac{\\pi}{2}$.",
           "Multiply the integrand by the Jacobian $r$: $(r^2)(r) = r^3$: $$I = \\int_{0}^{\\pi/2}\\int_{0}^{2} r^3\\,dr\\,d\\theta$$",
           "Evaluate the inner integral in $r$: $$\\int_{0}^{2} r^3\\,dr = \\left[\\frac{r^4}{4}\\right]_{0}^{2} = \\frac{16}{4} = 4$$",
-          "Evaluate the outer integral in $\\theta$: $$I = \\int_{0}^{\\pi/2} 4\\,d\\theta = 4\\left(\\frac{\\pi}{2}\\right) = 2\\pi$$"
+          "Evaluate the outer integral in $\\theta$: $$I = \\int_{0}^{\\pi/2} 4\\,d\\theta = 4\\left(\\frac{\\pi}{2}\\right) = 2\\pi$$",
+          "<strong>NEVER forget the extra $r$:</strong> Always replace $dA = dx\\,dy$ with $dA = r\\,dr\\,d\\theta$ (so $r^2$ becomes $r^3$!)."
         ],
         "result": "$$I = 2\\pi$$",
         "tip": "Don’t forget the Jacobian $r$! $(r^2)(r\\,dr\\,d\\theta) = r^3\\,dr\\,d\\theta$."
@@ -1794,10 +1882,12 @@
         "title": "Example 2.2 — Cartesian to Polar Conversion (P117–P118)",
         "problem": "Evaluate $\\int_0^2 \\int_0^{\\sqrt{4-x^2}} e^{x^2+y^2}\\,dy\\,dx$.",
         "steps": [
+          "<strong>Spot the signal immediately:</strong> Seeing $\\sqrt{4 - x^2}$ screams 'circle of radius 2!' Because both $x$ and $y$ start at $0$, it's only the first quadrant ($0 \\le \\theta \\le \\frac{\\pi}{2}$).",
           "Identify the region from $0 \\le x \\le 2$ and $0 \\le y \\le \\sqrt{4-x^2}$: it is the quarter-disk $x^2+y^2 \\le 4$ in Quadrant I, so $0 \\le r \\le 2$ and $0 \\le \\theta \\le \\frac{\\pi}{2}$.",
           "Convert $e^{x^2+y^2}\\,dy\\,dx$ to polar coordinates (don't forget the extra $r$!): $$I = \\int_{0}^{\\pi/2}\\int_{0}^{2} e^{r^2}\\,r\\,dr\\,d\\theta$$",
           "Evaluate the inner integral with $u = r^2 \\implies du = 2r\\,dr$: $$\\int_{0}^{2} re^{r^2}\\,dr = \\left[\\frac{1}{2}e^{r^2}\\right]_{0}^{2} = \\frac{1}{2}(e^4 - 1)$$",
-          "Evaluate the outer integral in $\\theta$: $$I = \\int_{0}^{\\pi/2}\\frac{1}{2}(e^4 - 1)\\,d\\theta = \\frac{\\pi}{2}\\cdot\\frac{1}{2}(e^4 - 1) = \\frac{\\pi}{4}(e^4 - 1)$$"
+          "Evaluate the outer integral in $\\theta$: $$I = \\int_{0}^{\\pi/2}\\frac{1}{2}(e^4 - 1)\\,d\\theta = \\frac{\\pi}{2}\\cdot\\frac{1}{2}(e^4 - 1) = \\frac{\\pi}{4}(e^4 - 1)$$",
+          "<strong>Easy $u$-substitution:</strong> That extra Jacobian $r$ sits right next to $e^{r^2}$, letting you substitute $u = r^2$ cleanly!"
         ],
         "result": "$$I = \\frac{\\pi}{4}\\left(e^4 - 1\\right)$$",
         "tip": "Spotting $\\sqrt{R^2 - x^2}$ is the instant signal to switch to polar coordinates!"
@@ -1806,10 +1896,12 @@
         "title": "Example 2.3 — Area Enclosed by Cardioid $r = 2(1+\\cos\\theta)$ (P118)",
         "problem": "Find total area enclosed by $r = 2(1+\\cos\\theta)$.",
         "steps": [
+          "<strong>Use symmetry to cut work in half:</strong> A cardioid $r = 2(1+\\cos\\theta)$ is symmetric top-to-bottom, so integrate the top half ($0$ to $\\pi$) and multiply by $2$!",
           "Exploit symmetry about the polar axis: integrate $\\theta$ from $0$ to $\\pi$ and double the integral: $$A = 2\\int_{0}^{\\pi}\\int_{0}^{2(1+\\cos\\theta)} r\\,dr\\,d\\theta$$",
           "Evaluate the inner integral in $r$ and expand $(1+\\cos\\theta)^2$: $$\\int_{0}^{2(1+\\cos\\theta)} r\\,dr = \\left[\\frac{r^2}{2}\\right]_{0}^{2(1+\\cos\\theta)} = \\frac{4(1+\\cos\\theta)^2}{2} = 2(1 + 2\\cos\\theta + \\cos^2\\theta)$$",
           "Apply the half-angle identity $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$ and combine constants ($1 + \\frac{1}{2} = \\frac{3}{2}$): $$A = 4\\int_{0}^{\\pi}\\left(\\frac{3}{2} + 2\\cos\\theta + \\frac{1}{2}\\cos 2\\theta\\right)d\\theta$$",
-          "Integrate term-by-term and evaluate from $0$ to $\\pi$ (both $\\sin\\pi = 0$ and $\\sin 2\\pi = 0$ vanish!): $$A = 4\\left[\\frac{3}{2}\\theta + 2\\sin\\theta + \\frac{1}{4}\\sin 2\\theta\\right]_{0}^{\\pi} = 4\\left(\\frac{3\\pi}{2}\\right) = 6\\pi\\,\\text{units}^2$$"
+          "Integrate term-by-term and evaluate from $0$ to $\\pi$ (both $\\sin\\pi = 0$ and $\\sin 2\\pi = 0$ vanish!): $$A = 4\\left[\\frac{3}{2}\\theta + 2\\sin\\theta + \\frac{1}{4}\\sin 2\\theta\\right]_{0}^{\\pi} = 4\\left(\\frac{3\\pi}{2}\\right) = 6\\pi\\,\\text{units}^2$$",
+          "<strong>Must-know identity:</strong> Anytime you see $\\cos^2\\theta$ inside an integral, swap it for $\\frac{1 + \\cos 2\\theta}{2}$ right away."
         ],
         "result": "$$A = 6\\pi\\,\\text{units}^2$$",
         "tip": "Memorize $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$ and $\\sin^2\\theta = \\frac{1-\\cos 2\\theta}{2}$ for polar area exams!"
@@ -1848,7 +1940,7 @@
     "title": "Extra Questions — Midterm Exams (2026–2027)",
     "pdfPages": "Pages 120–124 (5 Scanned Midterm Exam Papers)",
     "accent": "yellow",
-    "coverageNote": "Contains ALL 15 official midterm exam questions from the last 5 scanned pages of math_3.pdf: AI & Robotics Dept. (Morning P120, Evening-A P121, Evening-B P122) and Computer Eng. Dept. (Morning P123, Evening P124). Every single problem is solved slowly and clearly, like explaining it to a high school student!",
+    "coverageNote": "Contains ALL 15 official midterm exam questions from the last 5 scanned pages of math_3.pdf: AI & Robotics Dept. (Morning P120, Evening-A P121, Evening-B P122) and Computer Eng. Dept. (Morning P123, Evening P124). Every single problem is solved clearly and step by step, clearly and step by step, without skipping any algebra!",
     "realLife": [
       "Practice Under Real Exam Pressure: All 15 questions come straight from real 2026–2027 midterm papers (1.5 hour exams, 3 questions each).",
       "Spot the Repeating Patterns: Notice how Fourier Series, Laplace/Clairaut checks, cylinder/cone rates, and tank optimization appear across almost every paper!",
@@ -1878,7 +1970,7 @@
           "Put $a_0$ and the odd terms ($n = 1, 3, 5, \\dots$) into the series template! Notice $n^2$ gives $1, 9, 25, \\dots$."
         ],
         "result": "$$f(x) = \\frac{\\pi}{2} + \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos 3x}{9} + \\frac{\\cos 5x}{25} + \\cdots\\right)$$",
-        "tip": "High school sanity check: at $x = \\frac{\\pi}{2}$ (midpoint), the true value is $\\pi - \\frac{\\pi}{2} = \\frac{\\pi}{2}$. Plug $x = \\frac{\\pi}{2}$ into our answer: every $\\cos(\\text{odd}\\cdot\\frac{\\pi}{2}) = 0$, so our series gives EXACTLY $\\frac{\\pi}{2}$!"
+        "tip": "Quick sanity check: at $x = \\frac{\\pi}{2}$ (midpoint), the true value is $\\pi - \\frac{\\pi}{2} = \\frac{\\pi}{2}$. Plug $x = \\frac{\\pi}{2}$ into our answer: every $\\cos(\\text{odd}\\cdot\\frac{\\pi}{2}) = 0$, so our series gives EXACTLY $\\frac{\\pi}{2}$!"
       },
       {
         "title": "Exam 1 (P120) — Q2: Does u = x·cot⁻¹(y/x) + y·ln(x² + y²) Satisfy Laplace's Equation?",
@@ -3811,6 +3903,7 @@
         "title": "مثال 1 — دالة خطوة دورية متقطعة (P5–P6)",
         "problem": "أوجد $T$ و $\\omega_0$ ومتسلسلة فورير للدالة $f(x) = -3$ للفترة $-5 < x < 0$، و $f(x) = 3$ للفترة $0 < x < 5$ ($T = 10$).",
         "steps": [
+          "<strong>البداية ببساطة:</strong> متسلسلة فورير تحوّل أي موجة دورية إلى مجموع موجات جيب وجيب تمام ناعمة. أولاً نجد طول الدورة الكلية $T$، ونصف الفترة $L$، والتردد الزاوي $\\omega_0$.",
           "تحديد معاملات الدورة: الدالة معرّفة على الفترة $-5 < x < 5$، لذا طول الدورة الكلي $T = 5 - (-5) = 10$، ونصف الفترة $L = \\frac{T}{2} = 5$، والتردد الزاوي $\\omega_0 = \\frac{2\\pi}{T} = \\frac{\\pi}{5}$.",
           "إعداد تكامل الحد الثابت (المتوسط) $a_0$ بتقسيم الفترة عند $x = 0$: $$a_0 = \\frac{1}{T}\\int_{-L}^{L} f(x)\\,dx = \\frac{1}{10}\\left[\\int_{-5}^{0}(-3)\\,dx + \\int_{0}^{5} 3\\,dx\\right]$$",
           "حساب التكاملين المحدودين للحد $a_0$: $$a_0 = \\frac{1}{10}\\left([-3x]_{-5}^{0} + [3x]_{0}^{5}\\right) = \\frac{1}{10}\\Big[(0 - 15) + (15 - 0)\\Big] = \\frac{1}{10}(0) = 0$$",
@@ -3820,7 +3913,8 @@
           "إعداد ومكاملة معامل الجيب $b_n$ باستخدام $\\int \\sin(kx)\\,dx = -\\frac{1}{k}\\cos(kx)$: $$b_n = \\frac{1}{5}\\left[\\frac{15}{n\\pi}\\cos\\!\\left(\\frac{n\\pi x}{5}\\right)\\right]_{-5}^{0} + \\frac{1}{5}\\left[-\\frac{15}{n\\pi}\\cos\\!\\left(\\frac{n\\pi x}{5}\\right)\\right]_{0}^{5}$$",
           "اختصار العدد $5$ والتعويض بالحدود مع $\\cos(0)=1$ و $\\cos(-n\\pi)=\\cos(n\\pi)$: $$b_n = \\frac{3}{n\\pi}\\Big[(1 - \\cos(n\\pi)) + (-\\cos(n\\pi) + 1)\\Big] = \\frac{6}{n\\pi}\\big[1 - \\cos(n\\pi)\\big]$$",
           "فحص قيم $n$ الزوجية والفردية باستخدام $\\cos(n\\pi)=(-1)^n$: عند $n$ الزوجي يصبح $1-1=0 \\Rightarrow b_n=0$، وعند $n$ الفردي يصبح $1-(-1)=2 \\Rightarrow b_n = \\frac{12}{n\\pi}$.",
-          "التعويض بـ $n = 1, 3, 5, \\dots$ في $\\sum b_n \\sin\\!\\left(\\frac{n\\pi x}{5}\\right)$ وإخراج العامل المشترك $\\frac{12}{\\pi}$ لكتابة المتسلسلة النهائية."
+          "التعويض بـ $n = 1, 3, 5, \\dots$ في $\\sum b_n \\sin\\!\\left(\\frac{n\\pi x}{5}\\right)$ وإخراج العامل المشترك $\\frac{12}{\\pi}$ لكتابة المتسلسلة النهائية.",
+          "<strong>تحقق سريع:</strong> عند نقطة القفزة $x=0$ تعطي المتسلسلة $\\sin(0)=0$ وهو منتصف القفزة بين $-3$ و $+3$ بالضبط!"
         ],
         "result": "$$f(x) = \\frac{12}{\\pi}\\left(\\sin\\frac{\\pi x}{5} + \\frac{1}{3}\\sin\\frac{3\\pi x}{5} + \\frac{1}{5}\\sin\\frac{5\\pi x}{5} + \\cdots\\right)$$",
         "tip": "ملاحظة سريعة: أي دالة خطوة متناظرة تنقلب من $-A$ إلى $+A$ على $[-L, L]$ يكون فيها $a_0=0$ و $a_n=0$ و $b_n = \\frac{4A}{n\\pi}$ للأعداد الفردية (هنا $A=3 \\Rightarrow \\frac{12}{n\\pi}$)."
@@ -3829,6 +3923,7 @@
         "title": "مثال 2 — الموجة المربعة المتناظرة (P7–P8)",
         "problem": "أوجد متسلسلة فورير للدالة $f(x) = -k$ للفترة $-\\pi < x < 0$، و $f(x) = k$ للفترة $0 < x < \\pi$ ($T = 2\\pi$).",
         "steps": [
+          "<strong>الفكرة الأساسية:</strong> الموجة المربعة تتقلب بالتناظر بين $-k$ و $+k$. وبما أنها دالة فردية، يمكنك اختصار نصف الحل فوراً!",
           "تحديد معاملات الدورة: الفترة هي $-\\pi < x < \\pi$، لذا $T = 2\\pi$، ونصف الفترة $L = \\pi$، والتردد الزاوي $\\omega_0 = \\frac{2\\pi}{2\\pi} = 1$.",
           "فحص التناظر (الزوجية والفردية): نلاحظ أن $f(-x) = -f(x)$، إذن الدالة فردية تماماً.",
           "التحقق من $a_0 = 0$: $$a_0 = \\frac{1}{2\\pi}\\left[\\int_{-\\pi}^{0}(-k)\\,dx + \\int_{0}^{\\pi} k\\,dx\\right] = \\frac{1}{2\\pi}(-k\\pi + k\\pi) = 0$$",
@@ -3836,7 +3931,8 @@
           "حساب $b_n$ باستغلال التناظر: حاصل ضرب $f(x)\\sin(nx)$ هو (فردية $\\times$ فردية = زوجية)، فنضاعف التكامل على $[0,\\pi]$: $$b_n = \\frac{2}{\\pi}\\int_{0}^{\\pi} k\\sin(nx)\\,dx = \\frac{2k}{\\pi}\\left[-\\frac{\\cos(nx)}{n}\\right]_{0}^{\\pi}$$",
           "التعويض بالحدين $x=\\pi$ و $x=0$: $$b_n = \\frac{2k}{n\\pi}\\big[-\\cos(n\\pi) - (-1)\\big] = \\frac{2k}{n\\pi}\\big[1 - (-1)^n\\big]$$",
           "فحص الزوجي والفردي: إذا كان $n$ زوجياً فإن $b_n=0$، وإذا كان $n$ فردياً فإن $b_n = \\frac{4k}{n\\pi}$.",
-          "التعويض بـ $n=1,3,5,7,\\dots$ في المتسلسلة وإخراج العامل المشترك $\\frac{4k}{\\pi}$."
+          "التعويض بـ $n=1,3,5,7,\\dots$ في المتسلسلة وإخراج العامل المشترك $\\frac{4k}{\\pi}$.",
+          "<strong>تحقق سريع:</strong> عند $x=\\frac{\\pi}{2}$ يعطي المجموع $\\frac{4k}{\\pi}\\cdot\\frac{\\pi}{4}=k$ وهي القيمة الحقيقية!"
         ],
         "result": "$$f(x) = \\frac{4k}{\\pi}\\left(\\sin x + \\frac{1}{3}\\sin 3x + \\frac{1}{5}\\sin 5x + \\frac{1}{7}\\sin 7x + \\cdots\\right)$$",
         "tip": "جرّب هذا المثال مباشرةً في مختبر فورير التفاعلي! لاحظ كيف تسبب الحواف الحادة ظاهرة غيبس (Gibbs overshoot)."
@@ -3845,6 +3941,7 @@
         "title": "مثال 3 — الدالة التربيعية الدورية $f(x) = x^2$ (P9–P10)",
         "problem": "أوجد متسلسلة فورير للدالة $f(x) = x^2$ على الفترة $0 < x < 2\\pi$ بدورة $T = 2\\pi$.",
         "steps": [
+          "<strong>معنى الحد $a_0$:</strong> اعتبر $a_0$ متوسط ارتفاع المنحنى $x^2$ على الفترة $[0, 2\\pi]$ قبل إضافة أي موجات.",
           "معاملات الدورة: الفترة $0 < x < 2\\pi$، لذا $T = 2\\pi$ و $L = \\pi$ و $\\omega_0 = 1$.",
           "حساب الحد المستمر $a_0$: $$a_0 = \\frac{1}{2\\pi}\\int_{0}^{2\\pi} x^2\\,dx = \\frac{1}{2\\pi}\\left[\\frac{x^3}{3}\\right]_{0}^{2\\pi} = \\frac{1}{2\\pi}\\cdot\\frac{8\\pi^3}{3} = \\frac{4\\pi^2}{3}$$",
           "إعداد $a_n = \\frac{1}{\\pi}\\int_{0}^{2\\pi} x^2\\cos(nx)\\,dx$ وتطبيق التكامل بالتجزئة الجدولي مرتين (مشتقات $u$: $x^2 \\to 2x \\to 2 \\to 0$؛ تكاملات $dv$: $\\cos(nx) \\to \\frac{\\sin(nx)}{n} \\to -\\frac{\\cos(nx)}{n^2} \\to -\\frac{\\sin(nx)}{n^3}$).",
@@ -3853,7 +3950,8 @@
           "إعداد $b_n = \\frac{1}{\\pi}\\int_{0}^{2\\pi} x^2\\sin(nx)\\,dx$ وتطبيق التكامل بالتجزئة الجدولي مرتين (تكاملات $dv$: $\\sin(nx) \\to -\\frac{\\cos(nx)}{n} \\to -\\frac{\\sin(nx)}{n^2} \\to \\frac{\\cos(nx)}{n^3}$).",
           "تجميع الدالة الأصلية لـ $b_n$: $$b_n = \\frac{1}{\\pi}\\left[-\\frac{x^2\\cos(nx)}{n} + \\frac{2x\\sin(nx)}{n^2} + \\frac{2\\cos(nx)}{n^3}\\right]_{0}^{2\\pi}$$",
           "التعويض بـ $2\\pi$ و $0$: تتلاشى حدود الجيب، ويُلغي $\\frac{2}{n^3} - \\frac{2}{n^3} = 0$ بعضهما، ويبقى الحد الأول فقط: $$b_n = \\frac{1}{\\pi}\\left(-\\frac{(2\\pi)^2(1)}{n} - 0\\right) = -\\frac{4\\pi}{n}$$",
-          "تجميع $a_0$ و $a_n$ و $b_n$ داخل الصيغة العامة لمتسلسلة فورير."
+          "تجميع $a_0$ و $a_n$ و $b_n$ داخل الصيغة العامة لمتسلسلة فورير.",
+          "<strong>انتبه لحدود الفترة:</strong> لأن الفترة هي $[0, 2\\pi]$ فإن $\\cos(2n\\pi)=+1$ دائماً ولا توجد إشارة متناوبة $(-1)^n$!"
         ],
         "result": "$$f(x) = \\frac{4\\pi^2}{3} + 4\\sum_{n=1}^{\\infty}\\frac{\\cos(nx)}{n^2} - 4\\pi\\sum_{n=1}^{\\infty}\\frac{\\sin(nx)}{n}$$",
         "tip": "انتبه لحدود التكامل: على الفترة $[0, 2\\pi]$ فإن $\\cos(2n\\pi) = +1$ دائماً فلا توجد إشارة متناوبة $(-1)^n$!"
@@ -3862,13 +3960,15 @@
         "title": "مثال 4 — موجة سن المنشار $f(x) = x$ (P10–P11)",
         "problem": "أوجد متسلسلة فورير للدالة $f(x) = x$ على الفترة $-\\pi < x < \\pi$ بدورة $T = 2\\pi$.",
         "steps": [
+          "<strong>استفد من التناظر أولاً:</strong> لأن $f(x)=x$ خط مائل يمر بنقطة الأصل، يلغي نصفه الموجب نصفه السالب، إذن $a_0=0$ و $a_n=0$.",
           "معاملات الدورة: على الفترة $-\\pi < x < \\pi$ يكون $T = 2\\pi$ و $L = \\pi$ و $\\omega_0 = 1$.",
           "استخدام التناظر مباشرة: الدالة $f(x) = x$ فردية على $[-\\pi,\\pi]$، إذن $a_0 = 0$ و $a_n = 0$ فوراً بدون تكامل.",
           "إعداد تكامل $b_n$ باستخدام زوجية $x\\sin(nx)$: $$b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} x\\sin(nx)\\,dx = \\frac{2}{\\pi}\\int_{0}^{\\pi} x\\sin(nx)\\,dx$$",
           "التكامل بالتجزئة بفرض $u=x,\\; dv=\\sin(nx)\\,dx \\implies du=dx,\\; v=-\\frac{\\cos(nx)}{n}$: $$b_n = \\frac{2}{\\pi}\\left(\\left[-\\frac{x\\cos(nx)}{n}\\right]_{0}^{\\pi} + \\frac{1}{n}\\int_{0}^{\\pi}\\cos(nx)\\,dx\\right)$$",
           "حساب التكامل المتبقي لجيب التمام: $$b_n = \\frac{2}{\\pi}\\left[-\\frac{x\\cos(nx)}{n} + \\frac{\\sin(nx)}{n^2}\\right]_{0}^{\\pi}$$",
           "التعويض بالحدود مع $\\sin(n\\pi)=\\sin(0)=0$ و $\\cos(n\\pi)=(-1)^n$: $$b_n = \\frac{2}{\\pi}\\left(-\\frac{\\pi(-1)^n}{n} - 0\\right) = -\\frac{2(-1)^n}{n} = \\frac{2(-1)^{n+1}}{n}$$",
-          "حساب أول أربعة معاملات ($n=1,2,3,4$): $b_1=+2,\\; b_2=-1,\\; b_3=+\\frac{2}{3},\\; b_4=-\\frac{1}{2}$، ثم إخراج $2$ كعامل مشترك."
+          "حساب أول أربعة معاملات ($n=1,2,3,4$): $b_1=+2,\\; b_2=-1,\\; b_3=+\\frac{2}{3},\\; b_4=-\\frac{1}{2}$، ثم إخراج $2$ كعامل مشترك.",
+          "<strong>ملاحظة:</strong> الإشارات تتناوب $(+, -, +, -)$ بدءاً من الموجب عند $n=1$."
         ],
         "result": "$$f(x) = 2\\left(\\sin x - \\frac{1}{2}\\sin 2x + \\frac{1}{3}\\sin 3x - \\frac{1}{4}\\sin 4x + \\cdots\\right)$$",
         "tip": "احفظ الإشارة المتناوبة: $(-1)^{n+1}$ تبدأ موجبة (+1 عند n=1، ثم −1/2 عند n=2، ثم +1/3 عند n=3)."
@@ -3910,10 +4010,12 @@
         "title": "مثال 1 — تصنيف التناظر (زوجية / فردية / لا شيء) (P24)",
         "problem": "صنّف الدوال التالية: (1) $x\\sin(x)$، (2) $\\frac{\\cos(x)}{x}$، (3) $x + x^2$ كدوال زوجية أو فردية أو غير ذلك.",
         "steps": [
+          "<strong>حيلة سهلة للتذكر:</strong> الدالة <em>الزوجية</em> مرآة حول محور $y$ (مثل $x^2$ و $\\cos x$)، والدالة <em>الفردية</em> تدوير $180^\\circ$ حول الأصل (مثل $x$ و $\\sin x$). عوّض $(-x)$ مكان كل $x$ وبسّط!",
           "تذكّر القاعدة: الدالة زوجية إذا كان $f(-x) = f(x)$، وفردية إذا كان $f(-x) = -f(x)$، مع تذكّر أن $\\sin(-x)=-\\sin(x)$ و $\\cos(-x)=\\cos(x)$.",
           "الفرع (1) — فحص $f(x) = x\\sin(x)$: نعوّض $-x$ بدل $x$: $$f(-x) = (-x)\\sin(-x) = (-x)(-\\sin x) = +x\\sin(x) = f(x)$$ إذن الدالة زوجية (Even).",
           "الفرع (2) — فحص $f(x) = \\frac{\\cos(x)}{x}$: نعوّض $-x$ بدل $x$: $$f(-x) = \\frac{\\cos(-x)}{-x} = \\frac{\\cos(x)}{-x} = -\\frac{\\cos(x)}{x} = -f(x)$$ إذن الدالة فردية (Odd).",
-          "الفرع (3) — فحص $f(x) = x + x^2$: نعوّض $-x$ بدل $x$: $$f(-x) = (-x) + (-x)^2 = -x + x^2$$ نقارنها مع $f(x)=x+x^2$ (غير متساويتين) ومع $-f(x)=-x-x^2$ (غير متساويتين). إذن الدالة لا زوجية ولا فردية (Neither)."
+          "الفرع (3) — فحص $f(x) = x + x^2$: نعوّض $-x$ بدل $x$: $$f(-x) = (-x) + (-x)^2 = -x + x^2$$ نقارنها مع $f(x)=x+x^2$ (غير متساويتين) ومع $-f(x)=-x-x^2$ (غير متساويتين). إذن الدالة لا زوجية ولا فردية (Neither).",
+          "<strong>انتبه للإشارات:</strong> $(-x)^2 = +x^2$ (الأس الزوجي يلغي السالب)، أما $\\sin(-x) = -\\sin x$ (السالب يخرج للخارج)."
         ],
         "result": "(1) زوجية (Even)  |  (2) فردية (Odd)  |  (3) لا شيء (Neither)",
         "tip": "قاعدة سريعة: فردية $\\times$ فردية = زوجية، زوجية $\\div$ فردية = فردية، زوجية $+$ فردية = لا شيء."
@@ -3922,6 +4024,7 @@
         "title": "مثال 2 — الدالة الزوجية $f(x) = |x|$ (P25)",
         "problem": "أوجد متسلسلة فورير للدالة $f(x) = |x|$ على الفترة $-\\pi < x < \\pi$ ($T = 2\\pi$).",
         "steps": [
+          "<strong>لماذا $|x|$ زوجية؟</strong> القيمة المطلقة تحوّل السالب لموجب دائماً، إذن $|-x|=|x|$، وبالتالي $b_n = 0$ مباشرةً.",
           "فحص التناظر على $[-\\pi,\\pi]$ ($L=\\pi$): بما أن $f(-x)=|-x|=|x|=f(x)$ فهي دالة زوجية، لذا $b_n = 0$ مباشرة.",
           "حساب $a_0$ على نصف الفترة الموجب $[0,\\pi]$ (حيث $|x| = x$): $$a_0 = \\frac{1}{\\pi}\\int_{0}^{\\pi} x\\,dx = \\frac{1}{\\pi}\\left[\\frac{x^2}{2}\\right]_{0}^{\\pi} = \\frac{\\pi}{2}$$",
           "إعداد تكامل $a_n$ بصيغة الدالة الزوجية: $$a_n = \\frac{2}{\\pi}\\int_{0}^{\\pi} x\\cos(nx)\\,dx$$",
@@ -3929,7 +4032,8 @@
           "إكمال التكامل المتبقي: $$a_n = \\frac{2}{\\pi}\\left[\\frac{x\\sin(nx)}{n} + \\frac{\\cos(nx)}{n^2}\\right]_{0}^{\\pi}$$",
           "التعويض بالحدين $\\pi$ و $0$ مع $\\sin(n\\pi)=\\sin(0)=0$ و $\\cos(0)=1$: $$a_n = \\frac{2}{\\pi}\\left(\\frac{\\cos(n\\pi)}{n^2} - \\frac{1}{n^2}\\right) = \\frac{2}{n^2\\pi}\\big[(-1)^n - 1\\big]$$",
           "فحص زوجية وفردية $n$: الزوجي يعطي $1-1=0 \\Rightarrow a_n=0$، والفردي يعطي $(-1)-1=-2 \\Rightarrow a_n = -\\frac{4}{n^2\\pi}$.",
-          "التعويض بـ $n=1,3,5,\\dots$ ($n^2=1,9,25,\\dots$) وإخراج العامل المشترك $-\\frac{4}{\\pi}$."
+          "التعويض بـ $n=1,3,5,\\dots$ ($n^2=1,9,25,\\dots$) وإخراج العامل المشترك $-\\frac{4}{\\pi}$.",
+          "<strong>تحقق سريع:</strong> عند $x=0$ يعطي الناتج $\\frac{\\pi}{2} - \\frac{4}{\\pi}\\cdot\\frac{\\pi^2}{8} = 0$ مطابقاً لـ $|0|=0$!"
         ],
         "result": "$$f(x) = \\frac{\\pi}{2} - \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos 3x}{9} + \\frac{\\cos 5x}{25} + \\cdots\\right)$$",
         "tip": "بما أن $|x|$ دالة مستمرة، فإن معاملاتها تتناقص بمعدل $\\frac{1}{n^2}$ — أسرع بكثير من الموجة المربعة ($\\frac{1}{n}$)."
@@ -3938,12 +4042,14 @@
         "title": "مثال 3 — متسلسلة الجيب لنصف المدى للدالة $f(x) = 2$ (P27)",
         "problem": "مدّد الدالة $f(x) = 2$ على الفترة $0 < x < \\pi$ ($L = \\pi$) إلى متسلسلة جيب لنصف المدى.",
         "steps": [
+          "<strong>لماذا نصف مدى؟</strong> الدالة معرّفة فقط على $[0,\\pi]$. ولصنع متسلسلة جيب، نمدّدها بشكل فردي معكوس على $[-\\pi,0]$!",
           "تحديد معاملات نصف المدى: الدالة معرّفة على $0 < x < \\pi$، إذن $L = \\pi$ و $\\frac{n\\pi x}{L} = nx$.",
           "التمديد الفردي للحصول على متسلسلة جيب يعني فوراً أن $a_0 = 0$ و $a_n = 0$.",
           "إعداد تكامل معامل الجيب $b_n$: $$b_n = \\frac{2}{\\pi}\\int_{0}^{\\pi} 2\\sin(nx)\\,dx = \\frac{4}{\\pi}\\int_{0}^{\\pi}\\sin(nx)\\,dx$$",
           "إجراء التكامل والتعويض بالحدود: $$b_n = \\frac{4}{\\pi}\\left[-\\frac{\\cos(nx)}{n}\\right]_{0}^{\\pi} = \\frac{4}{n\\pi}\\big[1 - \\cos(n\\pi)\\big] = \\frac{4}{n\\pi}\\big[1 - (-1)^n\\big]$$",
           "فحص الزوجي والفردي: عند $n$ الزوجي $b_n = 0$، وعند $n$ الفردي $b_n = \\frac{8}{n\\pi}$.",
-          "التعويض بـ $n=1,3,5,\\dots$ وإخراج $\\frac{8}{\\pi}$ كعامل مشترك."
+          "التعويض بـ $n=1,3,5,\\dots$ وإخراج $\\frac{8}{\\pi}$ كعامل مشترك.",
+          "<strong>تحقق سريع:</strong> مطابقة تماماً لمثال 2 بالمحاضرة 1 عند $k=2$!"
         ],
         "result": "$$f(x) = \\frac{8}{\\pi}\\left(\\sin x + \\frac{\\sin 3x}{3} + \\frac{\\sin 5x}{5} + \\cdots\\right)$$",
         "tip": "لاحظ أنها مطابقة تماماً لمثال 2 في المحاضرة الأولى عند $k = 2$!"
@@ -3952,6 +4058,7 @@
         "title": "مثال 4 — متسلسلتا جيب التمام والجيب لنصف المدى لـ $f(x) = 1 - x$ (P28)",
         "problem": "مدّد $f(x) = 1 - x$ على $0 < x < 1$ ($L = 1$) إلى: (a) متسلسلة جيب تمام، (b) متسلسلة جيب.",
         "steps": [
+          "<strong>انتبه أن $L=1$:</strong> الفترة هي $0 < x < 1$ وليست $(0,\\pi)$، لذا تصبح الزاوية داخل $\\sin$ و $\\cos$ هي $n\\pi x$.",
           "تحديد نصف الفترة: الدالة على $0 < x < 1$، إذن $L = 1$ وتصبح الزاوية $\\frac{n\\pi x}{L} = n\\pi x$.",
           "(a) متسلسلة جيب التمام — حساب $a_0$: $$a_0 = \\int_{0}^{1}(1-x)\\,dx = \\left[x - \\frac{x^2}{2}\\right]_{0}^{1} = 1 - \\frac{1}{2} = \\frac{1}{2}$$",
           "(a) تكامل $a_n = 2\\int_{0}^{1}(1-x)\\cos(n\\pi x)\\,dx$ بالتجزئة ($u=1-x,\\; du=-dx,\\; v=\\frac{\\sin(n\\pi x)}{n\\pi}$): $$a_n = 2\\left[\\frac{(1-x)\\sin(n\\pi x)}{n\\pi} - \\frac{\\cos(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{1}$$",
@@ -3959,7 +4066,8 @@
           "(a) التبسيط: الزوجي يعطي $a_n = 0$، والفردي يعطي $a_n = \\frac{4}{n^2\\pi^2}$.",
           "(b) متسلسلة الجيب — تكامل $b_n = 2\\int_{0}^{1}(1-x)\\sin(n\\pi x)\\,dx$ بالتجزئة: $$b_n = 2\\left[-\\frac{(1-x)\\cos(n\\pi x)}{n\\pi} - \\frac{\\sin(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{1}$$",
           "(b) التعويض بالحدود: عند $x=1$ يساوي القوس صفراً، وعند $x=0$ يساوي $-\\frac{1}{n\\pi}$، إذن: $$b_n = 2\\left(0 - \\left(-\\frac{1}{n\\pi}\\right)\\right) = \\frac{2}{n\\pi}$$",
-          "كتابة الحدود الأولى لكلتا المتسلسلتين (الفردي فقط لجيب التمام، وكل الأعداد الموجبة للجيب)."
+          "كتابة الحدود الأولى لكلتا المتسلسلتين (الفردي فقط لجيب التمام، وكل الأعداد الموجبة للجيب).",
+          "<strong>الفرق المهم:</strong> متسلسلة جيب التمام أسرع تقارباً ($\\frac{1}{n^2}$) لأن التمديد الزوجي لـ $1-x$ متصل بدون قفزات!"
         ],
         "result": "$$(a)\\; f(x) = \\frac{1}{2} + \\frac{4}{\\pi^2}\\left(\\cos\\pi x + \\frac{\\cos 3\\pi x}{9} + \\cdots\\right)$$ $$(b)\\; f(x) = \\frac{2}{\\pi}\\left(\\sin\\pi x + \\frac{\\sin 2\\pi x}{2} + \\frac{\\sin 3\\pi x}{3} + \\cdots\\right)$$",
         "tip": "استخدم $L = 1$ بدقة: اكتب دائماً $\\frac{n\\pi x}{L} = n\\pi x$ داخل $\\sin$ و $\\cos$!"
@@ -4001,11 +4109,13 @@
         "title": "مثال 1.1 و 1.2 — تعويض الدوال متعددة المتغيرات (P36–P37)",
         "problem": "مثال 1.1: احسب قيمة $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ عند $(\\frac{\\pi}{2},1)$ وعند $(1,e-1)$. مثال 1.2: احسب $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ عند $(1,\\frac{\\pi}{2},1)$.",
         "steps": [
+          "<strong>طريقة التعويض البسيطة:</strong> عوّض كل حرف ($x, y, z$) برقمه خطوةً بخطوة قبل تبسيط أي دالة مثلثية أو لوغاريتم.",
           "مثال 1.1(a) — نعوّض $(x,y)=(\\frac{\\pi}{2},1)$ مباشرة: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\right) + \\ln\\!\\left(\\frac{\\pi}{2}+1\\right)$$",
           "نبسّط باستخدام $\\cos(\\frac{\\pi}{2})=0$ وتوحيد المقامات $\\frac{\\pi}{2}+1=\\frac{\\pi+2}{2}$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
           "مثال 1.1(b) — نعوّض $(x,y)=(1,e-1)$: $$f(1,e-1) = (1)^2(e-1) + \\cos(e-1) + \\ln(1+e-1) = (e-1) + \\cos(e-1) + \\ln(e)$$",
           "بما أن $\\ln(e)=1$، يختصر $+1$ مع $-1$: $$f(1,e-1) = e + \\cos(e-1)$$",
-          "مثال 1.2 — نعوّض $(1,\\frac{\\pi}{2},1)$: $$w = (1)^2\\!\\left(\\frac{\\pi}{2}\\right)(1) + e^{2}\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1} = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$"
+          "مثال 1.2 — نعوّض $(1,\\frac{\\pi}{2},1)$: $$w = (1)^2\\!\\left(\\frac{\\pi}{2}\\right)(1) + e^{2}\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1} = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
+          "<strong>قيم أساسية:</strong> $\\cos(\\frac{\\pi}{2})=0$، $\\sin(\\frac{\\pi}{2})=1$، و $\\ln(e)=1$."
         ],
         "result": "$$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\quad f(1, e-1) = e + \\cos(e-1), \\quad w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
         "tip": "عوّض جميع الإحداثيات أولاً قبل تبسيط الدوال المثلثية أو اللوغاريتمية."
@@ -4014,10 +4124,12 @@
         "title": "مثال 2.1 و 2.2 — المشتقات الجزئية من الرتبة الأولى (P38)",
         "problem": "مثال 2.1: $f = x^3y^2 + 4x^2y - 7y^3 + 5x$. مثال 2.2: $f = e^{2x}\\sin(3x+2y)$.",
         "steps": [
+          "<strong>القاعدة الذهبية للمشتقات الجزئية:</strong> عند الاشتقاق بالنسبة لـ $x$، اعتبر كل $y$ كأنه رقم عادي مثل $5$! والعكس عند الاشتقاق بالنسبة لـ $y$.",
           "مثال 2.1 — نجد $f_x$ باعتبار $y$ ثابتاً (لذا مشتقة $-7y^3$ صفر): $$f_x = 3x^2y^2 + 8xy + 5$$",
           "مثال 2.1 — نجد $f_y$ باعتبار $x$ ثابتاً (لذا مشتقة $5x$ صفر): $$f_y = 2x^3y + 4x^2 - 21y^2$$",
           "مثال 2.2 — نجد $f_x$ بقاعدة الضرب لأن $x$ موجود في العاملين: $$f_x = (2e^{2x})\\sin(3x+2y) + e^{2x}\\big(3\\cos(3x+2y)\\big) = e^{2x}\\big[2\\sin(3x+2y)+3\\cos(3x+2y)\\big]$$",
-          "مثال 2.2 — نجد $f_y$ باعتبار $e^{2x}$ ثابتاً: $$f_y = 2e^{2x}\\cos(3x+2y)$$"
+          "مثال 2.2 — نجد $f_y$ باعتبار $e^{2x}$ ثابتاً: $$f_y = 2e^{2x}\\cos(3x+2y)$$",
+          "<strong>انتبه لقاعدة الضرب:</strong> إذا ظهر المتغير الذي تشتق بالنسبة له في عاملَين مضروبَين ببعض، فلازم تستخدم $(uv)' = u'v + uv'$."
         ],
         "result": "$f_x = 3x^2y^2+8xy+5,\\; f_y = 2x^3y+4x^2-21y^2 \\mid f_x = e^{2x}(2\\sin(3x+2y)+3\\cos(3x+2y)),\\; f_y = 2e^{2x}\\cos(3x+2y)$",
         "tip": "انتبه لتطبيق قاعدة الضرب كلما ظهر المتغير $x$ في عاملَي الجداء."
@@ -4026,12 +4138,14 @@
         "title": "مثال 2.3 و 2.4 — نظرية كليرو ومعادلة لابلاس (P39–P40)",
         "problem": "مثال 2.3: تحقّق من $f_{xy} = f_{yx}$ للدالة $f = x^3y^2 + e^{2x}\\sin(y)$. مثال 2.4: أثبت أن $u = e^x\\cos(y)$ تحقق $u_{xx} + u_{yy} = 0$.",
         "steps": [
+          "<strong>المعنى البسيط:</strong> نظرية كليرو تقول إن الاشتقاق بـ $x$ ثم $y$ يساوي $y$ ثم $x$. ومعادلة لابلاس تفحص هل $u_{xx}+u_{yy}=0$.",
           "مثال 2.3 — المشتقات الأولى: $$f_x = 3x^2y^2 + 2e^{2x}\\sin y, \\qquad f_y = 2x^3y + e^{2x}\\cos y$$",
           "مثال 2.3 — المشتقات الثانية النقية: $$f_{xx} = 6xy^2 + 4e^{2x}\\sin y, \\qquad f_{yy} = 2x^3 - e^{2x}\\sin y$$",
           "مثال 2.3 — المشتقات المختلطة (فحص كليرو): $$f_{xy} = 6x^2y + 2e^{2x}\\cos y = f_{yx}\\;\\checkmark$$",
           "مثال 2.4 — المشتقة الثانية بالنسبة لـ $x$: $$u_x = e^x\\cos y \\implies u_{xx} = e^x\\cos y$$",
           "مثال 2.4 — المشتقة الثانية بالنسبة لـ $y$: $$u_y = -e^x\\sin y \\implies u_{yy} = -e^x\\cos y$$",
-          "مثال 2.4 — جمعهما للتحقق من لابلاس: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$"
+          "مثال 2.4 — جمعهما للتحقق من لابلاس: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$",
+          "<strong>كاشف الأخطاء:</strong> إذا لم يتساويا ($f_{xy} \\neq f_{yx}$) لدالة ملساء، فتوقف وراجع حساباتك فوراً!"
         ],
         "result": "$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos(y) \\mid u_{xx} + u_{yy} = 0$",
         "tip": "إذا حصلت على $f_{xy} \\neq f_{yx}$ لدالة ملساء، راجع الجبر فوراً!"
@@ -4040,13 +4154,15 @@
         "title": "مثال 3.1 و 3.2 و 3.3 — قاعدة السلسلة متعددة المتغيرات (P41–P43)",
         "problem": "مثال 3.1: $z = x^2y + 3xy^4$، $x = \\sin(2t)$، $y = \\cos(t)$، أوجد $\\frac{dz}{dt}$ عند $t=0$. مثال 3.2: $z = e^x\\cos y$، $x = u^2-v^2$، $y = 2uv$. مثال 3.3: $z = f(x,y)$، $x = r\\cos\\theta$، $y = r\\sin\\theta$.",
         "steps": [
+          "<strong>تخيّل قاعدة السلسلة كخريطة طرق:</strong> للوصول من $z$ إلى $t$ هناك طريقان (عبر $x$ وعبر $y$). نضرب على طول كل طريق ثم نجمع الطريقين!",
           "مثال 3.1 — حساب مشتقات $z$: $$z_x = 2xy + 3y^4, \\qquad z_y = x^2 + 12xy^3$$",
           "مثال 3.1 — اشتقاق $x(t)$ و $y(t)$: $$\\frac{dx}{dt} = 2\\cos(2t), \\qquad \\frac{dy}{dt} = -\\sin(t)$$",
           "مثال 3.1 — التعويض عند $t=0$: $x=0$، $y=1$، $\\frac{dx}{dt}=2$، $\\frac{dy}{dt}=0$، $z_x=3$، $z_y=0$.",
           "مثال 3.1 — تطبيق قاعدة السلسلة: $$\\frac{dz}{dt} = (3)(2) + (0)(0) = 6$$",
           "مثال 3.2 — حساب المشتقات الجزئية: $z_x=e^x\\cos y$، $z_y=-e^x\\sin y$، $x_u=2u$، $x_v=-2v$، $y_u=2v$، $y_v=2u$.",
           "مثال 3.2 — الجمع على مساري الشجرة: $$z_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = -2e^x(v\\cos y + u\\sin y)$$",
-          "مثال 3.3 — في القطبي: $\\frac{\\partial x}{\\partial\\theta}=-r\\sin\\theta$ و $\\frac{\\partial y}{\\partial\\theta}=r\\cos\\theta$، إذن: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta) = r(f_y\\cos\\theta - f_x\\sin\\theta)$$"
+          "مثال 3.3 — في القطبي: $\\frac{\\partial x}{\\partial\\theta}=-r\\sin\\theta$ و $\\frac{\\partial y}{\\partial\\theta}=r\\cos\\theta$، إذن: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta) = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
+          "<strong>نصيحة حسابية:</strong> عوّض قيمة $t=0$ مبكراً لتحويل الدوال إلى أرقام صغيرة سهلة الضرب."
         ],
         "result": "مثال 3.1: $\\frac{dz}{dt} = 6 \\mid$ مثال 3.2: $z_u, z_v$ أعلاه $\\mid$ مثال 3.3: $r(f_y\\cos\\theta - f_x\\sin\\theta)$",
         "tip": "عوّض القيم العددية لـ $x, y$ عند $t_0$ مباشرة لتجنب التعقيد الجبري."
@@ -4055,12 +4171,14 @@
         "title": "مثال 4.1 و 4.2 و 4.3 — الاشتقاق الضمني (P43–P45)",
         "problem": "مثال 4.1: $x^3+y^3-6xy=0$. مثال 4.2: $x^3+y^3+z^3+6xyz=1$. مثال 4.3: $e^{xz}+yz^2-xyz=5$ عند $(0,1,2)$.",
         "steps": [
+          "<strong>سهولة الاشتقاق الضمني:</strong> انقل كل الحدود لطرف واحد ليصبح $F=0$، ثم اقسم المشتقات الجزئية وضع <strong>إشارة سالب أمام الكسر</strong>.",
           "مثال 4.1 — نكتب $F(x,y) = x^3+y^3-6xy=0$ ونجد $F_x=3x^2-6y$ و $F_y=3y^2-6x$.",
           "مثال 4.1 — نطبّق $\\frac{dy}{dx}=-\\frac{F_x}{F_y}$ ونختصر $3$: $$\\frac{dy}{dx} = -\\frac{3x^2-6y}{3y^2-6x} = \\frac{2y-x^2}{y^2-2x}$$",
           "مثال 4.2 — نجد $F_x=3x^2+6yz$ و $F_y=3y^2+6xz$ و $F_z=3z^2+6xy$.",
           "مثال 4.2 — نختصر $3$ ونطبّق الصيغة مع إشارة السالب: $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$",
           "مثال 4.3 — نجد $F_x = ze^{xz}-yz$ و $F_z = xe^{xz}+2yz-xy$.",
-          "مثال 4.3 — نعوّض $(0,1,2)$: $F_x = 2e^0 - 2 = 0$، و $F_z = 0 + 4 - 0 = 4$، إذن: $$\\frac{\\partial z}{\\partial x} = -\\frac{0}{4} = 0$$"
+          "مثال 4.3 — نعوّض $(0,1,2)$: $F_x = 2e^0 - 2 = 0$، و $F_z = 0 + 4 - 0 = 4$، إذن: $$\\frac{\\partial z}{\\partial x} = -\\frac{0}{4} = 0$$",
+          "<strong>أكثر خطأ شائع:</strong> نسيان إشارة السالب أمام الكسر! ضع حولها دائرة في الامتحان."
         ],
         "result": "$$\\text{4.1: } \\frac{2y-x^2}{y^2-2x}, \\qquad \\text{4.2: } -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\text{4.3: } \\frac{\\partial z}{\\partial x} = 0$$",
         "tip": "لا تنسَ تمارين الصفحة P45 الأربعة في المراجعة النهائية!"
@@ -4102,13 +4220,15 @@
         "title": "مثال 1.1 — متطابقة اللوغاريتم و $\\tan^{-1}$ ومعادلة لابلاس (P46–P47)",
         "problem": "للدالة $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$، أثبت أن $xf_x + yf_y = 1$ وأن $f_{xx} + f_{yy} = 0$.",
         "steps": [
+          "<strong>حيلة جبرية ذكية:</strong> حوّل $\\ln\\sqrt{u}$ إلى $\\frac{1}{2}\\ln(u)$ قبل الاشتقاق للتخلص من الجذر وتبسيط الكسور.",
           "نستخدم خاصية قوى اللوغاريتم للتخلص من الجذر التربيعي قبل الاشتقاق: $$f(x,y) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
           "نحسب $f_x$ (باعتبار $y$ ثابتاً، ومع الضرب بمشتقة $y/x$ وهي $-y/x^2$): $$f_x = \\frac{x}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(-\\frac{y}{x^2}\\right) = \\frac{x-y}{x^2+y^2}$$",
           "نحسب $f_y$ (باعتبار $x$ ثابتاً، ومع الضرب بمشتقة $y/x$ وهي $1/x$): $$f_y = \\frac{y}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(\\frac{1}{x}\\right) = \\frac{x+y}{x^2+y^2}$$",
           "نثبت المتطابقة الأولى (يلغى $-xy$ مع $+xy$): $$xf_x + yf_y = \\frac{x^2-xy+xy+y^2}{x^2+y^2} = \\frac{x^2+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
           "نحسب $f_{xx}$ بقاعدة القسمة على $\\frac{x-y}{x^2+y^2}$: $$f_{xx} = \\frac{(x^2+y^2) - 2x(x-y)}{(x^2+y^2)^2} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}$$",
           "نحسب $f_{yy}$ بقاعدة القسمة على $\\frac{x+y}{x^2+y^2}$: $$f_{yy} = \\frac{(x^2+y^2) - 2y(x+y)}{(x^2+y^2)^2} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
-          "نجمع $f_{xx}+f_{yy}$ للتحقق من لابلاس: كل حد في البسط يعاكس نظيره تماماً فينتج $0$."
+          "نجمع $f_{xx}+f_{yy}$ للتحقق من لابلاس: كل حد في البسط يعاكس نظيره تماماً فينتج $0$.",
+          "<strong>انتبه لمشتقة $y/x$:</strong> باعتبار $y$ ثابتاً تكون مشتقتها بالنسبة لـ $x$ هي $-\\frac{y}{x^2}$."
         ],
         "result": "$$x\\frac{\\partial f}{\\partial x} + y\\frac{\\partial f}{\\partial y} = 1 \\quad \\text{و} \\quad \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} = 0$$",
         "tip": "حوّل $\\ln\\sqrt{u}$ إلى $\\frac{1}{2}\\ln(u)$ أولاً — تختصر نصف الجبر!"
@@ -4117,11 +4237,13 @@
         "title": "مثال 1.2 و 1.3 — متطابقة النسبة والدوال الزائدية (P47–P48)",
         "problem": "مثال 1.2: أثبت لـ $z_1=\\sin(xy)$ أن $\\frac{1}{y}z_{1x}=\\frac{1}{x}z_{1y}=\\cos(xy)$. مثال 1.3: اشتق $f = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
         "steps": [
+          "<strong>احفظ الإشارات جيداً:</strong> $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$ و $(\\operatorname{sech} u)' = -\\operatorname{sech} u\\tanh u$.",
           "مثال 1.2 — نشتق بالنسبة لـ $x$ و $y$: $\\frac{\\partial z_1}{\\partial x} = y\\cos(xy)$، و $\\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$.",
           "مثال 1.2 — نقسم الأولى على $y$ والثانية على $x$: كلتا النسبتين تساويان $\\cos(xy)\\;\\checkmark$.",
           "مثال 1.3 — القواعد المستخدمة: $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\tanh u)'=\\operatorname{sech}^2 u$، $(\\operatorname{sech} u)'=-\\operatorname{sech} u\\tanh u$.",
           "مثال 1.3 — المشتقة بالنسبة لـ $x$: $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "مثال 1.3 — المشتقة بالنسبة لـ $y$: $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
+          "مثال 1.3 — المشتقة بالنسبة لـ $y$: $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+          "<strong>تبسيط الكسر المركب:</strong> اضرب البسط والمقام في $y^2$ لإزالة الكسر الداخلي بسرعة."
         ],
         "result": "تم التحقق من المشتقات الجزئية مطابقة للصفحة P48.",
         "tip": "انتبه لاختلاف الإشارة: $\\frac{d}{du}[\\cot^{-1}(u)] = -\\frac{1}{1+u^2}$، و $\\frac{d}{du}[\\operatorname{sech}(u)] = -\\operatorname{sech}(u)\\tanh(u)$."
@@ -4130,11 +4252,13 @@
         "title": "مثال 2.1 و 2.2 — مشتقات $\\tan^{-1}$ ومعادلة الموجة (P48–P50)",
         "problem": "مثال 2.1: $z = \\tan^{-1}(y/x)$. مثال 2.2: أثبت أن $u = \\cosh(x-ct) + \\sinh(x+ct)$ تحقق $u_{tt} = c^2 u_{xx}$.",
         "steps": [
+          "<strong>فحص معادلة الموجة:</strong> ببساطة احسب $u_{xx}$ و $u_{tt}$ وتأكد أن الثاني يساوي $c^2$ ضرب الأول.",
           "مثال 2.1 — المشتقات الأولى: $z_x = -\\frac{y}{x^2+y^2}$ و $z_y = \\frac{x}{x^2+y^2}$.",
           "مثال 2.1 — المشتقات الثانية النقية: $z_{xx} = \\frac{2xy}{(x^2+y^2)^2}$ و $z_{yy} = -\\frac{2xy}{(x^2+y^2)^2}$ ومجموعهما صفر (لابلاس).",
           "مثال 2.1 — المشتقة المختلطة: $z_{xy} = z_{yx} = \\frac{y^2-x^2}{(x^2+y^2)^2}\\;\\checkmark$.",
           "مثال 2.2 — الاشتقاق مرتين بالنسبة لـ $x$: $$u_x = \\sinh(x-ct)+\\cosh(x+ct) \\implies u_{xx} = \\cosh(x-ct)+\\sinh(x+ct) = u$$",
-          "مثال 2.2 — الاشتقاق مرتين بالنسبة لـ $t$ (معامل السلسلة يظهر مرتين فيصبح $c^2$): $$u_{tt} = c^2\\big[\\cosh(x-ct)+\\sinh(x+ct)\\big] = c^2 u = c^2 u_{xx}\\;\\checkmark$$"
+          "مثال 2.2 — الاشتقاق مرتين بالنسبة لـ $t$ (معامل السلسلة يظهر مرتين فيصبح $c^2$): $$u_{tt} = c^2\\big[\\cosh(x-ct)+\\sinh(x+ct)\\big] = c^2 u = c^2 u_{xx}\\;\\checkmark$$",
+          "<strong>تذكّر إشارة الزائدية:</strong> مشتقة $\\cosh$ هي $+\\sinh$ (موجب!) ومشتقة $\\sinh$ هي $+\\cosh$."
         ],
         "result": "تم التحقق من معادلتَي لابلاس والموجة!",
         "tip": "أي دالة بالصيغة $g(x-ct) + h(x+ct)$ تحقق معادلة الموجة أحادية البعد (حل دالمبير)."
@@ -4143,11 +4267,13 @@
         "title": "مثال 3.1 و 3.2 — معدلات تغير الأسطوانة والصندوق (P50–P51)",
         "problem": "مثال 3.1: أسطوانة $r=2+t^2+\\sin t$، $h=3+\\ln(t+1)+\\cosh t$ عند $t=0$. مثال 3.2: صندوق $L=13,\\; W=9,\\; H=5$، $\\dot{L}=+2,\\; \\dot{W}=-4,\\; \\dot{H}=+2$.",
         "steps": [
+          "<strong>وصفة من 4 خطوات:</strong> (1) اكتب قانون الحجم أو المساحة، (2) احسب الأبعاد عند $t=0$، (3) احسب سرعات التغير مع الإشارات، (4) عوّض في قاعدة السلسلة.",
           "مثال 3.1 — حساب الأبعاد عند $t=0$: $r(0)=2\\text{ cm}$ و $h(0)=3+0+1=4\\text{ cm}$.",
           "مثال 3.1 — حساب المشتقات عند $t=0$: $\\dot{r}(0)=\\cos(0)=1\\text{ cm/s}$ و $\\dot{h}(0)=1+\\sinh(0)=1\\text{ cm/s}$.",
           "مثال 3.1 — قاعدة السلسلة للحجم $V=\\pi r^2 h$: $$\\frac{dV}{dt} = 2\\pi(2)(4)(1) + \\pi(4)(1) = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\ \\text{cm}^3/\\text{s}$$",
           "مثال 3.2 — معدل تغير حجم الصندوق: $$\\frac{dV}{dt} = (45)(2) + (65)(-4) + (117)(2) = 90 - 260 + 234 = +64\\ \\text{cm}^3/\\text{s}$$",
-          "مثال 3.2 — معدل تغير المساحة السطحية: $$\\frac{dS}{dt} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\ \\text{cm}^2/\\text{s}$$"
+          "مثال 3.2 — معدل تغير المساحة السطحية: $$\\frac{dS}{dt} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\ \\text{cm}^2/\\text{s}$$",
+          "<strong>المعنى الفيزيائي:</strong> $\\frac{dS}{dt}=0$ تعني أن المساحة السطحية ثابتة في تلك اللحظة بالذات!"
         ],
         "result": "الأسطوانة: $20\\pi\\ \\text{cm}^3/\\text{s} \\mid$ الصندوق: $\\frac{dV}{dt}=+64\\ \\text{cm}^3/\\text{s},\\; \\frac{dS}{dt}=0\\ \\text{cm}^2/\\text{s}$",
         "tip": "لا تنسَ إشارة السالب للمعدلات المتناقصة (مثل $\\dot{W} = -4\\text{ cm/s}$)."
@@ -4156,11 +4282,13 @@
         "title": "مثال 3.3 و 4.1 و 4.2 — المشتقة المختلطة والسطوح الضمنية (P51–P53)",
         "problem": "مثال 3.3: $w=f(x,y)$، $x=u\\sin^2 v$، $y=u\\cos^2 v$. مثال 4.1: $x^3+y^3+z^3+6xyz=1$ عند $(0,1,1)$. مثال 4.2: $x\\cosh z + y\\tanh z + \\cot^{-1}(xz) = 2$.",
         "steps": [
+          "<strong>تنظيم قاعدة السلسلة الثانية:</strong> تذكّر أن $f_x$ و $f_y$ لا تزالان تعتمدان على $x(u,v)$ و $y(u,v)$، لذلك نطبق قاعدة السلسلة عليهما مرة ثانية.",
           "مثال 3.3 — حساب مشتقات التحويل: $x_u=\\sin^2 v$، $y_u=\\cos^2 v$، $x_v=u\\sin(2v)$، $y_v=-u\\sin(2v)$.",
           "مثال 3.3 — المشتقة الأولى: $w_u = f_x\\sin^2 v + f_y\\cos^2 v$.",
           "مثال 3.3 — الاشتقاق بالنسبة لـ $v$: $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
           "مثال 4.1 — عند $(0,1,1)$: $F_x=6$، $F_y=3$، $F_z=3$، إذن $\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2$ و $\\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$.",
-          "مثال 4.2 — نجد $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$ و $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$ ثم نطبق $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
+          "مثال 4.2 — نجد $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$ و $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$ ثم نطبق $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
+          "<strong>تحقق من الإشارة:</strong> كل اشتقاق ضمني يحمل إشارة سالب أمام الكسر."
         ],
         "result": "مثال 4.1: $\\frac{\\partial z}{\\partial x} = -2,\\; \\frac{\\partial z}{\\partial y} = -1$",
         "tip": "احفظ ورقة القوانين P54–P57؛ أسئلة الامتحان تدمج الدوال الزائدية مع المثلثية العكسية!"
@@ -4201,13 +4329,15 @@
         "title": "مثال 2.1 — كثيرة الحدود التكعيبية $f(x,y) = x^3 + y^3 - 3xy$ (P59–P61)",
         "problem": "أوجد وصنّف جميع النقاط الحرجة للدالة $f(x,y) = x^3 + y^3 - 3xy$.",
         "steps": [
+          "<strong>تخيّل سطح جبل:</strong> النقاط الحرجة هي الأماكن المسطحة تماماً ($f_x=0$ و $f_y=0$). ثم يخبرنا اختبار $D$ هل هي وادي (صغرى) أم قمة (عظمى) أم سرج!",
           "نحسب المشتقات الجزئية الأولى ونساوِها بالصفر: $$f_x = 3x^2 - 3y = 0 \\implies y = x^2, \\qquad f_y = 3y^2 - 3x = 0 \\implies x = y^2$$",
           "نعوّض $y=x^2$ في $y^2 - x = 0$: $$x^4 - x = 0 \\implies x(x^3 - 1) = 0$$",
           "نستخرج الجذور الحقيقية (لا تقسم على $x$!): عند $x=0 \\Rightarrow y=0$ نحصل على $P_1(0,0)$؛ وعند $x=1 \\Rightarrow y=1$ نحصل على $P_2(1,1)$.",
           "نحسب المشتقات الثانية: $f_{xx}=6x$، $f_{yy}=6y$، $f_{xy}=-3$.",
           "نكوّن مميز هسيان: $$D(x,y) = (6x)(6y) - (-3)^2 = 36xy - 9$$",
           "تصنيف $P_1(0,0)$: $D(0,0) = -9 < 0 \\implies$ نقطة سرج عند $(0,0,0)$.",
-          "تصنيف $P_2(1,1)$: $D(1,1) = 27 > 0$ و $f_{xx}(1,1)=6>0 \\implies$ قيمة صغرى محلية $f(1,1) = -1$."
+          "تصنيف $P_2(1,1)$: $D(1,1) = 27 > 0$ و $f_{xx}(1,1)=6>0 \\implies$ قيمة صغرى محلية $f(1,1) = -1$.",
+          "<strong>لا تقسم على $x$ أبداً!</strong> حلل $x(x^3-1)=0$ حتى لا تفقد الحل $x=0$."
         ],
         "result": "نقطة سرج: $(0,0,0)$ | صغرى محلية: $f(1,1) = -1$",
         "tip": "استخدم مصنّف هسيان التفاعلي في قسم المختبرات للتحقق من قيم $D$!"
@@ -4216,12 +4346,14 @@
         "title": "مثال 2.2 — الدالة من الدرجة الرابعة $f(x,y) = x^4 + y^4 - 4xy + 1$ (P61–P62)",
         "problem": "أوجد وصنّف جميع القيم القصوى ونقاط السرج للدالة $f(x,y) = x^4 + y^4 - 4xy + 1$.",
         "steps": [
+          "<strong>نفس خطوات مثال 2.1:</strong> اعزل $y$ وعوّضها ثم حلل وافحص كل نقطة باختبار $D = f_{xx}f_{yy}-f_{xy}^2$.",
           "نساوي المشتقات الأولى بالصفر: $y = x^3$ و $x = y^3$.",
           "نعوّض فينتج $x^9 - x = 0 \\implies x(x^8 - 1) = 0$.",
           "الجذور الحقيقية هي $x = 0, 1, -1$، والنقاط الحرجة هي $(0,0)$ و $(1,1)$ و $(-1,-1)$.",
           "نحسب مميز هسيان: $$D(x,y) = (12x^2)(12y^2) - (-4)^2 = 144x^2y^2 - 16$$",
           "عند $(0,0)$: $D=-16<0 \\implies$ نقطة سرج عند $(0,0,1)$.",
-          "عند $(1,1)$ و $(-1,-1)$: $D=128>0$ و $f_{xx}=12>0 \\implies$ صغرى محلية قيمتها $f = -1$ في كلتيهما."
+          "عند $(1,1)$ و $(-1,-1)$: $D=128>0$ و $f_{xx}=12>0 \\implies$ صغرى محلية قيمتها $f = -1$ في كلتيهما.",
+          "<strong>قاعدة سريعة:</strong> عندما يكون $D<0$ فهي دائماً نقطة سرج بدون الحاجة لفحص $f_{xx}$."
         ],
         "result": "سرج: $(0,0,1)$ | صغرى محلية: $f(1,1)=-1$ و $f(-1,-1)=-1$",
         "tip": "لا تقسم على $x$ أبداً عند حل $x^9=x$ وإلا ستخسر النقطة الحرجة $x=0$!"
@@ -4230,11 +4362,13 @@
         "title": "مثال 3.1 — السطح الزائدي $\\cosh(x) + \\frac{1}{4}y^4 - 2y^2$ (P62–P64)",
         "problem": "أوجد وصنّف جميع النقاط الحرجة للدالة $f(x,y) = \\cosh(x) + \\frac{1}{4}y^4 - 2y^2$.",
         "steps": [
+          "<strong>ميزة جميلة:</strong> لعدم وجود حد $xy$ مختلط، فإن $f_{xy}=0$، مما يجعل $D=f_{xx}f_{yy}$ سريعاً جداً.",
           "نساوي المشتقات الأولى بالصفر: $f_x = \\sinh(x)=0 \\Rightarrow x=0$، و $f_y = y(y^2-4)=0 \\Rightarrow y=0, 2, -2$.",
           "النقاط الحرجة الثلاث: $(0,0)$ و $(0,2)$ و $(0,-2)$.",
           "نحسب مميز هسيان: $$D(x,y) = \\cosh(x)(3y^2 - 4)$$",
           "عند $(0,0)$: $D(0,0) = 1(-4) = -4 < 0 \\implies$ نقطة سرج عند $(0,0,1)$.",
-          "عند $(0,\\pm 2)$: $D = 1(12-4) = 8 > 0$ و $f_{xx} = 1 > 0 \\implies$ صغرى محلية قيمتها $f(0,\\pm 2) = 1 + 4 - 8 = -3$."
+          "عند $(0,\\pm 2)$: $D = 1(12-4) = 8 > 0$ و $f_{xx} = 1 > 0 \\implies$ صغرى محلية قيمتها $f(0,\\pm 2) = 1 + 4 - 8 = -3$.",
+          "<strong>حقيقة مهمة:</strong> المعادلة $\\sinh(x)=0$ لها حل واحد فقط وهو $x=0$."
         ],
         "result": "سرج: $(0,0,1) \\mid$ صغرى محلية: $f(0,\\pm 2) = -3$",
         "tip": "تذكّر أن المعادلة $\\sinh(x) = 0$ لها جذر حقيقي واحد فقط وهو $x = 0$."
@@ -4243,11 +4377,13 @@
         "title": "مثال 3.2 — القيم القصوى لدالة ظل الزاوية العكسي (P64–P65)",
         "problem": "صنّف النقاط الحرجة للدالة $f(x,y) = \\tan^{-1}(xy) - \\frac{1}{2}x^2 - \\frac{1}{2}y^2$.",
         "steps": [
+          "<strong>معنى $D=0$:</strong> لا يعني عدم وجود قيمة قصوى! يعني فقط أن الاختبار غير حاسم ويجب فحص إشارة الدالة حول النقطة.",
           "نساوي المشتقات الأولى بالصفر: $f_x = \\frac{y}{1+x^2y^2} - x = 0$ و $f_y = \\frac{x}{1+x^2y^2} - y = 0$.",
           "بالتناظر نجد $x=y$ ومنها $x\\left(\\frac{1}{1+x^4}-1\\right)=0 \\Rightarrow x=0$، إذن النقطة الحرجة هي $(0,0)$.",
           "عند $(0,0)$: $f_{xx}=-1$، $f_{yy}=-1$، $f_{xy}=1$.",
           "مميز هسيان: $$D(0,0) = (-1)(-1) - 1^2 = 0 \\implies \\text{الاختبار غير حاسم!}$$",
-          "بالتحليل المباشر نلاحظ أن $f(x,y) \\le 0$ في كل مكان مع $f(0,0)=0$، إذن هي عظمى محلية تامة عند $(0,0,0)$."
+          "بالتحليل المباشر نلاحظ أن $f(x,y) \\le 0$ في كل مكان مع $f(0,0)=0$، إذن هي عظمى محلية تامة عند $(0,0,0)$.",
+          "<strong>الاستنتاج:</strong> بما أن $f(x,y) \\le 0$ حول $(0,0)$ و $f(0,0)=0$، فالنقطة عظمى محلية."
         ],
         "result": "$D(0,0) = 0$ (غير حاسم) $\\Rightarrow$ عظمى محلية $f(0,0)=0$",
         "tip": "إذا كان $D=0$ في الامتحان فاكتب دائماً «الاختبار غير حاسم» وافحص إشارة $f(x,y)$ حول النقطة."
@@ -4256,11 +4392,13 @@
         "title": "مثال 4.1 — أقل مساحة سطحية لخزان مفتوح من الأعلى (P65–P66)",
         "problem": "خزان مفتوح من الأعلى حجمه الثابت $V=32\\text{ m}^3$. أوجد $x, y, z$ التي تصغّر المساحة السطحية $S = xy + 2xz + 2yz$.",
         "steps": [
+          "<strong>ترجمة الكلام إلى رياضيات:</strong> «خزان مفتوح» = بدون غطاء = 5 أوجه فقط. احذف $z$ باستخدام الحجم $xyz=32$.",
           "نستعمل قيد الحجم $xyz=32$ لحذف $z$: $z = \\frac{32}{xy}$.",
           "نعوّض في المساحة السطحية (5 أوجه فقط بدون غطاء): $$S(x,y) = xy + \\frac{64}{y} + \\frac{64}{x}$$",
           "نشتق ونساوي بالصفر: $S_x = y - \\frac{64}{x^2}=0$ و $S_y = x - \\frac{64}{y^2}=0$.",
           "نجد $x=y$ ثم $x^3=64 \\Rightarrow x=4\\text{ m},\\; y=4\\text{ m},\\; z=2\\text{ m}$.",
-          "التحقق باختبار المشتقة الثانية: $S_{xx}=2$، $S_{yy}=2$، $S_{xy}=1 \\Rightarrow D = (2)(2)-1^2 = 3 > 0$ (صغرى محلية!)، والمساحة الصغرى $S_{\\min}=48\\text{ m}^2$."
+          "التحقق باختبار المشتقة الثانية: $S_{xx}=2$، $S_{yy}=2$، $S_{xy}=1 \\Rightarrow D = (2)(2)-1^2 = 3 > 0$ (صغرى محلية!)، والمساحة الصغرى $S_{\\min}=48\\text{ m}^2$.",
+          "<strong>تحقق ذهبي:</strong> الخزان المفتوح الأقل مساحة قاعدته مربعة ($x=y$) وارتفاعه نصف ضلع القاعدة ($z=x/2$)."
         ],
         "result": "الأبعاد: $4\\text{ m} \\times 4\\text{ m} \\times 2\\text{ m} \\mid S_{\\min} = 48\\text{ m}^2$",
         "tip": "الخزان المفتوح له قاعدة مربعة ($x=y$) وارتفاعه نصف ضلع القاعدة ($z=x/2$)!"
@@ -4269,11 +4407,13 @@
         "title": "مثال 4.2 — أقصر مسافة من نقطة الأصل إلى مستوى (P66–P67)",
         "problem": "أوجد أقصر مسافة من نقطة الأصل $O(0,0,0)$ إلى المستوى $2x + 3y - z = 14$.",
         "steps": [
+          "<strong>خدعة ذكية:</strong> تقليل مربع المسافة $d^2$ يعطي نفس النقطة تماماً مثل تقليل $\\sqrt{d^2}$ لكن بدون جذور مزعجة!",
           "نستخرج $z = 2x+3y-14$ ونقلّل مربع المسافة: $$f(x,y) = d^2 = x^2 + y^2 + (2x+3y-14)^2$$",
           "نشتق ونساوي بالصفر: $5x+6y=28$ و $3x+5y=21$.",
           "نحل المعادلتين فنحصل على $x=2,\\; y=3,\\; z=-1$.",
           "التحقق بهسيان: $f_{xx}=10,\\; f_{yy}=20,\\; f_{xy}=12 \\Rightarrow D=200-144=56>0$ (صغرى محلية!).",
-          "نحسب المسافة الصغرى: $$d_{\\min} = \\sqrt{2^2+3^2+(-1)^2} = \\sqrt{14} \\approx 3.742$$"
+          "نحسب المسافة الصغرى: $$d_{\\min} = \\sqrt{2^2+3^2+(-1)^2} = \\sqrt{14} \\approx 3.742$$",
+          "<strong>تحقق سريع:</strong> بقانون المحاضرة 7 نحصل مباشرة على $\\frac{14}{\\sqrt{14}}=\\sqrt{14}$."
         ],
         "result": "$$P(2,3,-1), \\qquad d_{\\min} = \\sqrt{14} \\approx 3.742$$",
         "tip": "تحقق بسرعة بقانون المسافة من المحاضرة 7: $\\frac{|-14|}{\\sqrt{4+9+1}} = \\sqrt{14}$!"
@@ -4313,11 +4453,13 @@
         "title": "مثال 1.1 و 1.2 — مشتقات جزئية ومعادلة لابلاس (P69–P71)",
         "problem": "مثال 1.1: $f = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$. مثال 1.2: تحقّق من لابلاس للدالة $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$.",
         "steps": [
+          "<strong>قسّم الدالة إلى 3 أجزاء:</strong> اشتق كل جزء على حدة مع تثبيت المتغير الآخر.",
           "مثال 1.1 — قواعد الاشتقاق: $(\\sec u)'=\\sec u\\tan u$، $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\operatorname{csch} u)'=-\\operatorname{csch} u\\coth u$.",
           "مثال 1.1 — المشتقة بالنسبة لـ $x$: $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
           "مثال 1.1 — المشتقة بالنسبة لـ $y$: $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$",
           "مثال 1.2 — المشتقة الثانية بالنسبة لـ $x$: $u_{xx} = -4u$.",
-          "مثال 1.2 — المشتقة الثانية بالنسبة لـ $y$: $u_{yy} = +4u$، وبالتالي $u_{xx}+u_{yy} = -4u+4u = 0$ (لابلاس متحققة!)."
+          "مثال 1.2 — المشتقة الثانية بالنسبة لـ $y$: $u_{yy} = +4u$، وبالتالي $u_{xx}+u_{yy} = -4u+4u = 0$ (لابلاس متحققة!).",
+          "<strong>اختصار لابلاس:</strong> أي دالة بصيغة $e^{\\pm ky}\\cos(kx)$ تحقق $u_{xx}+u_{yy}=-k^2u+k^2u=0$!"
         ],
         "result": "تم التحقق من معادلة لابلاس $u_{xx} + u_{yy} = 0$!",
         "tip": "عندما تكون $u = e^{\\pm ky}\\cos(kx)$ أو $\\sin(kx)$ فإن $u_{xx}=-k^2u$ و $u_{yy}=+k^2u$ فيلغي أحدهما الآخر دائماً!"
@@ -4326,10 +4468,12 @@
         "title": "مثال 2.1 — معدل تغير حجم المخروط الدائري (P71–P72)",
         "problem": "$V = \\frac{1}{3}\\pi r^2 h$ حيث $r = 2\\cosh(t)+\\sin(t)$ و $h = 4e^{2t}+\\cos(t)$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
         "steps": [
+          "<strong>الفرق بين المخروط والأسطوانة:</strong> حجم المخروط دائماً $\\frac{1}{3}$ حجم الأسطوانة ($V=\\frac{1}{3}\\pi r^2 h$).",
           "نحسب الأبعاد عند $t=0$: $r(0)=2\\text{ cm}$ و $h(0)=4+1=5\\text{ cm}$.",
           "نحسب المشتقات الزمنية عند $t=0$: $\\dot{r}(0)=1\\text{ cm/s}$ و $\\dot{h}(0)=8\\text{ cm/s}$.",
           "نحسب المشتقات الجزئية للحجم: $V_r = \\frac{2}{3}\\pi rh = \\frac{20\\pi}{3}$ و $V_h = \\frac{1}{3}\\pi r^2 = \\frac{4\\pi}{3}$.",
-          "نطبق قاعدة السلسلة: $$\\frac{dV}{dt} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$"
+          "نطبق قاعدة السلسلة: $$\\frac{dV}{dt} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$",
+          "<strong>نظّم أرقامك عند $t=0$:</strong> كتابة $r, h, \\dot{r}, \\dot{h}$ أولاً تمنع أخطاء الحساب."
         ],
         "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{52\\pi}{3}\\,\\text{cm}^3/\\text{s} \\approx 54.45\\,\\text{cm}^3/\\text{s}$$",
         "tip": "اكتب $V_r$ و $V_h$ برموزهما أولاً قبل تعويض الأرقام لتفادي أخطاء الكسور."
@@ -4338,10 +4482,12 @@
         "title": "مثال 2.2 و 2.3 — قاعدة السلسلة والاشتقاق الضمني لـ $\\coth^{-1}$ (P72–P74)",
         "problem": "مثال 2.2: $w=f(x,y)$، $x=\\sec^{-1}(u+v)$، $y=\\tanh(u-v)$. مثال 2.3: $x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) = 3$.",
         "steps": [
+          "<strong>انتبه لمشتقة الداخل:</strong> في $\\tanh(u-v)$ تكون المشتقة بالنسبة لـ $v$ مضروبة بـ $-1$.",
           "مثال 2.2 — مشتقات التحويل: $x_u=x_v=\\frac{1}{|u+v|\\sqrt{(u+v)^2-1}}$، $y_u=\\operatorname{sech}^2(u-v)$، $y_v=-\\operatorname{sech}^2(u-v)$.",
           "مثال 2.2 — تطبيق قاعدة السلسلة: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} + f_y\\operatorname{sech}^2(u-v), \\qquad w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} - f_y\\operatorname{sech}^2(u-v)$$",
           "مثال 2.3 — نحسب $F_x = \\cosh z + \\frac{z}{1-x^2z^2}$ و $F_y = \\operatorname{sech} z$ و $F_z = x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$.",
-          "مثال 2.3 — نطبق $\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}$ و $\\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$."
+          "مثال 2.3 — نطبق $\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}$ و $\\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$.",
+          "<strong>تذكير بالاشتقاق الضمني:</strong> انقل الثابت للطرف الأيسر ولا تنسَ السالب أمام الكسر."
         ],
         "result": "مطابق تماماً للصفحتين P73–P74.",
         "tip": "انتبه لإشارة السالب في $\\frac{\\partial y}{\\partial v}$ بسبب $(u-v)$!"
@@ -4350,6 +4496,7 @@
         "title": "مثال 3.1 — أربع نقاط حرجة $f = x^3 + 3xy^2 - 15x - 12y$ (P74–P75)",
         "problem": "أوجد وصنّف جميع القيم القصوى ونقاط السرج.",
         "steps": [
+          "<strong>بسّط المعادلات أولاً:</strong> اقسم $f_x=0$ على $3$ و $f_y=0$ على $6$ قبل التعويض لتصبح الأرقام أسهل بكثير.",
           "نساوي المشتقات الأولى بالصفر ونبسط: $x^2+y^2 = 5$ و $xy = 2$.",
           "نعوّض $y = \\frac{2}{x}$ في المعادلة الأولى: $$x^2 + \\frac{4}{x^2} = 5 \\implies x^4 - 5x^2 + 4 = 0$$",
           "نحلل المعادلة: $(x^2-1)(x^2-4)=0 \\implies x = \\pm 1,\\; \\pm 2$.",
@@ -4357,7 +4504,8 @@
           "مميز هسيان: $D(x,y) = (6x)(6x)-(6y)^2 = 36(x^2-y^2)$.",
           "تصنيف $(1,2)$ و $(-1,-2)$: $D = -108 < 0 \\implies$ نقطتا سرج، قيمتاهما $f(1,2)=-26$ و $f(-1,-2)=+26$.",
           "تصنيف $(2,1)$: $D=+108>0$ و $f_{xx}=+12>0 \\implies$ صغرى محلية $f(2,1)=-28$.",
-          "تصنيف $(-2,-1)$: $D=+108>0$ و $f_{xx}=-12<0 \\implies$ عظمى محلية $f(-2,-1)=+28$."
+          "تصنيف $(-2,-1)$: $D=+108>0$ و $f_{xx}=-12<0 \\implies$ عظمى محلية $f(-2,-1)=+28$.",
+          "<strong>تناظر جميل:</strong> النقطتان المتعاكستان $(2,1)$ و $(-2,-1)$ تعطيان قيمتين متعاكستين $-28$ و $+28$."
         ],
         "result": "سرج: $(1,2,-26)$ و $(-1,-2,26)$ | صغرى: $(2,1,-28)$ | عظمى: $(-2,-1,28)$",
         "tip": "سؤال امتحاني كلاسيكي — الأزواج المتناظرة تعطي قيماً متعاكسة $\\pm 28$ و $\\pm 26$!"
@@ -4366,11 +4514,13 @@
         "title": "مثال 3.2 — أكبر حجم للمخروط (راسم ثابت) (P75–P76)",
         "problem": "أوجد $r$ و $h$ التي تعظّم حجم مخروط دائري قائم طول راسمه $L = 3\\sqrt{3}\\text{ cm}$.",
         "steps": [
+          "<strong>ارسم مثلثاً قائماً داخل المخروط:</strong> نصف القطر $r$ والارتفاع $h$ هما الضلعان القائمان، والراسم $L$ هو الوتر: $r^2+h^2=27$.",
           "من فيثاغورس: $r^2 + h^2 = (3\\sqrt{3})^2 = 27 \\implies r^2 = 27 - h^2$.",
           "نعوّض في الحجم: $$V(h) = \\frac{\\pi}{3}(27h - h^3)$$",
           "نشتق ونساوي بالصفر: $V'(h) = \\pi(9 - h^2) = 0 \\implies h = 3\\text{ cm}$.",
           "نجد $r = \\sqrt{18} = 3\\sqrt{2}\\text{ cm}$ ونتحقق من المشتقة الثانية: $V''(3) = -6\\pi < 0$ (عظمى!).",
-          "نحسب الحجم الأعظم: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$"
+          "نحسب الحجم الأعظم: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$",
+          "<strong>تحقق:</strong> $(3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27\\;\\checkmark$."
         ],
         "result": "$$h = 3\\,\\text{cm}, \\quad r = 3\\sqrt{2}\\,\\text{cm}, \\qquad V_{\\max} = 18\\pi\\,\\text{cm}^3 \\approx 56.55\\,\\text{cm}^3$$",
         "tip": "تحقق بفيثاغورس: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$."
@@ -4379,11 +4529,13 @@
         "title": "مثال 3.3 — أقل مساحة سطحية لخزان مغلق (6 أوجه) (P76–P77)",
         "problem": "خزان مغلق (6 أوجه) حجمه $V = 216\\text{ m}^3$. أوجد $x, y, z$ التي تصغّر المساحة $S = 2xy + 2xz + 2yz$.",
         "steps": [
+          "<strong>مغلق أم مفتوح؟</strong> الخزان <em>المغلق</em> له غطاء = <strong>6 أوجه</strong> كاملة ($2xy+2xz+2yz$).",
           "من قيد الحجم: $z = \\frac{216}{xy}$.",
           "نعوّض في المساحة الكلية (جميع الأوجه الستة): $$S(x,y) = 2xy + \\frac{432}{y} + \\frac{432}{x}$$",
           "نساوي المشتقات الأولى بالصفر: $x^2y = 216$ و $xy^2 = 216$.",
           "نستنتج $x=y$ ثم $x^3=216 \\Rightarrow x=y=z=6\\text{ m}$ (مكعب!).",
-          "التحقق بهسيان: $S_{xx}=4,\\; S_{yy}=4,\\; S_{xy}=2 \\Rightarrow D=12>0$ (صغرى!)، و $S_{\\min}=216\\text{ m}^2$."
+          "التحقق بهسيان: $S_{xx}=4,\\; S_{yy}=4,\\; S_{xy}=2 \\Rightarrow D=12>0$ (صغرى!)، و $S_{\\min}=216\\text{ m}^2$.",
+          "<strong>تحقق ذهبي:</strong> أقل مساحة لخزان مغلق تكون دائماً مكعباً: $x=y=z=\\sqrt[3]{V}=6$."
         ],
         "result": "مكعب: $6\\text{ m} \\times 6\\text{ m} \\times 6\\text{ m} \\mid S_{\\min} = 216\\text{ m}^2$",
         "tip": "الخزان المغلق الأصغر مساحة يكون دائماً مكعباً ($x=y=z=\\sqrt[3]{V}$)."
@@ -4420,12 +4572,14 @@
         "title": "مثال 1.1 — المقادير والزاوية والإسقاطان (P89–P90)",
         "problem": "$\\vec{A} = \\langle 2, -3, 6\\rangle$ و $\\vec{B} = \\langle 1, 2, -2\\rangle$. أوجد $\\|\\vec{A}\\|$, $\\|\\vec{B}\\|$, $\\vec{u}_A$, $\\vec{A}\\cdot\\vec{B}$, $\\theta$، وكلا الإسقاطين.",
         "steps": [
+          "<strong>تخيّل المتجه كسهم في الفضاء:</strong> طوله يُحسب بفيثاغورس ثلاثي الأبعاد $\\sqrt{x^2+y^2+z^2}$.",
           "نحسب مقدار كل متجه: $$\\|\\vec{A}\\| = \\sqrt{4+9+36} = \\sqrt{49} = 7, \\qquad \\|\\vec{B}\\| = \\sqrt{1+4+4} = \\sqrt{9} = 3$$",
           "متجه الوحدة باتجاه $\\vec{A}$: $$\\hat{u}_A = \\left\\langle \\frac{2}{7},\\; -\\frac{3}{7},\\; \\frac{6}{7} \\right\\rangle$$",
           "الضرب النقطي مركّبةً بمركّبة: $$\\vec{A}\\cdot\\vec{B} = (2)(1) + (-3)(2) + (6)(-2) = 2 - 6 - 12 = -16$$",
           "حساب الزاوية $\\theta$: $$\\cos\\theta = \\frac{-16}{7\\times 3} = -\\frac{16}{21} \\approx -0.7619 \\implies \\theta \\approx 139.63^\\circ$$",
           "إسقاط $\\vec{B}$ على $\\vec{A}$ (نقسم على $\\|\\vec{A}\\|^2 = 49$): $$\\operatorname{proj}_{\\vec{A}}\\vec{B} = \\frac{-16}{49}\\langle 2,-3,6\\rangle = \\left\\langle -\\frac{32}{49},\\; \\frac{48}{49},\\; -\\frac{96}{49} \\right\\rangle$$",
-          "إسقاط $\\vec{A}$ على $\\vec{B}$ (نقسم على $\\|\\vec{B}\\|^2 = 9$): $$\\operatorname{proj}_{\\vec{B}}\\vec{A} = \\frac{-16}{9}\\langle 1,2,-2\\rangle = \\left\\langle -\\frac{16}{9},\\; -\\frac{32}{9},\\; \\frac{32}{9} \\right\\rangle$$"
+          "إسقاط $\\vec{A}$ على $\\vec{B}$ (نقسم على $\\|\\vec{B}\\|^2 = 9$): $$\\operatorname{proj}_{\\vec{B}}\\vec{A} = \\frac{-16}{9}\\langle 1,2,-2\\rangle = \\left\\langle -\\frac{16}{9},\\; -\\frac{32}{9},\\; \\frac{32}{9} \\right\\rangle$$",
+          "<strong>انتبه في الإسقاط:</strong> عند الإسقاط على $\\vec{A}$ نقسم على $\\|\\vec{A}\\|^2$ ونضرب في $\\vec{A}$، والعكس للإسقاط على $\\vec{B}$."
         ],
         "result": "$\\vec{A}\\cdot\\vec{B}=-16 \\mid \\theta\\approx 139.63^\\circ \\mid$ تم التحقق من كلا الإسقاطين أعلاه.",
         "tip": "تحقق من الأرقام في مختبر المتجهات ثلاثية الأبعاد — فهي محمّلة مسبقاً!"
@@ -4434,9 +4588,11 @@
         "title": "مثال 1.2 و 1.3 — التعامد والشغل المبذول (P90–P91)",
         "problem": "مثال 1.2: أوجد $c$ بحيث $\\vec{u}=\\langle c,4,-3\\rangle \\perp \\vec{v}=\\langle 3,-c,2\\rangle$. مثال 1.3: الشغل المبذول بالقوة $\\vec{F}=\\langle 4,2,5\\rangle\\text{ N}$ خلال إزاحة $\\vec{D}=\\langle 3,-4,6\\rangle\\text{ m}$.",
         "steps": [
+          "<strong>خلاصة الضرب النقطي:</strong> ناتجه رقم واحد (قياسي). وإذا ساوى صفراً فالمتجهان متعامدان بزاوية $90^\\circ$!",
           "مثال 1.2 — شرط التعامد هو $\\vec{u}\\cdot\\vec{v}=0$: $3c - 4c - 6 = 0$.",
           "مثال 1.2 — نبسط المعادلة: $-c = 6 \\implies c = -6$.",
-          "مثال 1.3 — الشغل كمية قياسية بالضرب النقطي: $$W = \\vec{F}\\cdot\\vec{D} = 12 - 8 + 30 = 34\\text{ J}$$"
+          "مثال 1.3 — الشغل كمية قياسية بالضرب النقطي: $$W = \\vec{F}\\cdot\\vec{D} = 12 - 8 + 30 = 34\\text{ J}$$",
+          "<strong>رابط فيزيائي:</strong> الشغل هو حاصل الضرب النقطي للقوة في الإزاحة ($W=\\vec{F}\\cdot\\vec{D}$)."
         ],
         "result": "$c = -6$ | $W = 34\\text{ Joules}$",
         "tip": "الشغل كمية قياسية (ضرب نقطي)، بينما العزم كمية متجهة (ضرب اتجاهي)."
@@ -4445,12 +4601,14 @@
         "title": "مثال 2.1–2.4 — الضرب الاتجاهي والحجم والعزم والوقوع في مستوى واحد (P92–P94)",
         "problem": "مثال 2.1: مساحة المثلث $P_1(1,1,1), P_2(2,3,4), P_3(4,1,5)$. مثال 2.2: الحجم. مثال 2.3: العزم. مثال 2.4: اختبار الوقوع في مستوى واحد.",
         "steps": [
+          "<strong>كيف تتجنب خطأ الضرب الاتجاهي:</strong> لا تنسَ أبداً إشارة السالب أمام مركبة $\\mathbf{j}$ عند فك محدد $3\\times 3$!",
           "مثال 2.1 — نكوّن متجهَي ضلعين من $P_1$: $\\vec{A}=\\langle 1,2,3\\rangle$ و $\\vec{B}=\\langle 3,0,4\\rangle$.",
           "مثال 2.1 — نحسب الضرب الاتجاهي (مع الانتباه لإشارة السالب على $\\mathbf{j}$): $\\vec{A}\\times\\vec{B} = \\langle 8, 5, -6\\rangle$.",
           "مثال 2.1 — نحسب المساحات: $\\|\\vec{A}\\times\\vec{B}\\| = \\sqrt{125} = 5\\sqrt{5}$ (متوازي الأضلاع)، ومساحة المثلث $= \\frac{5\\sqrt{5}}{2} \\approx 5.59$.",
           "مثال 2.2 — حجم متوازي السطوح: $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 28 + 7 - 21 = 14$ وحدة مكعبة.",
           "مثال 2.3 — العزم: $\\vec{\\tau} = \\vec{r}\\times\\vec{F} = \\langle -7,5,-3\\rangle\\text{ N}\\cdot\\text{m}$ ومقداره $\\sqrt{83} \\approx 9.11$.",
-          "مثال 2.4 — اختبار المستوى الواحد: الضرب الثلاثي القياسي $= -9-36+45 = 0 \\implies$ النقاط الأربع تقع في مستوى واحد!"
+          "مثال 2.4 — اختبار المستوى الواحد: الضرب الثلاثي القياسي $= -9-36+45 = 0 \\implies$ النقاط الأربع تقع في مستوى واحد!",
+          "<strong>اختصار المساحة:</strong> مساحة المثلث هي نصف طول الضرب الاتجاهي $\\frac{1}{2}\\|\\vec{A}\\times\\vec{B}\\|$."
         ],
         "result": "$\\text{Area}_{\\triangle} = \\frac{5\\sqrt{5}}{2} \\mid V = 14 \\mid \\vec{\\tau}=\\langle -7,5,-3\\rangle \\mid$ في مستوى واحد ($\\det=0$)",
         "tip": "تأكد دائماً من إشارة السالب أمام مركبة $\\mathbf{j}$ في كل محدد $3\\times 3$: $\\mathbf{i}(+) - \\mathbf{j}(-) + \\mathbf{k}(+)$."
@@ -4459,11 +4617,13 @@
         "title": "مثال 3.1–3.5 — المستقيمات ثلاثية الأبعاد والتقاطع والمسافات (P95–P97)",
         "problem": "جميع أمثلة المستقيمات الخمسة في القسم 3 من المحاضرة 7.",
         "steps": [
+          "<strong>عنصران فقط لأي مستقيم في الفضاء:</strong> نقطة البداية $P_0$ ومتجه الاتجاه $\\vec{V}$. ثم نكتب $x=x_0+at,\\; y=y_0+bt,\\; z=z_0+ct$.",
           "مثال 3.1 ($P_0(3,-2,4),\\; \\vec{V}=\\langle 2,5,-3\\rangle$): $x=3+2t,\\; y=-2+5t,\\; z=4-3t$، وبالتناظر $\\frac{x-3}{2}=\\frac{y+2}{5}=\\frac{z-4}{-3}$.",
           "مثال 3.2 (تقاطع المستقيم مع المستوى): نعوّض فينتج $7t+6=12 \\Rightarrow t=\\frac{6}{7} \\Rightarrow P(\\frac{13}{7},\\frac{18}{7},\\frac{20}{7})$.",
           "مثال 3.3 (مسافة نقطة عن مستقيم): $\\overrightarrow{P_0S}\\times\\vec{V}=\\langle 2,6,1\\rangle \\Rightarrow d = \\frac{\\sqrt{41}}{3} \\approx 2.134$.",
           "مثال 3.4 (مستقيم يمر بنقطتين): $\\vec{V}=B-A=\\langle 3,-3,6\\rangle \\Rightarrow x=2+3t,\\; y=4-3t,\\; z=1+6t$.",
-          "مثال 3.5 (المسافة بين مستقيمين متوازيين): $\\overrightarrow{P_1S}\\times\\vec{V}=\\langle -5,-2,1\\rangle \\Rightarrow d = \\sqrt{\\frac{30}{11}} \\approx 1.651$."
+          "مثال 3.5 (المسافة بين مستقيمين متوازيين): $\\overrightarrow{P_1S}\\times\\vec{V}=\\langle -5,-2,1\\rangle \\Rightarrow d = \\sqrt{\\frac{30}{11}} \\approx 1.651$.",
+          "<strong>المستقيمان المتوازيان:</strong> اختر أي نقطة على الأول واحسب بعدها عن الثاني!"
         ],
         "result": "جميع نتائج المستقيمات الخمسة متحققة مع الصفحات P95–P97.",
         "tip": "للمستقيمين المتوازيين، اختر أي نقطة على $L_1$ واحسب مسافتها إلى $L_2$ مباشرة!"
@@ -4472,11 +4632,13 @@
         "title": "مثال 4.1–4.5 — المستويات والزوايا والمسافات وخط التقاطع (P98–P100)",
         "problem": "جميع أمثلة المستويات الخمسة في القسم 4 من المحاضرة 7.",
         "steps": [
+          "<strong>عنصران فقط لأي مستوى:</strong> نقطة $P_0$ عليه ومتجه عمودي $\\vec{N}=\\langle A,B,C\\rangle$.",
           "مثال 4.1 (مستوى عبر 3 نقاط): $\\vec{N}=\\langle 1,-1,3\\rangle\\times\\langle -1,-3,2\\rangle=\\langle 7,-5,-4\\rangle \\Rightarrow 7x-5y-4z=6$.",
           "مثال 4.2 (عمودي على خط التقاطع): $\\vec{N}=\\langle 2,1,-1\\rangle\\times\\langle 1,2,1\\rangle=\\langle 3,-3,3\\rangle \\sim \\langle 1,-1,1\\rangle \\Rightarrow x-y+z=0$.",
           "مثال 4.3: الزاوية $\\cos^{-1}\\!\\left(\\frac{4}{3\\sqrt{2}}\\right)\\approx 19.47^\\circ$؛ والمسافة من $(1,1,1)$ إلى $2x-3y+7z=11$ تساوي $\\frac{5}{\\sqrt{62}}$.",
           "مثال 4.4 (مستويان متوازيان): $$d = \\frac{|20-5|}{\\sqrt{4+4+1}} = \\frac{15}{3} = 5$$",
-          "مثال 4.5 (خط تقاطع مستويين): $\\vec{V}=\\langle 1,1,1\\rangle\\times\\langle 1,-2,3\\rangle=\\langle 5,-2,-3\\rangle$، وعند $z=0$ النقطة $(\\frac{4}{3},-\\frac{1}{3},0)$."
+          "مثال 4.5 (خط تقاطع مستويين): $\\vec{V}=\\langle 1,1,1\\rangle\\times\\langle 1,-2,3\\rangle=\\langle 5,-2,-3\\rangle$، وعند $z=0$ النقطة $(\\frac{4}{3},-\\frac{1}{3},0)$.",
+          "<strong>فخ المستويين المتوازيين:</strong> طابق معاملات $(A,B,C)$ أولاً قبل استخدام $|D_1-D_2|$!"
         ],
         "result": "جميع نتائج المستويات الخمسة متحققة مع الصفحات P98–P100.",
         "tip": "تذكّر للمستويين المتوازيين: اجعل معاملات $(A,B,C)$ متطابقة أولاً قبل استخدام $\\frac{|D_1-D_2|}{\\|\\vec{N}\\|}$!"
@@ -4514,10 +4676,12 @@
         "title": "مثال 1.1 — المشتقة الاتجاهية (P104)",
         "problem": "$f(x,y,z) = x^2e^{2y}\\cos z + z\\ln x$ عند $P_0(1,0,0)$ باتجاه $\\vec{v} = 2\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k}$.",
         "steps": [
+          "<strong>تخيّل أنك واقف على تل:</strong> التدرج $\\nabla f$ يشير إلى أشد صعود، والمشتقة الاتجاهية تقيس ميل التل في الاتجاه الذي تختاره $\\vec{v}$.",
           "نحسب المشتقات الجزئية الثلاث: $$f_x = 2xe^{2y}\\cos z + \\frac{z}{x}, \\quad f_y = 2x^2e^{2y}\\cos z, \\quad f_z = -x^2e^{2y}\\sin z + \\ln x$$",
           "نعوّض عند $P_0(1,0,0)$: $$\\nabla f(1,0,0) = \\langle 2, 2, 0\\rangle$$",
           "نطبّع متجه الاتجاه $\\vec{v}$ قبل الضرب النقطي: $$\\|\\vec{v}\\| = \\sqrt{4+1+4} = 3 \\implies \\hat{u} = \\left\\langle \\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}\\right\\rangle$$",
-          "نحسب الضرب النقطي: $$D_{\\hat{u}}f(1,0,0) = \\frac{4}{3} - \\frac{2}{3} + 0 = \\frac{2}{3}$$"
+          "نحسب الضرب النقطي: $$D_{\\hat{u}}f(1,0,0) = \\frac{4}{3} - \\frac{2}{3} + 0 = \\frac{2}{3}$$",
+          "<strong>أكبر فخ امتحاني:</strong> طبّع $\\vec{v}$ بقسمته على طوله $\\|\\vec{v}\\|$ دائماً قبل الضرب النقطي!"
         ],
         "result": "$$D_{\\hat{u}}f(1,0,0) = \\frac{2}{3}$$",
         "tip": "نسيان قسمة $\\vec{v}$ على $\\|\\vec{v}\\| = 3$ هو الخطأ الأول في أسئلة المشتقات الاتجاهية!"
@@ -4526,11 +4690,13 @@
         "title": "مثال 1.2 — أقصى معدل تغير (دوال زائدية) (P105)",
         "problem": "$f(x,y) = \\cosh(xy) + \\cot^{-1}(x-y)$ عند $P_0(1,1)$. أوجد $\\nabla f$ وأقصى معدل تغير و $\\vec{u}_{\\max}$.",
         "steps": [
+          "<strong>حقيقتان ذهبيتان للتدرج:</strong> أقصى معدل تغير هو $\\|\\nabla f\\|$، ويحدث في اتجاه $\\nabla f$ نفسه!",
           "المشتقات الجزئية: $f_x = y\\sinh(xy) - \\frac{1}{1+(x-y)^2}$ و $f_y = x\\sinh(xy) + \\frac{1}{1+(x-y)^2}$.",
           "عند $(1,1)$: $\\nabla f(1,1) = \\langle \\sinh(1)-1,\\; \\sinh(1)+1\\rangle$.",
           "نحسب مقدار التدرج: $$\\|\\nabla f(1,1)\\| = \\sqrt{2\\sinh^2(1) + 2}$$",
           "باستخدام المتطابقة $\\sinh^2(1)+1 = \\cosh^2(1)$: $$\\|\\nabla f(1,1)\\| = \\sqrt{2}\\cosh(1) \\approx 2.182$$",
-          "متجه الاتجاه الأعظم هو $\\hat{u}_{\\max} = \\frac{\\nabla f(1,1)}{\\sqrt{2}\\cosh(1)}$."
+          "متجه الاتجاه الأعظم هو $\\hat{u}_{\\max} = \\frac{\\nabla f(1,1)}{\\sqrt{2}\\cosh(1)}$.",
+          "<strong>متطابقة مهمة:</strong> تذكّر $\\sinh^2(u)+1=\\cosh^2(u)$ لتبسيط الجذر."
         ],
         "result": "$$\\|\\nabla f(1,1)\\| = \\sqrt{2}\\cosh(1) \\approx 2.182$$",
         "tip": "استخدم المتطابقة الزائدية $\\sinh^2(u)+1=\\cosh^2(u)$ لتبسيط الجذر بأناقة!"
@@ -4539,10 +4705,12 @@
         "title": "مثال 2.1 و 2.2 — المستوى المماس والخط العمودي (P107)",
         "problem": "أوجد المستوى المماس والخط العمودي للسطح $x^3+2y^2+z^3+3xyz=7$ عند $(1,1,1)$.",
         "steps": [
+          "<strong>لماذا التدرج يعطي المستوى المماس؟</strong> لأنه يكون عمودياً تماماً على السطح عند $P_0$، فهو المتجه العمودي $\\vec{N}$!",
           "نكتب $F=x^3+2y^2+z^3+3xyz-7=0$ ونجد $F_x=3x^2+3yz$، $F_y=4y+3xz$، $F_z=3z^2+3xy$.",
           "عند $(1,1,1)$: $\\vec{N} = \\langle 6, 7, 6\\rangle$.",
           "المستوى المماس: $6(x-1)+7(y-1)+6(z-1)=0 \\implies 6x+7y+6z = 19$.",
-          "الخط العمودي: $\\frac{x-1}{6}=\\frac{y-1}{7}=\\frac{z-1}{6}$."
+          "الخط العمودي: $\\frac{x-1}{6}=\\frac{y-1}{7}=\\frac{z-1}{6}$.",
+          "<strong>تحقق سريع:</strong> عوّض $(1,1,1)$ في $6x+7y+6z=19$: الناتج $19\\;\\checkmark$."
         ],
         "result": "$$6x+7y+6z=19, \\qquad \\frac{x-1}{6}=\\frac{y-1}{7}=\\frac{z-1}{6}$$",
         "tip": "تحقق أن $P_0(1,1,1)$ تقع على المستوى: $6+7+6 = 19\\;\\checkmark$."
@@ -4551,10 +4719,12 @@
         "title": "مثال 3.1 — حركة الحلزون الدائري (P109)",
         "problem": "$\\vec{r}(t) = 3\\cos(2t)\\mathbf{i} + 3\\sin(2t)\\mathbf{j} + 4t\\mathbf{k}$. أوجد $\\vec{v}(t)$ والانطلاق و $\\vec{a}(t)$ و $\\vec{T}(\\frac{\\pi}{4})$.",
         "steps": [
+          "<strong>الحركة في الفضاء بسيطة:</strong> اشتق كل مركبة ($x, y, z$) للحصول على السرعة $\\vec{v}(t)$، واشتق مرة ثانية للتسارع $\\vec{a}(t)$.",
           "السرعة: $\\vec{v}(t) = -6\\sin(2t)\\mathbf{i} + 6\\cos(2t)\\mathbf{j} + 4\\mathbf{k}$.",
           "الانطلاق (مقدار السرعة): $\\|\\vec{v}(t)\\| = \\sqrt{36+16} = \\sqrt{52} = 2\\sqrt{13}\\text{ m/s}$ (ثابت!).",
           "التسارع: $\\vec{a}(t) = -12\\cos(2t)\\mathbf{i} - 12\\sin(2t)\\mathbf{j}$.",
-          "عند $t=\\frac{\\pi}{4}$: $\\vec{v}=\\langle -6,0,4\\rangle \\implies \\mathbf{T}(\\frac{\\pi}{4}) = \\left\\langle -\\frac{3}{\\sqrt{13}}, 0, \\frac{2}{\\sqrt{13}}\\right\\rangle$."
+          "عند $t=\\frac{\\pi}{4}$: $\\vec{v}=\\langle -6,0,4\\rangle \\implies \\mathbf{T}(\\frac{\\pi}{4}) = \\left\\langle -\\frac{3}{\\sqrt{13}}, 0, \\frac{2}{\\sqrt{13}}\\right\\rangle$.",
+          "<strong>الفرق بين الانطلاق والسرعة:</strong> السرعة متجه، والانطلاق هو مقدارها الموجب $\\|\\vec{v}(t)\\|$."
         ],
         "result": "$$v = 2\\sqrt{13}\\,\\text{m/s}, \\qquad \\mathbf{T}\\!\\left(\\frac{\\pi}{4}\\right) = \\left\\langle -\\frac{3}{\\sqrt{13}}, 0, \\frac{2}{\\sqrt{13}}\\right\\rangle$$",
         "tip": "تحقق أن مقدار $\\vec{T}$ يساوي $1$: $\\sqrt{\\frac{9}{13}+\\frac{4}{13}} = 1\\;\\checkmark$."
@@ -4563,10 +4733,12 @@
         "title": "مثال 3.2 — مسار مسبار فضائي (P110)",
         "problem": "$\\vec{r}(t) = \\sinh(2t)\\mathbf{i} + \\cosh(2t)\\mathbf{j} + \\tan^{-1}(t)\\mathbf{k}$. أوجد $\\vec{v}(0)$ و $\\|\\vec{v}(0)\\|$ و $\\vec{a}(0)$.",
         "steps": [
+          "<strong>مشتقة $\\tan^{-1}(t)$:</strong> الأولى $\\frac{1}{1+t^2}$، والثانية بقاعدة السلسلة $-\\frac{2t}{(1+t^2)^2}$.",
           "السرعة: $\\vec{v}(t) = \\left\\langle 2\\cosh(2t),\\; 2\\sinh(2t),\\; \\frac{1}{1+t^2}\\right\\rangle$.",
           "عند $t=0$: $\\vec{v}(0)=\\langle 2,0,1\\rangle$ ومقداره $\\sqrt{5}\\approx 2.236$.",
           "التسارع: $\\vec{a}(t) = \\left\\langle 4\\sinh(2t),\\; 4\\cosh(2t),\\; -\\frac{2t}{(1+t^2)^2}\\right\\rangle$.",
-          "عند $t=0$: $\\vec{a}(0)=\\langle 0,4,0\\rangle$."
+          "عند $t=0$: $\\vec{a}(0)=\\langle 0,4,0\\rangle$.",
+          "<strong>تحقق عند $t=0$:</strong> تذكّر $\\sinh(0)=0$ و $\\cosh(0)=1$."
         ],
         "result": "$\\vec{v}(0)=\\langle 2,0,1\\rangle \\mid \\|\\vec{v}(0)\\|=\\sqrt{5}\\approx 2.236 \\mid \\vec{a}(0)=\\langle 0,4,0\\rangle$",
         "tip": "مشتقة $(1+t^2)^{-1}$ في مركّبة $\\mathbf{k}$ هي $-\\frac{2t}{(1+t^2)^2}$ بقاعدة السلسلة."
@@ -4603,9 +4775,11 @@
         "title": "مثال 1.1 — منطقة مستطيلة (P112–P113)",
         "problem": "احسب $\\iint_R (x^2+2y)\\,dA$ على المستطيل $R = [0,2]\\times[0,1]$.",
         "steps": [
+          "<strong>فكرة التكامل الثنائي:</strong> احسب التكامل الداخلي أولاً (باعتبار المتغير الخارجي ثابتاً)، ثم كامل الناتج بالنسبة للخارجي.",
           "نكتب التكامل المكرر: $$I = \\int_{0}^{1}\\int_{0}^{2}(x^2+2y)\\,dx\\,dy$$",
           "التكامل الداخلي بالنسبة لـ $x$: $$\\int_{0}^{2}(x^2+2y)\\,dx = \\left[\\frac{x^3}{3}+2xy\\right]_{0}^{2} = \\frac{8}{3}+4y$$",
-          "التكامل الخارجي بالنسبة لـ $y$: $$\\int_{0}^{1}\\left(\\frac{8}{3}+4y\\right)dy = \\left[\\frac{8y}{3}+2y^2\\right]_{0}^{1} = \\frac{8}{3}+2 = \\frac{14}{3}$$"
+          "التكامل الخارجي بالنسبة لـ $y$: $$\\int_{0}^{1}\\left(\\frac{8}{3}+4y\\right)dy = \\left[\\frac{8y}{3}+2y^2\\right]_{0}^{1} = \\frac{8}{3}+2 = \\frac{14}{3}$$",
+          "<strong>ميزة المستطيل:</strong> يمكنك اختيار أي ترتيب ($dx\\,dy$ أو $dy\\,dx$) وستحصل على نفس الناتج $\\frac{14}{3}$!"
         ],
         "result": "$$I = \\frac{14}{3}$$",
         "tip": "حسب نظرية فوبيني، التكامل بترتيب $dy\\,dx$ يعطي نفس النتيجة $\\frac{14}{3}$ تماماً!"
@@ -4614,10 +4788,12 @@
         "title": "مثال 1.2 — المساحة بين منحنيين (P113–P114)",
         "problem": "أوجد مساحة المنطقة $R$ المحصورة بين $y=x^2$ و $y=2x$.",
         "steps": [
+          "<strong>ارسم المنحنيين دائماً!</strong> نقاط التقاطع هي حدود $x$، والنقطة الوسطية ($x=1$) تكشف أي منحنى في الأعلى.",
           "نقاط التقاطع: $x^2 = 2x \\Rightarrow x(x-2) = 0 \\Rightarrow x = 0,\\; 2$.",
           "نحدد المنحنى العلوي: عند $x=1$ فإن $2(1)=2 > 1^2=1$، إذن $y=2x$ هو العلوي.",
           "التكامل الداخلي: $\\int_{x^2}^{2x} dy = 2x - x^2$.",
-          "التكامل الخارجي: $$A = \\int_{0}^{2}(2x-x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_{0}^{2} = 4 - \\frac{8}{3} = \\frac{4}{3}\\,\\text{units}^2$$"
+          "التكامل الخارجي: $$A = \\int_{0}^{2}(2x-x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_{0}^{2} = 4 - \\frac{8}{3} = \\frac{4}{3}\\,\\text{units}^2$$",
+          "<strong>قاعدة المساحة:</strong> الحد السفلي للتكامل الداخلي هو المنحنى الأسفل ($x^2$) والعلوي هو الأعلى ($2x$)."
         ],
         "result": "$$A = \\frac{4}{3}\\,\\text{units}^2$$",
         "tip": "تأكد دائماً أي منحنى في الأعلى بالتعويض بنقطة داخلية مثل $x=1$."
@@ -4626,11 +4802,13 @@
         "title": "مثال 1.3 — عكس ترتيب التكامل (P114–P115)",
         "problem": "احسب $\\int_0^1\\int_y^1 e^{x^2}\\,dx\\,dy$.",
         "steps": [
+          "<strong>متى نعكس الترتيب؟</strong> عندما يكون التكامل الداخلي مستحيلاً (مثل $\\int e^{x^2}\\,dx$)! العكس يجلب عاملاً خارجياً يسهّل التعويض.",
           "سبب العكس: $\\int e^{x^2}\\,dx$ ليس له تكامل بدائي أولي، لذا لا يمكن المكاملة بالنسبة لـ $x$ أولاً.",
           "رسم المنطقة من $0\\le y\\le 1$ و $y\\le x\\le 1$: مثلث محصور بين $x=y$ و $x=1$ و $y=0$.",
           "إعادة التقطيع عمودياً ($dy\\,dx$): $$I = \\int_{0}^{1}\\int_{0}^{x} e^{x^2}\\,dy\\,dx$$",
           "التكامل الداخلي ($e^{x^2}$ ثابت بالنسبة لـ $y$): $\\int_{0}^{x} e^{x^2}\\,dy = xe^{x^2}$.",
-          "التكامل الخارجي بالتعويض ($u=x^2 \\Rightarrow x\\,dx=\\frac{1}{2}du$): $$I = \\left[\\frac{1}{2}e^{x^2}\\right]_{0}^{1} = \\frac{e-1}{2}$$"
+          "التكامل الخارجي بالتعويض ($u=x^2 \\Rightarrow x\\,dx=\\frac{1}{2}du$): $$I = \\left[\\frac{1}{2}e^{x^2}\\right]_{0}^{1} = \\frac{e-1}{2}$$",
+          "<strong>ارسم المثلث:</strong> الخطوط $y=0$ و $x=1$ و $y=x$ توضّح الحدود الجديدة فوراً."
         ],
         "result": "$$I = \\frac{e - 1}{2}$$",
         "tip": "إذا واجهت تكاملاً داخلياً مستحيلاً مثل $e^{x^2}\\,dx$، اعكس ترتيب التكامل فوراً!"
@@ -4639,10 +4817,12 @@
         "title": "مثال 2.1 — تكامل قطبي على ربع قرص (P116–P117)",
         "problem": "احسب $\\iint_R (x^2+y^2)\\,dA$ على $x^2+y^2 \\le 4$ في الربع الأول.",
         "steps": [
+          "<strong>متى نحوّل للقطبي؟</strong> عند رؤية $x^2+y^2$ أو دائرة/ربع قرص؛ الحدود تصبح أرقاماً ثابتة سهلة!",
           "التحويل للقطبي: $x^2+y^2=r^2$ و $dA=r\\,dr\\,d\\theta$ مع الحدود $0\\le r\\le 2$ و $0\\le\\theta\\le\\frac{\\pi}{2}$.",
           "نضرب الدالة في العامل اليعقوبي $r$: $(r^2)(r)=r^3$.",
           "التكامل الداخلي: $$\\int_{0}^{2} r^3\\,dr = \\left[\\frac{r^4}{4}\\right]_{0}^{2} = 4$$",
-          "التكامل الخارجي: $$I = \\int_{0}^{\\pi/2} 4\\,d\\theta = 2\\pi$$"
+          "التكامل الخارجي: $$I = \\int_{0}^{\\pi/2} 4\\,d\\theta = 2\\pi$$",
+          "<strong>لا تنسَ أبداً العامل $r$:</strong> استبدل $dA=dx\\,dy$ بـ $dA=r\\,dr\\,d\\theta$!"
         ],
         "result": "$$I = 2\\pi$$",
         "tip": "لا تنسَ العامل اليعقوبي $r$! يصبح $(r^2)(r\\,dr\\,d\\theta) = r^3\\,dr\\,d\\theta$."
@@ -4651,10 +4831,12 @@
         "title": "مثال 2.2 — التحويل من ديكارتي إلى قطبي (P117–P118)",
         "problem": "احسب $\\int_0^2\\int_0^{\\sqrt{4-x^2}} e^{x^2+y^2}\\,dy\\,dx$.",
         "steps": [
+          "<strong>الإشارة الفورية:</strong> رؤية $\\sqrt{4-x^2}$ تعني فوراً دائرة نصف قطرها $2$ في الربع الأول ($0\\le\\theta\\le\\frac{\\pi}{2}$).",
           "المنطقة هي ربع قرص نصف قطره $2$ في الربع الأول: $0\\le r\\le 2$ و $0\\le\\theta\\le\\frac{\\pi}{2}$.",
           "التكامل القطبي: $$I = \\int_{0}^{\\pi/2}\\int_{0}^{2} e^{r^2}r\\,dr\\,d\\theta$$",
           "التكامل الداخلي بالتعويض ($u=r^2$): $\\frac{1}{2}(e^4-1)$.",
-          "التكامل الخارجي: $$I = \\frac{\\pi}{2}\\cdot\\frac{1}{2}(e^4-1) = \\frac{\\pi}{4}(e^4-1)$$"
+          "التكامل الخارجي: $$I = \\frac{\\pi}{2}\\cdot\\frac{1}{2}(e^4-1) = \\frac{\\pi}{4}(e^4-1)$$",
+          "<strong>تعويض سهل:</strong> العامل $r$ بجانب $e^{r^2}$ يجعل تعويض $u=r^2$ مباشراً جداً."
         ],
         "result": "$$I = \\frac{\\pi}{4}(e^4 - 1)$$",
         "tip": "رؤية $\\sqrt{R^2-x^2}$ إشارة فورية للتحويل إلى الإحداثيات القطبية!"
@@ -4663,10 +4845,12 @@
         "title": "مثال 2.3 — مساحة المنحنى القلبي $r = 2(1+\\cos\\theta)$ (P118)",
         "problem": "أوجد المساحة الكلية المحصورة داخل المنحنى القلبي $r = 2(1+\\cos\\theta)$.",
         "steps": [
+          "<strong>استغل التناظر:</strong> المنحنى القلبي متناظر حول محور $x$، فنكامل من $0$ إلى $\\pi$ ونضرب في $2$!",
           "نستغل التناظر حول المحور القطبي ونضاعف التكامل من $0$ إلى $\\pi$: $$A = 2\\int_{0}^{\\pi}\\int_{0}^{2(1+\\cos\\theta)} r\\,dr\\,d\\theta$$",
           "التكامل الداخلي وفك التربيع: $$\\left[\\frac{r^2}{2}\\right]_{0}^{2(1+\\cos\\theta)} = 2(1 + 2\\cos\\theta + \\cos^2\\theta)$$",
           "تطبيق متطابقة نصف الزاوية $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$: $$A = 4\\int_{0}^{\\pi}\\left(\\frac{3}{2} + 2\\cos\\theta + \\frac{1}{2}\\cos 2\\theta\\right)d\\theta$$",
-          "المكاملة والتعويض من $0$ إلى $\\pi$ (حيث $\\sin\\pi = \\sin 2\\pi = 0$): $$A = 4\\left[\\frac{3}{2}\\theta + 2\\sin\\theta + \\frac{1}{4}\\sin 2\\theta\\right]_{0}^{\\pi} = 4\\left(\\frac{3\\pi}{2}\\right) = 6\\pi\\,\\text{units}^2$$"
+          "المكاملة والتعويض من $0$ إلى $\\pi$ (حيث $\\sin\\pi = \\sin 2\\pi = 0$): $$A = 4\\left[\\frac{3}{2}\\theta + 2\\sin\\theta + \\frac{1}{4}\\sin 2\\theta\\right]_{0}^{\\pi} = 4\\left(\\frac{3\\pi}{2}\\right) = 6\\pi\\,\\text{units}^2$$",
+          "<strong>متطابقة ضرورية:</strong> بدّل $\\cos^2\\theta$ بـ $\\frac{1+\\cos 2\\theta}{2}$ دائماً داخل التكامل."
         ],
         "result": "$$A = 6\\pi\\,\\text{units}^2$$",
         "tip": "احفظ $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$ و $\\sin^2\\theta = \\frac{1-\\cos 2\\theta}{2}$ لامتحانات المساحات القطبية!"
@@ -4682,7 +4866,7 @@
   "extra": {
     "title": "أسئلة إضافية — امتحانات نصف السنة (Midterm 2026–2027)",
     "pdfPages": "الصفحات 120–124 (5 نماذج امتحانية مصوّرة)",
-    "coverageNote": "تضم جميع أسئلة امتحانات نصف السنة الـ 15 من آخر 5 صفحات مصوّرة في ملف math_3.pdf: قسم الذكاء الاصطناعي والروبوتات (صباحي P120، مسائي-A P121، مسائي-B P122) وقسم هندسة الحاسوب (صباحي P123، مسائي P124). كل سؤال محلول بالتفصيل خطوة بخطوة كأننا نشرحه لطالب إعدادية!",
+    "coverageNote": "تضم جميع أسئلة امتحانات نصف السنة الـ 15 من آخر 5 صفحات مصوّرة في ملف math_3.pdf: قسم الذكاء الاصطناعي والروبوتات (صباحي P120، مسائي-A P121، مسائي-B P122) وقسم هندسة الحاسوب (صباحي P123، مسائي P124). كل سؤال محلول بالتفصيل خطوة بخطوة بوضوح تام وبدون اختصار أي خطوة جبرية!",
     "realLife": [
       "تدريب حقيقي على أجواء الامتحان: جميع الأسئلة الـ 15 مأخوذة مباشرةً من أوراق امتحانات 2026–2027 الرسمية (ساعة ونصف، 3 أسئلة لكل نموذج).",
       "اكتشاف الأنماط المتكررة: لاحظ كيف تتكرر متسلسلات فورير واختبار لابلاس/كليرو ومعدلات الأسطوانة والمخروط وتصغير مساحة الخزان في كل نموذج تقريباً!",
