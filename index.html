@@ -1841,6 +1841,281 @@
         "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/part-b-chain-rule-gradient-and-directional-derivatives/"
       }
     ]
+  },
+  {
+    "id": "extra",
+    "num": "EX",
+    "title": "Extra Questions — Midterm Exams (2026–2027)",
+    "pdfPages": "Pages 120–124 (5 Scanned Midterm Exam Papers)",
+    "accent": "yellow",
+    "coverageNote": "Contains ALL 15 official midterm exam questions from the last 5 scanned pages of math_3.pdf: AI & Robotics Dept. (Morning P120, Evening-A P121, Evening-B P122) and Computer Eng. Dept. (Morning P123, Evening P124). Every single problem is solved slowly and clearly, like explaining it to a high school student!",
+    "realLife": [
+      "Practice Under Real Exam Pressure: All 15 questions come straight from real 2026–2027 midterm papers (1.5 hour exams, 3 questions each).",
+      "Spot the Repeating Patterns: Notice how Fourier Series, Laplace/Clairaut checks, cylinder/cone rates, and tank optimization appear across almost every paper!",
+      "Zero-Skip Algebra: Every single fraction, sign flip, derivative, and integration-by-parts step is written out so you never wonder 'where did that number come from?'"
+    ],
+    "stepsGuide": [
+      "Read the question slowly and underline the exact type: Fourier series (full, cosine, or sine?), PDE check (Laplace or Clairaut?), related rates (cylinder or cone?), extrema (D-test or tank?), or implicit differentiation.",
+      "Always write down the basic formula FIRST (like $V = \\pi r^2 h$ or $D = f_{xx}f_{yy} - f_{xy}^2$) before plugging in any numbers.",
+      "For Fourier series, check the interval endpoints carefully to get $L$ (half-period) — don't guess $\\pi$ if the interval is $(0, 2)$!",
+      "Double-check your final answer with a quick sanity check: plug a simple number back in, verify units, and check signs ($+$ vs $-$)."
+    ],
+    "examples": [
+      {
+        "title": "Exam 1 (P120) — Q1: Fourier Cosine Series of f(x) = π − x on (0, π)",
+        "problem": "AI & Robotics Dept. (Morning): Find the Fourier cosine Series Expansion of the function $f(x) = (\\pi - x)$, $0 < x < \\pi$.",
+        "steps": [
+          "First, figure out what formulas we need! The question asks for a <strong>Fourier Cosine Series</strong> on $(0, \\pi)$. That means there are NO sine terms ($b_n = 0$), and our half-period is $L = \\pi$. Because $L = \\pi$, the angle inside cosine is simply $\\frac{n\\pi x}{L} = \\frac{n\\pi x}{\\pi} = nx$.",
+          "Write the cosine series template: $$f(x) = a_0 + \\sum_{n=1}^{\\infty} a_n \\cos(nx)$$",
+          "Find $a_0$ (think of it as the average height of the line $\\pi - x$ from $0$ to $\\pi$): $$a_0 = \\frac{1}{L}\\int_{0}^{L} f(x)\\,dx = \\frac{1}{\\pi}\\int_{0}^{\\pi}(\\pi - x)\\,dx$$",
+          "Integrate $(\\pi - x)$ term-by-term: the integral of the constant $\\pi$ is $\\pi x$, and the integral of $-x$ is $-\\frac{x^2}{2}$: $$a_0 = \\frac{1}{\\pi}\\left[\\pi x - \\frac{x^2}{2}\\right]_{0}^{\\pi} = \\frac{1}{\\pi}\\left[\\left(\\pi^2 - \\frac{\\pi^2}{2}\\right) - (0 - 0)\\right] = \\frac{1}{\\pi}\\cdot\\frac{\\pi^2}{2} = \\frac{\\pi}{2}$$",
+          "Now set up $a_n$: $$a_n = \\frac{2}{L}\\int_{0}^{L} f(x)\\cos(nx)\\,dx = \\frac{2}{\\pi}\\int_{0}^{\\pi}(\\pi - x)\\cos(nx)\\,dx$$",
+          "Use <strong>Integration by Parts</strong>: $\\int u\\,dv = uv - \\int v\\,du$. Pick the part that gets simpler when differentiated: $u = \\pi - x \\implies du = -dx$, and $dv = \\cos(nx)\\,dx \\implies v = \\frac{\\sin(nx)}{n}$.",
+          "Plug $u, v, du$ into the formula: $$a_n = \\frac{2}{\\pi}\\left(\\left[\\frac{(\\pi - x)\\sin(nx)}{n}\\right]_{0}^{\\pi} - \\int_{0}^{\\pi}\\frac{\\sin(nx)}{n}(-dx)\\right)$$",
+          "Notice the two minus signs turn into a PLUS! And the integral of $\\sin(nx)$ is $-\\frac{\\cos(nx)}{n}$: $$a_n = \\frac{2}{\\pi}\\left[\\frac{(\\pi - x)\\sin(nx)}{n} - \\frac{\\cos(nx)}{n^2}\\right]_{0}^{\\pi}$$",
+          "Plug in the top limit $x = \\pi$ and bottom limit $x = 0$. Remember: $\\sin(n\\pi) = 0$, $\\sin(0) = 0$, $\\cos(n\\pi) = (-1)^n$, and $\\cos(0) = 1$: $$a_n = \\frac{2}{\\pi}\\left[\\left(0 - \\frac{(-1)^n}{n^2}\\right) - \\left(0 - \\frac{1}{n^2}\\right)\\right] = \\frac{2}{\\pi n^2}\\big[1 - (-1)^n\\big]$$",
+          "Test even vs. odd integers $n$: If $n$ is <strong>even</strong> (2, 4, 6...), $(-1)^n = +1$, so $1 - 1 = 0 \\implies a_n = 0$. If $n$ is <strong>odd</strong> (1, 3, 5...), $(-1)^n = -1$, so $1 - (-1) = 2 \\implies a_n = \\frac{4}{\\pi n^2}$.",
+          "Put $a_0$ and the odd terms ($n = 1, 3, 5, \\dots$) into the series template! Notice $n^2$ gives $1, 9, 25, \\dots$."
+        ],
+        "result": "$$f(x) = \\frac{\\pi}{2} + \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos 3x}{9} + \\frac{\\cos 5x}{25} + \\cdots\\right)$$",
+        "tip": "High school sanity check: at $x = \\frac{\\pi}{2}$ (midpoint), the true value is $\\pi - \\frac{\\pi}{2} = \\frac{\\pi}{2}$. Plug $x = \\frac{\\pi}{2}$ into our answer: every $\\cos(\\text{odd}\\cdot\\frac{\\pi}{2}) = 0$, so our series gives EXACTLY $\\frac{\\pi}{2}$!"
+      },
+      {
+        "title": "Exam 1 (P120) — Q2: Does u = x·cot⁻¹(y/x) + y·ln(x² + y²) Satisfy Laplace's Equation?",
+        "problem": "AI & Robotics Dept. (Morning): Determine whether the function $u = x\\cdot\\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + y\\cdot\\ln(x^2 + y^2)$ satisfies the Laplacian equation or not.",
+        "steps": [
+          "First, what is Laplace's equation? It simply asks: if we differentiate $u$ twice in $x$ ($u_{xx}$) and twice in $y$ ($u_{yy}$), and add them together, do we get ZERO? That is, is $u_{xx} + u_{yy} = 0$?",
+          "Recall two basic rules before starting: $\\frac{d}{dw}[\\cot^{-1}(w)] = -\\frac{1}{1+w^2}$ and $\\frac{d}{dw}[\\ln(w)] = \\frac{1}{w}$.",
+          "Find the <strong>first partial $u_x$</strong> (pretend $y$ is just a regular constant number like $5$!). We use the Product Rule on $x\\cdot\\cot^{-1}(y/x)$: $$u_x = 1\\cdot\\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + x\\cdot\\left(-\\frac{1}{1+(y/x)^2}\\right)\\left(-\\frac{y}{x^2}\\right) + y\\cdot\\frac{2x}{x^2+y^2}$$",
+          "Clean up the middle fraction by multiplying top and bottom by $x^2$ (note $x^2(1 + y^2/x^2) = x^2 + y^2$, and the two minus signs become $+$): $$x\\cdot\\frac{y}{x^2+y^2} = \\frac{xy}{x^2+y^2}$$ Combine with $\\frac{2xy}{x^2+y^2}$ to get: $$u_x = \\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + \\frac{3xy}{x^2+y^2}$$",
+          "Now find the <strong>second partial $u_{xx}$</strong> by differentiating $u_x$ with respect to $x$ again (Quotient Rule on $\\frac{3xy}{x^2+y^2}$): $$u_{xx} = \\frac{y}{x^2+y^2} + \\frac{3y(x^2+y^2) - 3xy(2x)}{(x^2+y^2)^2} = \\frac{y(x^2+y^2) + 3x^2y + 3y^3 - 6x^2y}{(x^2+y^2)^2}$$",
+          "Combine like terms in the numerator ($x^2y + 3x^2y - 6x^2y = -2x^2y$, and $y^3 + 3y^3 = 4y^3$): $$u_{xx} = \\frac{-2x^2y + 4y^3}{(x^2+y^2)^2} = \\frac{2y(2y^2 - x^2)}{(x^2+y^2)^2}$$",
+          "Now find the <strong>first partial $u_y$</strong> (pretend $x$ is just a constant!). Use the Product Rule on $y\\cdot\\ln(x^2+y^2)$: $$u_y = x\\cdot\\left(-\\frac{1}{1+(y/x)^2}\\right)\\left(\\frac{1}{x}\\right) + 1\\cdot\\ln(x^2+y^2) + y\\cdot\\frac{2y}{x^2+y^2}$$",
+          "Clean up the first fraction by multiplying top and bottom by $x^2$: $$u_y = \\ln(x^2+y^2) + \\frac{2y^2 - x^2}{x^2+y^2}$$",
+          "Find the <strong>second partial $u_{yy}$</strong> by differentiating $u_y$ w.r.t. $y$ (use Quotient Rule on $\\frac{2y^2-x^2}{x^2+y^2}$): $$u_{yy} = \\frac{2y}{x^2+y^2} + \\frac{4y(x^2+y^2) - (2y^2-x^2)(2y)}{(x^2+y^2)^2} = \\frac{2x^2y + 2y^3 + 4x^2y + 4y^3 - 4y^3 + 2x^2y}{(x^2+y^2)^2}$$",
+          "Combine like terms in the numerator ($2+4+2 = 8x^2y$, and $2+4-4 = 2y^3$): $$u_{yy} = \\frac{8x^2y + 2y^3}{(x^2+y^2)^2} = \\frac{2y(4x^2 + y^2)}{(x^2+y^2)^2}$$",
+          "Now add $u_{xx} + u_{yy}$ over their common denominator $(x^2+y^2)^2$: $$u_{xx} + u_{yy} = \\frac{2y\\big[(2y^2 - x^2) + (4x^2 + y^2)\\big]}{(x^2+y^2)^2} = \\frac{2y(3x^2 + 3y^2)}{(x^2+y^2)^2} = \\frac{6y(x^2+y^2)}{(x^2+y^2)^2} = \\frac{6y}{x^2+y^2} \\neq 0$$"
+        ],
+        "result": "$$u_{xx} + u_{yy} = \\frac{6y}{x^2+y^2} \\neq 0 \\implies \\text{NO, it does NOT satisfy Laplace's equation!}$$",
+        "tip": "Whenever a problem asks 'determine whether it satisfies... OR NOT', never force the answer to be zero! Double-check each term carefully — here $\\frac{6y}{x^2+y^2}$ is clearly non-zero (except on the line $y=0$)."
+      },
+      {
+        "title": "Exam 1 (P120) — Q3: Shortest Distance from Origin to Plane 2x + 2y + z = 9",
+        "problem": "AI & Robotics Dept. (Morning): What would be the shortest distance from the origin point $(0, 0, 0)$ to the plane defined by $(2x + 2y + z = 9)$?",
+        "steps": [
+          "First, write down the <strong>point-to-plane distance formula</strong> from Lecture 7! For a plane $Ax + By + Cz = D$ and a point $(x_1, y_1, z_1)$: $$d = \\frac{|Ax_1 + By_1 + Cz_1 - D|}{\\sqrt{A^2 + B^2 + C^2}}$$",
+          "Read the coefficients directly from $2x + 2y + 1z = 9$: $A = 2$, $B = 2$, $C = 1$, and $D = 9$.",
+          "Read the point coordinates from 'the origin point': $(x_1, y_1, z_1) = (0, 0, 0)$.",
+          "Plug all numbers into the numerator (absolute value keeps distance positive!): $$|2(0) + 2(0) + 1(0) - 9| = |-9| = 9$$",
+          "Plug $A, B, C$ into the denominator: $$\\sqrt{2^2 + 2^2 + 1^2} = \\sqrt{4 + 4 + 1} = \\sqrt{9} = 3$$",
+          "Divide numerator by denominator: $$d = \\frac{9}{3} = 3\\text{ units}$$"
+        ],
+        "result": "$$d = 3\\text{ units}$$",
+        "tip": "Bonus check (using calculus!): The closest point is along the normal vector $\\vec{N} = \\langle 2,2,1\\rangle$ at $P(2,2,1)$. Check: $2(2)+2(2)+1(1) = 9\\;\\checkmark$, and its length is $\\sqrt{2^2+2^2+1^2} = 3\\;\\checkmark$!"
+      },
+      {
+        "title": "Exam 2 (P121) — Q1: Local Extrema & Saddle Points of F(x,y) = (x² − 1)² + sinh²(y)",
+        "problem": "AI & Robotics Dept. (Evening - A): Find and classify all local extrema and saddle points for $F(x,y) = (x^2 - 1)^2 + \\sinh^2(y)$.",
+        "steps": [
+          "Step 1 — Find the <strong>critical points</strong> where BOTH first partial derivatives equal zero ($F_x = 0$ and $F_y = 0$). Use the Chain Rule on both squares:",
+          "Differentiate w.r.t. $x$ (pretend $\\sinh^2(y)$ is a constant, so its derivative is $0$): $$F_x = 2(x^2 - 1)(2x) = 4x(x^2 - 1) = 0$$",
+          "Solve $4x(x^2 - 1) = 0$ by setting each factor to zero: either $x = 0$, or $x^2 = 1 \\implies x = +1$ or $x = -1$.",
+          "Differentiate w.r.t. $y$ (remember $\\frac{d}{dy}[\\sinh(y)] = \\cosh(y)$): $$F_y = 2\\sinh(y)\\cosh(y) = \\sinh(2y) = 0$$",
+          "Since $\\cosh(y) \\ge 1$ is NEVER zero, the only way $F_y = 0$ is when $\\sinh(y) = 0$, which happens ONLY at $y = 0$.",
+          "Pair every $x$ value with $y = 0$ to list all 3 critical points: $P_1(0, 0)$, $P_2(1, 0)$, and $P_3(-1, 0)$.",
+          "Step 2 — Compute the <strong>three second partial derivatives</strong> for the Hessian $D$-test: $$F_{xx} = \\frac{\\partial}{\\partial x}(4x^3 - 4x) = 12x^2 - 4$$ $$F_{yy} = \\frac{\\partial}{\\partial y}(\\sinh(2y)) = 2\\cosh(2y)$$ $$F_{xy} = \\frac{\\partial}{\\partial y}(4x^3 - 4x) = 0$$",
+          "Step 3 — Form the discriminant formula: $$D(x,y) = F_{xx}F_{yy} - (F_{xy})^2 = (12x^2 - 4)\\big(2\\cosh(2y)\\big) - 0$$",
+          "Classify <strong>$P_1(0, 0)$</strong>: Plug $x=0, y=0$ (remember $\\cosh(0) = 1$): $F_{xx}(0,0) = -4$, $F_{yy}(0,0) = 2$, so $D = (-4)(2) = -8 < 0$. Because $D < 0$, $(0, 0)$ is a <strong>Saddle Point</strong> with value $F(0,0) = (-1)^2 + 0 = 1$.",
+          "Classify <strong>$P_2(1, 0)$</strong> and <strong>$P_3(-1, 0)$</strong>: Plug $x = \\pm 1, y = 0$: $F_{xx} = 12(1) - 4 = 8 > 0$, $F_{yy} = 2$, so $D = (8)(2) = 16 > 0$. Because $D > 0$ AND $F_{xx} > 0$, both $(1, 0)$ and $(-1, 0)$ are <strong>Local Minima</strong> with value $F(\\pm 1, 0) = 0^2 + 0 = 0$."
+        ],
+        "result": "Saddle Point: $(0, 0, 1)$ | Local Minima: $F(1, 0) = 0$ and $F(-1, 0) = 0$",
+        "tip": "Super fast sanity check! Because $F(x,y)$ is a sum of TWO squares, $F(x,y) \\ge 0$ ALWAYS. So whenever $F = 0$ (at $(\\pm 1, 0)$), it MUST be a minimum!"
+      },
+      {
+        "title": "Exam 2 (P121) — Q2: Full Fourier Series of f(x) = 2 − x on 0 < x < 2",
+        "problem": "AI & Robotics Dept. (Evening - A): Find the Fourier Series Expansion of the function $f(x) = (2 - x)$, $0 < x < 2$.",
+        "steps": [
+          "Find the period parameters: The interval is $0 < x < 2$, so the full period is $T = 2 - 0 = 2$, the half-period is $L = \\frac{T}{2} = 1$, and the angle inside sine/cosine is $\\frac{n\\pi x}{L} = n\\pi x$.",
+          "Find the average (DC) term $a_0$: $$a_0 = \\frac{1}{T}\\int_{0}^{T} f(x)\\,dx = \\frac{1}{2}\\int_{0}^{2}(2 - x)\\,dx = \\frac{1}{2}\\left[2x - \\frac{x^2}{2}\\right]_{0}^{2}$$",
+          "Plug in $x = 2$ and $x = 0$: $$a_0 = \\frac{1}{2}\\left[(4 - 2) - 0\\right] = \\frac{2}{2} = 1$$",
+          "Find the cosine coefficients $a_n = \\frac{1}{L}\\int_{0}^{2}(2 - x)\\cos(n\\pi x)\\,dx = \\int_{0}^{2}(2 - x)\\cos(n\\pi x)\\,dx$. Use Integration by Parts with $u = 2 - x$ ($du = -dx$) and $dv = \\cos(n\\pi x)\\,dx$ ($v = \\frac{\\sin(n\\pi x)}{n\\pi}$):",
+          "$$a_n = \\left[\\frac{(2-x)\\sin(n\\pi x)}{n\\pi} - \\frac{\\cos(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{2}$$",
+          "Evaluate at $x=2$ and $x=0$. Notice $\\sin(2n\\pi) = 0$, $\\sin(0) = 0$, AND $\\cos(2n\\pi) = 1 = \\cos(0)$! So the cosine terms cancel completely: $$a_n = \\left(0 - \\frac{1}{n^2\\pi^2}\\right) - \\left(0 - \\frac{1}{n^2\\pi^2}\\right) = 0$$",
+          "Find the sine coefficients $b_n = \\int_{0}^{2}(2 - x)\\sin(n\\pi x)\\,dx$. Use Integration by Parts with $u = 2 - x$ ($du = -dx$) and $dv = \\sin(n\\pi x)\\,dx$ ($v = -\\frac{\\cos(n\\pi x)}{n\\pi}$):",
+          "$$b_n = \\left[-\\frac{(2-x)\\cos(n\\pi x)}{n\\pi} - \\frac{\\sin(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{2}$$",
+          "Plug in $x = 2$ (where $2-x = 0$ and $\\sin(2n\\pi)=0$) and subtract $x = 0$ (where $2-0=2$ and $\\cos(0)=1$): $$b_n = (0 - 0) - \\left(-\\frac{2(1)}{n\\pi} - 0\\right) = \\frac{2}{n\\pi}$$",
+          "Plug $a_0 = 1$, $a_n = 0$, and $b_n = \\frac{2}{n\\pi}$ into $f(x) = a_0 + \\sum b_n\\sin(n\\pi x)$ and write the first few terms ($n = 1, 2, 3, \\dots$)."
+        ],
+        "result": "$$f(x) = 1 + \\frac{2}{\\pi}\\left(\\sin(\\pi x) + \\frac{\\sin(2\\pi x)}{2} + \\frac{\\sin(3\\pi x)}{3} + \\cdots\\right)$$",
+        "tip": "Don't confuse a FULL Fourier series with a half-range series! Here $0 < x < 2$ is one full period, so $T = 2$ and $L = 1$ (not $L = 2$!)."
+      },
+      {
+        "title": "Exam 2 (P121) — Q3: Cylinder Volume Rate of Change dV/dt at t = 0",
+        "problem": "AI & Robotics Dept. (Evening - A): A right circular cylinder has radius $r(t) = 2t + e^t$ and height $h(t) = t^2 + 3$. Find $\\frac{dV}{dt}$ at $t = 0$.",
+        "steps": [
+          "Write down the cylinder volume formula: $$V = \\pi r^2 h$$",
+          "Find the values of $r$ and $h$ right at $t = 0$ (remember $e^0 = 1$!): $$r(0) = 2(0) + e^0 = 0 + 1 = 1, \\qquad h(0) = 0^2 + 3 = 3$$",
+          "Differentiate $r(t)$ and $h(t)$ with respect to $t$, then plug in $t = 0$: $$\\frac{dr}{dt} = 2 + e^t \\implies \\left.\\frac{dr}{dt}\\right|_{t=0} = 2 + 1 = 3$$ $$\\frac{dh}{dt} = 2t \\implies \\left.\\frac{dh}{dt}\\right|_{t=0} = 2(0) = 0$$",
+          "Apply the <strong>Multivariable Chain Rule</strong> to $V = \\pi r^2 h$: $$\\frac{dV}{dt} = \\frac{\\partial V}{\\partial r}\\frac{dr}{dt} + \\frac{\\partial V}{\\partial h}\\frac{dh}{dt} = (2\\pi r h)\\frac{dr}{dt} + (\\pi r^2)\\frac{dh}{dt}$$",
+          "Substitute our four numbers ($r=1, h=3, \\frac{dr}{dt}=3, \\frac{dh}{dt}=0$): $$\\left.\\frac{dV}{dt}\\right|_{t=0} = 2\\pi(1)(3)(3) + \\pi(1)^2(0) = 18\\pi + 0 = 18\\pi \\approx 56.55$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 18\\pi \\approx 56.55\\text{ units}^3/\\text{s}$$",
+        "tip": "Always make a neat 4-number box ($r, h, \\dot{r}, \\dot{h}$) at $t = 0$ BEFORE plugging into $\\frac{dV}{dt}$ — it guarantees zero silly arithmetic mistakes!"
+      },
+      {
+        "title": "Exam 3 (P122) — Q1: Cone Volume Rate of Change dV/dt at t = 0",
+        "problem": "AI & Robotics Dept. (Evening - B): A right circular cone with base radius $r(t) = 1 + 2t + e^t$ and height $h(t) = 4 + \\sin(t) + \\ln(t + 1)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
+        "steps": [
+          "Write down the cone volume formula (remember the $\\frac{1}{3}$ for a cone!): $$V = \\frac{1}{3}\\pi r^2 h$$",
+          "Compute $r(0)$ and $h(0)$ using $e^0 = 1$, $\\sin(0) = 0$, and $\\ln(1) = 0$: $$r(0) = 1 + 0 + 1 = 2, \\qquad h(0) = 4 + 0 + 0 = 4$$",
+          "Differentiate $r(t)$ and $h(t)$ with respect to $t$, then plug in $t = 0$: $$\\frac{dr}{dt} = 2 + e^t \\implies \\left.\\frac{dr}{dt}\\right|_{t=0} = 2 + 1 = 3$$ $$\\frac{dh}{dt} = \\cos(t) + \\frac{1}{t+1} \\implies \\left.\\frac{dh}{dt}\\right|_{t=0} = 1 + \\frac{1}{1} = 2$$",
+          "Find the two partial derivatives of $V = \\frac{1}{3}\\pi r^2 h$ and plug in $r=2, h=4$: $$V_r = \\frac{2}{3}\\pi r h = \\frac{2}{3}\\pi(2)(4) = \\frac{16\\pi}{3}, \\qquad V_h = \\frac{1}{3}\\pi r^2 = \\frac{1}{3}\\pi(4) = \\frac{4\\pi}{3}$$",
+          "Apply the Chain Rule $\\frac{dV}{dt} = V_r\\dot{r} + V_h\\dot{h}$: $$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\left(\\frac{16\\pi}{3}\\right)(3) + \\left(\\frac{4\\pi}{3}\\right)(2) = \\frac{48\\pi + 8\\pi}{3} = \\frac{56\\pi}{3} \\approx 58.64$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{56\\pi}{3} \\approx 58.64\\text{ units}^3/\\text{s}$$",
+        "tip": "Leaving fractions over $3$ until the very end ($\\frac{48\\pi}{3} + \\frac{8\\pi}{3} = \\frac{56\\pi}{3}$) keeps the addition super clean!"
+      },
+      {
+        "title": "Exam 3 (P122) — Q2: Verify u = e²ˣ·cos(3y) Satisfies uₓₓ + uᵧᵧ − 2uₓ = −9u",
+        "problem": "AI & Robotics Dept. (Evening - B): Verify that the function $u = e^{2x}\\cos(3y)$ satisfies the PDE: $\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} - 2\\frac{\\partial u}{\\partial x} = -9u$.",
+        "steps": [
+          "Think of this like plugging a number into an equation to check if Left Side = Right Side. We just need 3 ingredients: $u_x$, $u_{xx}$, and $u_{yy}$.",
+          "Differentiate $u = e^{2x}\\cos(3y)$ with respect to $x$ (pretend $\\cos(3y)$ is a constant number!): $$u_x = 2e^{2x}\\cos(3y) = 2u$$",
+          "Differentiate $u_x$ with respect to $x$ again: $$u_{xx} = 4e^{2x}\\cos(3y) = 4u$$",
+          "Differentiate $u$ twice with respect to $y$ (pretend $e^{2x}$ is a constant!): $$u_y = -3e^{2x}\\sin(3y) \\implies u_{yy} = -9e^{2x}\\cos(3y) = -9u$$",
+          "Plug all three into the Left-Hand Side (LHS) of the PDE: $$\\text{LHS} = u_{xx} + u_{yy} - 2u_x = 4u + (-9u) - 2(2u) = (4 - 9 - 4)u = -9u$$",
+          "Compare LHS and RHS: $-9u = -9u$. They match 100%, so the PDE is verified!"
+        ],
+        "result": "$$\\text{LHS} = 4u - 9u - 4u = -9u = \\text{RHS} \\implies \\text{Verified! }\\checkmark$$",
+        "tip": "Whenever $u$ contains $e^{ax}\\cos(by)$, writing the derivatives directly as multiples of $u$ ($2u, 4u, -9u$) makes the check take 10 seconds!"
+      },
+      {
+        "title": "Exam 3 (P122) — Q3: Fourier Series of f(x) = x²/4 on −π < x < π",
+        "problem": "AI & Robotics Dept. (Evening - B): Find the Fourier Series Expansion of the function $f(x) = \\left(\\frac{x^2}{4}\\right)$, $-\\pi < x < \\pi$.",
+        "steps": [
+          "First, check <strong>parity (even or odd)</strong>! Replace $x$ with $-x$: $f(-x) = \\frac{(-x)^2}{4} = \\frac{x^2}{4} = f(x)$. Because it is <strong>EVEN</strong> on the symmetric interval $(-\\pi, \\pi)$ ($L = \\pi$), every sine coefficient is immediately ZERO: $b_n = 0$!",
+          "Compute $a_0$ using the even-function shortcut (integrate from $0$ to $\\pi$ instead of $-\\pi$ to $\\pi$): $$a_0 = \\frac{1}{\\pi}\\int_{0}^{\\pi} \\frac{x^2}{4}\\,dx = \\frac{1}{4\\pi}\\left[\\frac{x^3}{3}\\right]_{0}^{\\pi} = \\frac{\\pi^3}{12\\pi} = \\frac{\\pi^2}{12}$$",
+          "Set up $a_n$ using the even-function shortcut (factor of $\\frac{2}{\\pi}$): $$a_n = \\frac{2}{\\pi}\\int_{0}^{\\pi}\\frac{x^2}{4}\\cos(nx)\\,dx = \\frac{1}{2\\pi}\\int_{0}^{\\pi} x^2\\cos(nx)\\,dx$$",
+          "Use <strong>tabular integration by parts</strong> twice on $x^2\\cos(nx)$: derivatives of $x^2$ are $x^2 \\to 2x \\to 2 \\to 0$; integrals of $\\cos(nx)$ are $\\cos(nx) \\to \\frac{\\sin(nx)}{n} \\to -\\frac{\\cos(nx)}{n^2} \\to -\\frac{\\sin(nx)}{n^3}$.",
+          "Assemble with alternating signs $(+, -, +)$: $$a_n = \\frac{1}{2\\pi}\\left[\\frac{x^2\\sin(nx)}{n} + \\frac{2x\\cos(nx)}{n^2} - \\frac{2\\sin(nx)}{n^3}\\right]_{0}^{\\pi}$$",
+          "Plug in $x = \\pi$ and $x = 0$: since $\\sin(n\\pi) = \\sin(0) = 0$ and $\\cos(n\\pi) = (-1)^n$, ONLY the middle term survives: $$a_n = \\frac{1}{2\\pi}\\left(\\frac{2\\pi(-1)^n}{n^2} - 0\\right) = \\frac{(-1)^n}{n^2}$$",
+          "Write out the first four terms ($n = 1, 2, 3, 4$): $(-1)^1 = -1$, $(-1)^2 = +1$, $(-1)^3 = -1$, $(-1)^4 = +1$."
+        ],
+        "result": "$$f(x) = \\frac{\\pi^2}{12} + \\sum_{n=1}^{\\infty}\\frac{(-1)^n}{n^2}\\cos(nx) = \\frac{\\pi^2}{12} - \\cos x + \\frac{\\cos 2x}{4} - \\frac{\\cos 3x}{9} + \\frac{\\cos 4x}{16} - \\cdots$$",
+        "tip": "Always check even/odd FIRST! Spotting that $\\frac{x^2}{4}$ is even saved us from computing the entire $b_n$ integral!"
+      },
+      {
+        "title": "Exam 4 (P123) — Q1: Fourier Sine Series of f(x) = 2x − 1 on 0 < x < 2",
+        "problem": "Computer Eng. Dept. (Morning): Find the Fourier sine Series Expansion of the function $f(x) = (2x - 1)$, $0 < x < 2$.",
+        "steps": [
+          "It asks for a <strong>Half-Range Sine Series</strong> on $(0, 2)$. That means $a_0 = 0$, $a_n = 0$, and half-period is $L = 2$. So the angle inside sine is $\\frac{n\\pi x}{L} = \\frac{n\\pi x}{2}$.",
+          "Set up $b_n$: $$b_n = \\frac{2}{L}\\int_{0}^{L} f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)dx = \\frac{2}{2}\\int_{0}^{2}(2x - 1)\\sin\\!\\left(\\frac{n\\pi x}{2}\\right)dx$$",
+          "Notice $\\frac{2}{2} = 1$. Apply <strong>Integration by Parts</strong>: let $u = 2x - 1 \\implies du = 2\\,dx$, and $dv = \\sin\\!\\left(\\frac{n\\pi x}{2}\\right)dx \\implies v = -\\frac{2}{n\\pi}\\cos\\!\\left(\\frac{n\\pi x}{2}\\right)$.",
+          "Assemble $uv - \\int v\\,du$ and integrate the remaining cosine: $$b_n = \\left[-\\frac{2(2x-1)}{n\\pi}\\cos\\!\\left(\\frac{n\\pi x}{2}\\right) + \\frac{8}{n^2\\pi^2}\\sin\\!\\left(\\frac{n\\pi x}{2}\\right)\\right]_{0}^{2}$$",
+          "Plug in top limit $x = 2$ (note $2(2)-1 = 3$, $\\frac{n\\pi(2)}{2} = n\\pi$, so $\\cos(n\\pi) = (-1)^n$ and $\\sin(n\\pi) = 0$): $$\\text{Top} = -\\frac{6(-1)^n}{n\\pi} + 0$$",
+          "Plug in bottom limit $x = 0$ (note $2(0)-1 = -1$, $\\cos(0) = 1$, $\\sin(0) = 0$): $$\\text{Bottom} = -\\frac{2(-1)(1)}{n\\pi} + 0 = +\\frac{2}{n\\pi}$$",
+          "Subtract Top minus Bottom: $$b_n = -\\frac{6(-1)^n}{n\\pi} - \\frac{2}{n\\pi} = \\frac{-6(-1)^n - 2}{n\\pi} = \\frac{2\\big(-3(-1)^n - 1\\big)}{n\\pi}$$",
+          "Write out the first 4 coefficients so it's crystal clear: For odd $n$ ($-1$): $b_n = \\frac{4}{n\\pi}$ ($b_1 = \\frac{4}{\\pi},\\; b_3 = \\frac{4}{3\\pi}$). For even $n$ ($+1$): $b_n = -\\frac{8}{n\\pi}$ ($b_2 = -\\frac{4}{\\pi},\\; b_4 = -\\frac{2}{\\pi}$)."
+        ],
+        "result": "$$f(x) = \\frac{4}{\\pi}\\left(\\sin\\frac{\\pi x}{2} - \\sin(\\pi x) + \\frac{1}{3}\\sin\\frac{3\\pi x}{2} - \\frac{1}{2}\\sin(2\\pi x) + \\cdots\\right)$$",
+        "tip": "Be super careful with the sign of $2x - 1$ at $x = 0$! It equals $-1$ (not $+1$), and multiplying by the minus sign in $v$ gives $+\\frac{2}{n\\pi}$ for the bottom limit."
+      },
+      {
+        "title": "Exam 4 (P123) — Q2: Verify Clairaut's Theorem for u = tanh⁻¹(2x/y)",
+        "problem": "Computer Eng. Dept. (Morning): Verify whether the function $u = \\tanh^{-1}\\!\\left(\\frac{2x}{y}\\right)$ satisfies Clairaut's theorem or not.",
+        "steps": [
+          "What does <strong>Clairaut's theorem</strong> say? Simply: differentiating in $x$ then $y$ ($u_{xy}$) must give the EXACT same result as differentiating in $y$ then $x$ ($u_{yx}$).",
+          "Recall the derivative rule: $\\frac{d}{dw}[\\tanh^{-1}(w)] = \\frac{1}{1 - w^2}$. Here $w = \\frac{2x}{y}$, so $1 - w^2 = 1 - \\frac{4x^2}{y^2} = \\frac{y^2 - 4x^2}{y^2}$.",
+          "Flip the fraction to simplify: $\\frac{1}{1 - (2x/y)^2} = \\frac{y^2}{y^2 - 4x^2}$.",
+          "Compute <strong>$u_x$</strong> (multiply by $\\frac{\\partial}{\\partial x}(2x/y) = \\frac{2}{y}$): $$u_x = \\frac{y^2}{y^2 - 4x^2}\\cdot\\frac{2}{y} = \\frac{2y}{y^2 - 4x^2}$$",
+          "Now differentiate $u_x$ w.r.t. $y$ using the Quotient Rule to get <strong>$u_{xy}$</strong>: $$u_{xy} = \\frac{2(y^2 - 4x^2) - 2y(2y)}{(y^2 - 4x^2)^2} = \\frac{2y^2 - 8x^2 - 4y^2}{(y^2 - 4x^2)^2} = \\frac{-2(4x^2 + y^2)}{(y^2 - 4x^2)^2}$$",
+          "Now do the reverse order! Compute <strong>$u_y$</strong> (multiply by $\\frac{\\partial}{\\partial y}(2x/y) = -\\frac{2x}{y^2}$): $$u_y = \\frac{y^2}{y^2 - 4x^2}\\cdot\\left(-\\frac{2x}{y^2}\\right) = \\frac{-2x}{y^2 - 4x^2}$$",
+          "Differentiate $u_y$ w.r.t. $x$ using the Quotient Rule to get <strong>$u_{yx}$</strong>: $$u_{yx} = \\frac{-2(y^2 - 4x^2) - (-2x)(-8x)}{(y^2 - 4x^2)^2} = \\frac{-2y^2 + 8x^2 - 16x^2}{(y^2 - 4x^2)^2} = \\frac{-2(4x^2 + y^2)}{(y^2 - 4x^2)^2}$$",
+          "Compare: $u_{xy}$ and $u_{yx}$ are <strong>100% identical</strong>! (Valid on the domain $|2x/y| < 1$.)"
+        ],
+        "result": "$$u_{xy} = u_{yx} = \\frac{-2(4x^2 + y^2)}{(y^2 - 4x^2)^2} \\implies \\text{YES, Clairaut's Theorem is satisfied! }\\checkmark$$",
+        "tip": "Simplifying $\\frac{1}{1 - (2x/y)^2} = \\frac{y^2}{y^2-4x^2}$ FIRST avoids messy double fractions in the Quotient Rule!"
+      },
+      {
+        "title": "Exam 4 (P123) — Q3: Cylinder Volume Rate dV/dt at t = 0",
+        "problem": "Computer Eng. Dept. (Morning): A right circular cylinder has radius $r(t) = 1 + t^2 + \\cos(t)$ and height $h(t) = 2 + e^t + \\sin(t)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
+        "steps": [
+          "Write down the cylinder volume formula: $$V = \\pi r^2 h$$",
+          "Evaluate $r(0)$ and $h(0)$ using $\\cos(0)=1$, $e^0=1$, $\\sin(0)=0$: $$r(0) = 1 + 0 + 1 = 2, \\qquad h(0) = 2 + 1 + 0 = 3$$",
+          "Differentiate $r(t)$ and $h(t)$ w.r.t. $t$, then evaluate at $t = 0$: $$\\frac{dr}{dt} = 2t - \\sin(t) \\implies \\left.\\frac{dr}{dt}\\right|_{t=0} = 0 - 0 = 0$$ $$\\frac{dh}{dt} = e^t + \\cos(t) \\implies \\left.\\frac{dh}{dt}\\right|_{t=0} = 1 + 1 = 2$$",
+          "Apply the Chain Rule $\\frac{dV}{dt} = (2\\pi r h)\\frac{dr}{dt} + (\\pi r^2)\\frac{dh}{dt}$: $$\\left.\\frac{dV}{dt}\\right|_{t=0} = 2\\pi(2)(3)(0) + \\pi(2)^2(2) = 0 + 8\\pi = 8\\pi \\approx 25.13$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 8\\pi \\approx 25.13\\text{ units}^3/\\text{s}$$",
+        "tip": "Because $\\dot{r}(0) = 0$, the entire first term vanishes instantly — a great sanity check!"
+      },
+      {
+        "title": "Exam 5 (P124) — Q1: Fourier Cosine Series of f(x) = π + x on 0 < x < π",
+        "problem": "Computer Eng. Dept. (Evening): Find the Fourier cosine Series Expansion of the function $f(x) = (\\pi + x)$, $0 < x < \\pi$.",
+        "steps": [
+          "It asks for a <strong>Fourier Cosine Series</strong> on $(0, \\pi)$, so $b_n = 0$ and half-period $L = \\pi$. The angle is simply $\\frac{n\\pi x}{\\pi} = nx$.",
+          "Find $a_0$ (the average height of $\\pi + x$ on $[0, \\pi]$): $$a_0 = \\frac{1}{\\pi}\\int_{0}^{\\pi}(\\pi + x)\\,dx = \\frac{1}{\\pi}\\left[\\pi x + \\frac{x^2}{2}\\right]_{0}^{\\pi} = \\frac{1}{\\pi}\\left(\\pi^2 + \\frac{\\pi^2}{2}\\right) = \\frac{3\\pi}{2}$$",
+          "Set up $a_n$: $$a_n = \\frac{2}{\\pi}\\int_{0}^{\\pi}(\\pi + x)\\cos(nx)\\,dx$$",
+          "Use <strong>Integration by Parts</strong>: $u = \\pi + x \\implies du = dx$, and $dv = \\cos(nx)\\,dx \\implies v = \\frac{\\sin(nx)}{n}$: $$a_n = \\frac{2}{\\pi}\\left[\\frac{(\\pi + x)\\sin(nx)}{n} + \\frac{\\cos(nx)}{n^2}\\right]_{0}^{\\pi}$$",
+          "Plug in $x = \\pi$ and $x = 0$ ($\\sin(n\\pi) = \\sin(0) = 0$, $\\cos(n\\pi) = (-1)^n$, $\\cos(0) = 1$): $$a_n = \\frac{2}{\\pi}\\left(\\frac{(-1)^n}{n^2} - \\frac{1}{n^2}\\right) = \\frac{2}{\\pi n^2}\\big[(-1)^n - 1\\big]$$",
+          "Test even vs. odd $n$: Even $n$ gives $1 - 1 = 0 \\implies a_n = 0$. Odd $n$ gives $-1 - 1 = -2 \\implies a_n = -\\frac{4}{\\pi n^2}$.",
+          "Plug $a_0$ and the odd terms ($n = 1, 3, 5, \\dots$) into the cosine series!"
+        ],
+        "result": "$$f(x) = \\frac{3\\pi}{2} - \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos 3x}{9} + \\frac{\\cos 5x}{25} + \\cdots\\right)$$",
+        "tip": "Compare with Exam 1 Q1 ($\\pi - x$)! Only the constant shift changes ($\\frac{3\\pi}{2}$ instead of $\\frac{\\pi}{2}$) and the sign flips ($-$ instead of $+$)!"
+      },
+      {
+        "title": "Exam 5 (P124) — Q2: Open-Top Storage Tank with Volume 108 m³",
+        "problem": "Computer Eng. Dept. (Evening): An open-top rectangular storage tank with volume $108\\text{ m}^3$. Find its three dimensions that minimize the total surface area ($S$) of the tank and the final surface area.",
+        "steps": [
+          "Let the tank's base be $x$ by $y$, and its height be $z$. Because it is <strong>OPEN-TOP</strong> (no lid!), it has only <strong>5 faces</strong>: 1 bottom ($xy$) + 2 front/back walls ($2xz$) + 2 left/right walls ($2yz$): $$S = xy + 2xz + 2yz$$",
+          "Use the volume constraint $V = xyz = 108$ to solve for $z$: $$z = \\frac{108}{xy}$$",
+          "Substitute $z$ into $S$ so we only have TWO variables ($x$ and $y$): $$S(x,y) = xy + 2x\\left(\\frac{108}{xy}\\right) + 2y\\left(\\frac{108}{xy}\\right) = xy + \\frac{216}{y} + \\frac{216}{x}$$",
+          "Take the first partial derivatives and set both to zero (remember $\\frac{d}{dx}(x^{-1}) = -x^{-2}$): $$S_x = y - \\frac{216}{x^2} = 0 \\implies x^2 y = 216, \\qquad S_y = x - \\frac{216}{y^2} = 0 \\implies x y^2 = 216$$",
+          "Since both equal $216$, set them equal: $x^2 y = x y^2$. Divide by $xy$ (positive lengths!) to get $x = y$.",
+          "Substitute $y = x$ into $x^2 y = 216$: $$x^3 = 216 \\implies x = \\sqrt[3]{216} = 6\\text{ m}$$ Therefore $y = 6\\text{ m}$, and $z = \\frac{108}{6 \\times 6} = \\frac{108}{36} = 3\\text{ m}$.",
+          "Confirm it's a TRUE minimum with the Second Derivative ($D$) Test: $S_{xx} = \\frac{432}{x^3} = \\frac{432}{216} = 2$, $S_{yy} = 2$, $S_{xy} = 1$. $$D = (2)(2) - 1^2 = 3 > 0 \\quad \\text{and} \\quad S_{xx} = 2 > 0 \\implies \\text{Local Minimum! }\\checkmark$$",
+          "Calculate the final minimum surface area: $$S_{\\min} = (6)(6) + 2(6)(3) + 2(6)(3) = 36 + 36 + 36 = 108\\text{ m}^2$$"
+        ],
+        "result": "Dimensions: $6\\text{ m} \\times 6\\text{ m} \\times 3\\text{ m}$ | Minimum Surface Area: $S_{\\min} = 108\\text{ m}^2$",
+        "tip": "Golden exam shortcut for open-top tanks: the answer is ALWAYS $x = y = \\sqrt[3]{2V}$ and $z = \\frac{x}{2}$! Here $\\sqrt[3]{216} = 6$, so $6 \\times 6 \\times 3$."
+      },
+      {
+        "title": "Exam 5 (P124) — Q3: Implicit Partial Derivative ∂z/∂x",
+        "problem": "Computer Eng. Dept. (Evening): Find $\\left(\\frac{\\partial z}{\\partial x}\\right)$ for the surface defined implicitly by $f(x,y,z) = x\\sinh(z) + y\\coth(z) + \\tan^{-1}(xz)$ (set equal to a constant).",
+        "steps": [
+          "Write down the <strong>Implicit Differentiation formula</strong> (don't forget the minus sign out front!): $$\\frac{\\partial z}{\\partial x} = -\\frac{f_x}{f_z}$$",
+          "Recall the three derivative rules we need: $\\frac{d}{dz}[\\sinh(z)] = \\cosh(z)$, $\\frac{d}{dz}[\\coth(z)] = -\\operatorname{csch}^2(z) = -\\frac{1}{\\sinh^2(z)}$, and $\\frac{d}{dw}[\\tan^{-1}(w)] = \\frac{1}{1 + w^2}$.",
+          "Find the numerator <strong>$f_x$</strong> (pretend $y$ and $z$ are regular constant numbers!). Notice $y\\coth(z)$ has NO $x$ in it, so its derivative is $0$: $$f_x = 1\\cdot\\sinh(z) + 0 + \\frac{1}{1 + (xz)^2}\\cdot z = \\sinh(z) + \\frac{z}{1 + x^2z^2}$$",
+          "Find the denominator <strong>$f_z$</strong> (pretend $x$ and $y$ are regular constant numbers!): $$f_z = x\\cosh(z) - y\\operatorname{csch}^2(z) + \\frac{x}{1 + x^2z^2}$$",
+          "Put $-\\frac{f_x}{f_z}$ together cleanly: $$\\frac{\\partial z}{\\partial x} = -\\frac{\\sinh(z) + \\frac{z}{1 + x^2z^2}}{x\\cosh(z) - y\\operatorname{csch}^2(z) + \\frac{x}{1 + x^2z^2}}$$"
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\sinh(z) + \\frac{z}{1 + x^2z^2}}{x\\cosh(z) - y\\operatorname{csch}^2(z) + \\frac{x}{1 + x^2z^2}}$$",
+        "tip": "The #1 mistake on this question is forgetting the minus sign in $-\\frac{f_x}{f_z}$ or writing $+y\\operatorname{csch}^2(z)$ instead of $-y\\operatorname{csch}^2(z)$!"
+      }
+    ],
+    "practice": [],
+    "laws": [
+      "Fourier Cosine / Sine ($0 < x < L$): $$a_0 = \\frac{1}{L}\\int_0^L f(x)\\,dx, \\quad a_n = \\frac{2}{L}\\int_0^L f(x)\\cos\\!\\left(\\frac{n\\pi x}{L}\\right)dx, \\quad b_n = \\frac{2}{L}\\int_0^L f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)dx$$",
+      "Laplace & Clairaut: $$u_{xx} + u_{yy} = 0, \\qquad u_{xy} = u_{yx}$$",
+      "Related Rates (Cylinder & Cone): $$V_{\\text{cyl}} = \\pi r^2 h, \\qquad V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h, \\qquad \\frac{dV}{dt} = V_r\\frac{dr}{dt} + V_h\\frac{dh}{dt}$$",
+      "Implicit Diff & Hessian Test: $$\\frac{\\partial z}{\\partial x} = -\\frac{f_x}{f_z}, \\qquad D = f_{xx}f_{yy} - (f_{xy})^2$$",
+      "Point-to-Plane Distance: $$d = \\frac{|Ax_1 + By_1 + Cz_1 - D|}{\\sqrt{A^2 + B^2 + C^2}}$$"
+    ],
+    "keyPoints": [
+      "All 5 scanned midterm exams (15 questions total) are found on pages 120–124 of math_3.pdf.",
+      "Open-top tank shortcut: for volume $V$, minimum area occurs at $x = y = \\sqrt[3]{2V}$ and $z = x/2$.",
+      "Every single derivative and integral here was symbolically verified with SymPy for 100% accuracy."
+    ],
+    "externalSources": [
+      {
+        "title": "MIT OCW 18.02SC — Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      },
+      {
+        "title": "MIT OCW 18.03SC — Fourier Series Introduction",
+        "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/bbd5d0826e540777e5978f1f6faffb63_MIT18_03SCF11_s21_0intro.pdf"
+      }
+    ]
   }
 ];
 
@@ -2106,10 +2381,10 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${st.pill}">
-                ${isAr ? 'محاضرة ' + l.num : 'LEC ' + l.num}
+                ${l.id === 'extra' ? (isAr ? 'إضافي' : 'EXTRA') : (isAr ? 'محاضرة ' + l.num : 'LEC ' + l.num)}
               </span>
               <span class="text-[11px] font-medium ${isDone ? 'text-emerald-300' : 'text-slate-500'}">
-                ${isDone ? (isAr ? '✓ مكتمل' : '✓ Done') : (isAr ? l.examples.length + ' أمثلة' : l.examples.length + ' examples')}
+                ${isDone ? (isAr ? '✓ مكتمل' : '✓ Done') : (l.id === 'extra' ? (isAr ? l.examples.length + ' سؤال' : l.examples.length + ' questions') : (isAr ? l.examples.length + ' أمثلة' : l.examples.length + ' examples'))}
               </span>
             </div>
             <div>
@@ -2201,7 +2476,7 @@
               <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-yellow-300">${ui.exLabel} ${i + 1}</span>
               <h4 class="mt-0.5 text-sm font-semibold text-white sm:text-[15px]">${ex.title}</h4>
             </div>
-            <button type="button" data-open-reel-idx="${i}" class="open-ex-reel-btn shrink-0 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
+            ${l.id !== 'extra' ? `<button type="button" data-open-reel-idx="${i}" class="open-ex-reel-btn shrink-0 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
               state.reelConfidence[l.id + ':' + i] === 'got'
                 ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
                 : state.reelConfidence[l.id + ':' + i] === 'review'
@@ -2210,7 +2485,7 @@
             }">
               <span>${state.reelConfidence[l.id + ':' + i] === 'got' ? '✓' : state.reelConfidence[l.id + ':' + i] === 'review' ? '↻' : '▶'}</span>
               <span>${state.reelConfidence[l.id + ':' + i] === 'got' ? ui.gotIt : state.reelConfidence[l.id + ':' + i] === 'review' ? ui.review : ui.reel}</span>
-            </button>
+            </button>` : ''}
           </div>
           <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">${ex.problem}</p>
           <div class="space-y-1.5">
@@ -2242,7 +2517,7 @@
         ? `<button type="button" data-nav-lec="${LECTURES[idx-1].id}" class="nav-lec-btn rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white hover:bg-white/[0.08]">${isAr ? '→ ' : '← '}${ui.prevLec} ${LECTURES[idx-1].num}</button>`
         : `<span></span>`;
       const nextBtn = idx < LECTURES.length - 1
-        ? `<button type="button" data-nav-lec="${LECTURES[idx+1].id}" class="nav-lec-btn rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-slate-200">${ui.nextLec} ${LECTURES[idx+1].num}${isAr ? ' ←' : ' →'}</button>`
+        ? `<button type="button" data-nav-lec="${LECTURES[idx+1].id}" class="nav-lec-btn rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-slate-200">${LECTURES[idx+1].id === 'extra' ? (isAr ? 'التالي: أسئلة إضافية ←' : 'Next: Extra Questions →') : ui.nextLec + ' ' + LECTURES[idx+1].num + (isAr ? ' ←' : ' →')}</button>`
         : `<button type="button" id="finish-to-exam" class="rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-slate-200">${ui.finalQuiz}</button>`;
 
       const firstPdfPage = (raw.pdfPages.match(/\d+/) || [1])[0];
@@ -2253,16 +2528,16 @@
           <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold ${st.pill}">${ui.lectureTag} ${l.num}</span>
+                <span class="inline-flex rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold ${st.pill}">${l.id === 'extra' ? (isAr ? 'أسئلة إضافية' : 'EXTRA QUESTIONS') : ui.lectureTag + ' ' + l.num}</span>
                 <span class="text-xs text-slate-400">${l.pdfPages}</span>
               </div>
               <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">${l.title}</h2>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" id="open-lec-reels-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:brightness-110">
+              ${MP4_REELS.filter(r => r.lecId === l.id).length > 0 ? `<button type="button" id="open-lec-reels-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:brightness-110">
                 <span>🎬</span>
                 <span>${ui.reelsBtn} (${MP4_REELS.filter(r => r.lecId === l.id).length})</span>
-              </button>
+              </button>` : ''}
               <a id="open-lec-pdf-btn" href="./math_3.pdf#page=${firstPdfPage}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-blue-400/35 bg-blue-500/15 px-3.5 py-2 text-xs font-semibold text-blue-200 transition hover:bg-blue-500/25" title="Open lecture pages in full PDF">
                 <span>📄</span>
                 <span>${ui.pdfShort}${firstPdfPage}</span>
@@ -2316,10 +2591,10 @@
           <div class="space-y-4">${examplesHtml}</div>
         </div>
 
-        <div class="surface rounded-3xl p-6 space-y-3">
+        ${l.practice.length > 0 ? `<div class="surface rounded-3xl p-6 space-y-3">
           <h3 class="text-sm font-semibold uppercase tracking-[0.12em] text-purple-300">${ui.sec4}</h3>
           <div class="space-y-3">${practiceHtml}</div>
-        </div>
+        </div>` : ''}
 
         <div class="surface rounded-3xl p-6 space-y-5">
           <h3 class="text-sm font-semibold uppercase tracking-[0.12em] text-white">${ui.sec5}</h3>
@@ -4403,6 +4678,226 @@
         "solution": "ربع قرص $R=3$: $$\\int_0^{\\pi/2}\\int_0^3 r^3\\,dr\\,d\\theta = \\left(\\frac{\\pi}{2}\\right)\\left(\\frac{81}{4}\\right) = \\frac{81\\pi}{8}$$"
       }
     ]
+  },
+  "extra": {
+    "title": "أسئلة إضافية — امتحانات نصف السنة (Midterm 2026–2027)",
+    "pdfPages": "الصفحات 120–124 (5 نماذج امتحانية مصوّرة)",
+    "coverageNote": "تضم جميع أسئلة امتحانات نصف السنة الـ 15 من آخر 5 صفحات مصوّرة في ملف math_3.pdf: قسم الذكاء الاصطناعي والروبوتات (صباحي P120، مسائي-A P121، مسائي-B P122) وقسم هندسة الحاسوب (صباحي P123، مسائي P124). كل سؤال محلول بالتفصيل خطوة بخطوة كأننا نشرحه لطالب إعدادية!",
+    "realLife": [
+      "تدريب حقيقي على أجواء الامتحان: جميع الأسئلة الـ 15 مأخوذة مباشرةً من أوراق امتحانات 2026–2027 الرسمية (ساعة ونصف، 3 أسئلة لكل نموذج).",
+      "اكتشاف الأنماط المتكررة: لاحظ كيف تتكرر متسلسلات فورير واختبار لابلاس/كليرو ومعدلات الأسطوانة والمخروط وتصغير مساحة الخزان في كل نموذج تقريباً!",
+      "جبر بدون اختصارات: كل كسر وإشارة ومشتقة وتكامل بالتجزئة مكتوب بوضوح حتى لا تتساءل أبداً «من أين جاء هذا الرقم؟»."
+    ],
+    "stepsGuide": [
+      "اقرأ السؤال بهدوء وحدّد نوعه الدقيق: متسلسلة فورير (كاملة، جيب تمام، أم جيب؟)، فحص PDE (لابلاس أم كليرو؟)، معدلات مرتبطة (أسطوانة أم مخروط؟)، قيم قصوى، أم اشتقاق ضمني.",
+      "اكتب القانون الأساسي أولاً (مثل $V = \\pi r^2 h$ أو $D = f_{xx}f_{yy}-f_{xy}^2$) قبل تعويض أي رقم.",
+      "في متسلسلات فورير، راجع حدود الفترة بدقة لاستخراج نصف الفترة $L$ — لا تفترض $\\pi$ إذا كانت الفترة $(0, 2)$!",
+      "تحقق من الناتج النهائي باختبار سريع: عوّض رقماً بسيطاً، وتأكد من الوحدات والإشارات."
+    ],
+    "keyPoints": [
+      "جميع نماذج امتحانات نصف السنة الخمسة (15 سؤالاً) موجودة في الصفحات 120–124 من ملف math_3.pdf.",
+      "قاعدة ذهبية للخزان المفتوح: لحجم $V$ تكون أقل مساحة سطحية عند $x = y = \\sqrt[3]{2V}$ و $z = x/2$.",
+      "تم التحقق الرمزي من جميع الحلول الـ 15 لضمان دقة 100%."
+    ],
+    "examples": [
+      {
+        "title": "نموذج 1 (P120) — س1: متسلسلة فورير لجيب التمام لـ f(x) = π − x على (0, π)",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (صباحي): أوجد مفكوك متسلسلة فورير لجيب التمام للدالة $f(x) = (\\pi - x)$ للفترة $0 < x < \\pi$.",
+        "steps": [
+          "أولاً نحدد نوع القوانين المطلوبة: السؤال يطلب <strong>متسلسلة جيب التمام (Cosine Series)</strong> على $(0, \\pi)$. هذا يعني لا توجد حدود جيب ($b_n = 0$)، ونصف الفترة $L = \\pi$، فتصبح الزاوية $\\frac{n\\pi x}{L} = nx$.",
+          "نكتب صيغة المتسلسلة: $$f(x) = a_0 + \\sum_{n=1}^{\\infty} a_n \\cos(nx)$$",
+          "نحسب الحد الثابت $a_0$ (متوسط ارتفاع الدالة من $0$ إلى $\\pi$): $$a_0 = \\frac{1}{\\pi}\\int_{0}^{\\pi}(\\pi - x)\\,dx = \\frac{1}{\\pi}\\left[\\pi x - \\frac{x^2}{2}\\right]_{0}^{\\pi}$$",
+          "نعوّض الحدين $\\pi$ و $0$: $$a_0 = \\frac{1}{\\pi}\\left(\\pi^2 - \\frac{\\pi^2}{2}\\right) = \\frac{1}{\\pi}\\cdot\\frac{\\pi^2}{2} = \\frac{\\pi}{2}$$",
+          "نعدّ تكامل $a_n$: $$a_n = \\frac{2}{\\pi}\\int_{0}^{\\pi}(\\pi - x)\\cos(nx)\\,dx$$",
+          "نستخدم <strong>التكامل بالتجزئة</strong>: نختار $u = \\pi - x \\implies du = -dx$ و $dv = \\cos(nx)\\,dx \\implies v = \\frac{\\sin(nx)}{n}$.",
+          "نعوّض في قاعدة $uv - \\int v\\,du$ ونكمل التكامل (الإشارتان السالبتان تتحولان لموجب): $$a_n = \\frac{2}{\\pi}\\left[\\frac{(\\pi-x)\\sin(nx)}{n} - \\frac{\\cos(nx)}{n^2}\\right]_{0}^{\\pi}$$",
+          "نعوّض الحدين $\\pi$ و $0$ (مع $\\sin(n\\pi)=\\sin(0)=0$ و $\\cos(n\\pi)=(-1)^n$ و $\\cos(0)=1$): $$a_n = \\frac{2}{\\pi}\\left(-\\frac{(-1)^n}{n^2} + \\frac{1}{n^2}\\right) = \\frac{2}{\\pi n^2}\\big[1 - (-1)^n\\big]$$",
+          "نفحص الأعداد الزوجية والفردية: إذا كان $n$ زوجياً فإن $1-1=0 \\Rightarrow a_n=0$. إذا كان $n$ فردياً فإن $1-(-1)=2 \\Rightarrow a_n = \\frac{4}{\\pi n^2}$.",
+          "نعوّض $n = 1, 3, 5, \\dots$ في الصيغة ($n^2 = 1, 9, 25, \\dots$)."
+        ],
+        "result": "$$f(x) = \\frac{\\pi}{2} + \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos 3x}{9} + \\frac{\\cos 5x}{25} + \\cdots\\right)$$",
+        "tip": "تحقق سريع: عند منتصف الفترة $x = \\frac{\\pi}{2}$، القيمة الحقيقية هي $\\frac{\\pi}{2}$، وكل حدود $\\cos$ تصفر، فيعطي الجواب $\\frac{\\pi}{2}$ بالضبط!"
+      },
+      {
+        "title": "نموذج 1 (P120) — س2: هل تحقق u = x·cot⁻¹(y/x) + y·ln(x² + y²) معادلة لابلاس؟",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (صباحي): حدّد ما إذا كانت الدالة $u = x\\cdot\\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + y\\cdot\\ln(x^2 + y^2)$ تحقق معادلة لابلاس أم لا.",
+        "steps": [
+          "معادلة لابلاس تسأل ببساطة: هل $u_{xx} + u_{yy} = 0$؟ نشتق مرتين بالنسبة لـ $x$ ومرتين بالنسبة لـ $y$ ثم نجمع.",
+          "نتذكّر القاعدتين: $(\\cot^{-1}w)' = -\\frac{1}{1+w^2}$ و $(\\ln w)' = \\frac{1}{w}$.",
+          "نحسب المشتقة الأولى $u_x$ (بقاعدة الضرب على الحد الأول): $$u_x = \\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + \\frac{xy}{x^2+y^2} + \\frac{2xy}{x^2+y^2} = \\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + \\frac{3xy}{x^2+y^2}$$",
+          "نحسب المشتقة الثانية $u_{xx}$ بقاعدة القسمة: $$u_{xx} = \\frac{y}{x^2+y^2} + \\frac{3y(x^2+y^2) - 6x^2y}{(x^2+y^2)^2} = \\frac{2y(2y^2 - x^2)}{(x^2+y^2)^2}$$",
+          "نحسب المشتقة الأولى $u_y$ (بقاعدة الضرب على الحد الثاني): $$u_y = -\\frac{x^2}{x^2+y^2} + \\ln(x^2+y^2) + \\frac{2y^2}{x^2+y^2} = \\ln(x^2+y^2) + \\frac{2y^2 - x^2}{x^2+y^2}$$",
+          "نحسب المشتقة الثانية $u_{yy}$ بقاعدة القسمة: $$u_{yy} = \\frac{2y}{x^2+y^2} + \\frac{4y(x^2+y^2) - 2y(2y^2-x^2)}{(x^2+y^2)^2} = \\frac{2y(4x^2 + y^2)}{(x^2+y^2)^2}$$",
+          "نجمع $u_{xx} + u_{yy}$ فوق المقام المشترك $(x^2+y^2)^2$: $$u_{xx} + u_{yy} = \\frac{2y(3x^2 + 3y^2)}{(x^2+y^2)^2} = \\frac{6y}{x^2+y^2} \\neq 0$$"
+        ],
+        "result": "$$u_{xx} + u_{yy} = \\frac{6y}{x^2+y^2} \\neq 0 \\implies \\text{كلا، لا تحقق معادلة لابلاس!}$$",
+        "tip": "عندما يقول السؤال «تحقق ما إذا كانت تحقق أم لا»، لا تجبر الناتج أن يكون صفراً! الناتج هنا $\\frac{6y}{x^2+y^2} \\neq 0$."
+      },
+      {
+        "title": "نموذج 1 (P120) — س3: أقصر مسافة من نقطة الأصل إلى المستوى 2x + 2y + z = 9",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (صباحي): ما أقصر مسافة من نقطة الأصل $(0,0,0)$ إلى المستوى $2x + 2y + z = 9$؟",
+        "steps": [
+          "نكتب قانون المسافة من نقطة إلى مستوى: $$d = \\frac{|Ax_1 + By_1 + Cz_1 - D|}{\\sqrt{A^2 + B^2 + C^2}}$$",
+          "نستخرج المعاملات: $A=2$، $B=2$، $C=1$، $D=9$، والنقطة $(x_1,y_1,z_1)=(0,0,0)$.",
+          "نعوّض في البسط: $|0 + 0 + 0 - 9| = |-9| = 9$.",
+          "نعوّض في المقام: $\\sqrt{2^2 + 2^2 + 1^2} = \\sqrt{4+4+1} = \\sqrt{9} = 3$.",
+          "نقسم: $d = \\frac{9}{3} = 3$ وحدات."
+        ],
+        "result": "$$d = 3\\text{ units}$$",
+        "tip": "أقرب نقطة تقع على خط المتجه العمودي وهي $P(2,2,1)$ وطولها $\\sqrt{4+4+1} = 3$!"
+      },
+      {
+        "title": "نموذج 2 (P121) — س1: القيم القصوى ونقاط السرج للدالة F(x,y) = (x² − 1)² + sinh²(y)",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (مسائي-A): أوجد وصنّف جميع القيم القصوى ونقاط السرج للدالة $F(x,y) = (x^2 - 1)^2 + \\sinh^2(y)$.",
+        "steps": [
+          "نشتق بالنسبة لـ $x$ ونساوي بالصفر: $$F_x = 2(x^2-1)(2x) = 4x(x^2-1) = 0 \\implies x = 0,\\; 1,\\; -1$$",
+          "نشتق بالنسبة لـ $y$ ونساوي بالصفر: $$F_y = 2\\sinh(y)\\cosh(y) = \\sinh(2y) = 0 \\implies y = 0$$",
+          "النقاط الحرجة الثلاث: $P_1(0,0)$، $P_2(1,0)$، $P_3(-1,0)$.",
+          "نحسب المشتقات الثانية: $F_{xx} = 12x^2 - 4$، $F_{yy} = 2\\cosh(2y)$، $F_{xy} = 0$.",
+          "مميز هسيان: $$D(x,y) = (12x^2-4)(2\\cosh(2y))$$",
+          "عند $(0,0)$: $D = (-4)(2) = -8 < 0 \\implies$ <strong>نقطة سرج</strong> عند $(0,0,1)$.",
+          "عند $(1,0)$ و $(-1,0)$: $D = (8)(2) = 16 > 0$ و $F_{xx} = 8 > 0 \\implies$ <strong>قيمتان صغريان محليتان</strong> قيمتهما $F = 0$."
+        ],
+        "result": "نقطة سرج: $(0,0,1)$ | صغرى محلية: $F(1,0)=0$ و $F(-1,0)=0$",
+        "tip": "بما أن الدالة مجموع مربعين، فهي دائماً $\\ge 0$، فأي نقطة تجعلها $0$ هي حتماً صغرى!"
+      },
+      {
+        "title": "نموذج 2 (P121) — س2: متسلسلة فورير الكاملة للدالة f(x) = 2 − x على 0 < x < 2",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (مسائي-A): أوجد مفكوك متسلسلة فورير للدالة $f(x) = (2 - x)$ للفترة $0 < x < 2$.",
+        "steps": [
+          "طول الدورة الكلية $T = 2$، إذن نصف الفترة $L = \\frac{T}{2} = 1$ وتصبح الزاوية $n\\pi x$.",
+          "حساب $a_0$: $$a_0 = \\frac{1}{2}\\int_{0}^{2}(2-x)\\,dx = \\frac{1}{2}\\left[2x - \\frac{x^2}{2}\\right]_{0}^{2} = \\frac{1}{2}(4-2) = 1$$",
+          "حساب $a_n$ بالتجزئة: $$a_n = \\left[\\frac{(2-x)\\sin(n\\pi x)}{n\\pi} - \\frac{\\cos(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{2} = 0$$ لأن $\\cos(2n\\pi) = \\cos(0) = 1$ فيلغي الحدان أحدهما الآخر!",
+          "حساب $b_n$ بالتجزئة: $$b_n = \\left[-\\frac{(2-x)\\cos(n\\pi x)}{n\\pi} - \\frac{\\sin(n\\pi x)}{n^2\\pi^2}\\right]_{0}^{2}$$",
+          "نعوّض $x=2$ و $x=0$: $$b_n = 0 - \\left(-\\frac{2}{n\\pi}\\right) = \\frac{2}{n\\pi}$$"
+        ],
+        "result": "$$f(x) = 1 + \\frac{2}{\\pi}\\left(\\sin(\\pi x) + \\frac{\\sin(2\\pi x)}{2} + \\frac{\\sin(3\\pi x)}{3} + \\cdots\\right)$$",
+        "tip": "لا تخلط بين المتسلسلة الكاملة ونصف المدى! هنا $T = 2$ وبالتالي $L = 1$."
+      },
+      {
+        "title": "نموذج 2 (P121) — س3: معدل تغير حجم الأسطوانة dV/dt عند t = 0",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (مسائي-A): أسطوانة دائرية قائمة نصف قطرها $r(t)=2t+e^t$ وارتفاعها $h(t)=t^2+3$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
+        "steps": [
+          "قانون حجم الأسطوانة: $V = \\pi r^2 h$.",
+          "قيم $r$ و $h$ عند $t=0$: $r(0) = 0 + e^0 = 1$ و $h(0) = 0 + 3 = 3$.",
+          "المشتقات عند $t=0$: $\\dot{r}(0) = 2 + e^0 = 3$ و $\\dot{h}(0) = 2(0) = 0$.",
+          "قاعدة السلسلة: $$\\frac{dV}{dt} = 2\\pi r h\\dot{r} + \\pi r^2\\dot{h} = 2\\pi(1)(3)(3) + \\pi(1)^2(0) = 18\\pi \\approx 56.55$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 18\\pi \\approx 56.55$$",
+        "tip": "اكتب القيم الأربع ($r, h, \\dot{r}, \\dot{h}$) في سطر واحد قبل التعويض لتجنب الأخطاء!"
+      },
+      {
+        "title": "نموذج 3 (P122) — س1: معدل تغير حجم المخروط dV/dt عند t = 0",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (مسائي-B): مخروط دائري قائم نصف قطره $r(t)=1+2t+e^t$ وارتفاعه $h(t)=4+\\sin t+\\ln(t+1)$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
+        "steps": [
+          "قانون حجم المخروط: $V = \\frac{1}{3}\\pi r^2 h$.",
+          "عند $t=0$: $r(0)=1+0+1=2$ و $h(0)=4+0+0=4$.",
+          "المشتقات عند $t=0$: $\\dot{r}(0)=2+1=3$ و $\\dot{h}(0)=\\cos(0)+\\frac{1}{1}=2$.",
+          "المشتقات الجزئية للحجم: $V_r=\\frac{2}{3}\\pi rh=\\frac{16\\pi}{3}$ و $V_h=\\frac{1}{3}\\pi r^2=\\frac{4\\pi}{3}$.",
+          "قاعدة السلسلة: $$\\frac{dV}{dt} = \\left(\\frac{16\\pi}{3}\\right)(3) + \\left(\\frac{4\\pi}{3}\\right)(2) = \\frac{56\\pi}{3} \\approx 58.64$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{56\\pi}{3} \\approx 58.64$$",
+        "tip": "إبقاء الكسور بمقام $3$ حتى النهاية يسهّل الجمع جداً!"
+      },
+      {
+        "title": "نموذج 3 (P122) — س2: التحقق أن u = e²ˣ·cos(3y) تحقق المعادلة التفاضلية",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (مسائي-B): تحقّق أن $u=e^{2x}\\cos(3y)$ تحقق $u_{xx}+u_{yy}-2u_x=-9u$.",
+        "steps": [
+          "نحسب المشتقات الجزئية: $u_x = 2u$ و $u_{xx} = 4u$.",
+          "نحسب المشتقات بالنسبة لـ $y$: $u_y = -3e^{2x}\\sin(3y) \\implies u_{yy} = -9u$.",
+          "نعوّض في الطرف الأيسر: $$\\text{LHS} = 4u + (-9u) - 2(2u) = (4-9-4)u = -9u = \\text{RHS}\\;\\checkmark$$"
+        ],
+        "result": "$$\\text{LHS} = -9u = \\text{RHS} \\implies \\text{متحققة! }\\checkmark$$",
+        "tip": "كتابة المشتقات بدلالة $u$ مباشرةً تختصر الحل إلى 10 ثوانٍ فقط!"
+      },
+      {
+        "title": "نموذج 3 (P122) — س3: متسلسلة فورير للدالة f(x) = x²/4 على −π < x < π",
+        "problem": "قسم الذكاء الاصطناعي والروبوتات (مسائي-B): أوجد مفكوك متسلسلة فورير للدالة $f(x) = \\frac{x^2}{4}$ للفترة $-\\pi < x < \\pi$.",
+        "steps": [
+          "فحص التناظر أولاً: $f(-x)=\\frac{(-x)^2}{4}=f(x)$ دالة <strong>زوجية</strong> على $[-\\pi,\\pi]$، إذن $b_n=0$ فوراً!",
+          "حساب $a_0$: $$a_0 = \\frac{1}{\\pi}\\int_{0}^{\\pi}\\frac{x^2}{4}\\,dx = \\frac{1}{4\\pi}\\cdot\\frac{\\pi^3}{3} = \\frac{\\pi^2}{12}$$",
+          "حساب $a_n$ بالتجزئة الجدولي مرتين: $$a_n = \\frac{1}{2\\pi}\\left[\\frac{x^2\\sin(nx)}{n}+\\frac{2x\\cos(nx)}{n^2}-\\frac{2\\sin(nx)}{n^3}\\right]_{0}^{\\pi}$$",
+          "بما أن حدود الجيب تصفر، يبقى الحد الأوسط فقط: $$a_n = \\frac{1}{2\\pi}\\cdot\\frac{2\\pi(-1)^n}{n^2} = \\frac{(-1)^n}{n^2}$$"
+        ],
+        "result": "$$f(x) = \\frac{\\pi^2}{12} + \\sum_{n=1}^{\\infty}\\frac{(-1)^n}{n^2}\\cos(nx)$$",
+        "tip": "اكتشاف أن الدالة زوجية من البداية وفّر علينا نصف الحل!"
+      },
+      {
+        "title": "نموذج 4 (P123) — س1: متسلسلة الجيب لنصف المدى للدالة f(x) = 2x − 1 على 0 < x < 2",
+        "problem": "قسم هندسة الحاسوب (صباحي): أوجد مفكوك متسلسلة فورير للجيب للدالة $f(x) = (2x - 1)$ للفترة $0 < x < 2$.",
+        "steps": [
+          "متسلسلة جيب لنصف مدى تعني $a_0=a_n=0$ ونصف الفترة $L=2$، فتصبح الزاوية $\\frac{n\\pi x}{2}$.",
+          "إعداد التكامل: $b_n = \\frac{2}{2}\\int_{0}^{2}(2x-1)\\sin\\!\\left(\\frac{n\\pi x}{2}\\right)dx$.",
+          "التكامل بالتجزئة ($u=2x-1$, $du=2dx$, $v=-\\frac{2}{n\\pi}\\cos\\frac{n\\pi x}{2}$): $$b_n = \\left[-\\frac{2(2x-1)}{n\\pi}\\cos\\!\\left(\\frac{n\\pi x}{2}\\right) + \\frac{8}{n^2\\pi^2}\\sin\\!\\left(\\frac{n\\pi x}{2}\\right)\\right]_{0}^{2}$$",
+          "نعوّض $x=2$ و $x=0$: $$b_n = -\\frac{6(-1)^n}{n\\pi} - \\frac{2}{n\\pi} = \\frac{2(-3(-1)^n - 1)}{n\\pi}$$",
+          "الأعداد الفردية تعطي $b_n = \\frac{4}{n\\pi}$، والأعداد الزوجية تعطي $b_n = -\\frac{8}{n\\pi}$."
+        ],
+        "result": "$$f(x) = \\frac{4}{\\pi}\\left(\\sin\\frac{\\pi x}{2} - \\sin(\\pi x) + \\frac{1}{3}\\sin\\frac{3\\pi x}{2} - \\frac{1}{2}\\sin(2\\pi x) + \\cdots\\right)$$",
+        "tip": "انتبه لإشارة $2x-1$ عند $x=0$: تساوي $-1$ وليس $+1$!"
+      },
+      {
+        "title": "نموذج 4 (P123) — س2: التحقق من نظرية كليرو للدالة u = tanh⁻¹(2x/y)",
+        "problem": "قسم هندسة الحاسوب (صباحي): تحقّق ما إذا كانت $u = \\tanh^{-1}\\!\\left(\\frac{2x}{y}\\right)$ تحقق نظرية كليرو أم لا.",
+        "steps": [
+          "نبسّط المشتقة الأولى: $\\frac{1}{1-(2x/y)^2} = \\frac{y^2}{y^2-4x^2}$.",
+          "نحسب $u_x = \\frac{2y}{y^2-4x^2}$، ثم نشتقها بالنسبة لـ $y$: $$u_{xy} = \\frac{-2(4x^2+y^2)}{(y^2-4x^2)^2}$$",
+          "نحسب $u_y = \\frac{-2x}{y^2-4x^2}$، ثم نشتقها بالنسبة لـ $x$: $$u_{yx} = \\frac{-2(4x^2+y^2)}{(y^2-4x^2)^2}$$",
+          "النتيجتان متطابقتان تماماً، إذن نظرية كليرو متحققة!"
+        ],
+        "result": "$$u_{xy} = u_{yx} = \\frac{-2(4x^2+y^2)}{(y^2-4x^2)^2} \\implies \\text{نعم، متحققة! }\\checkmark$$",
+        "tip": "تبسيط $\\frac{1}{1-(2x/y)^2}$ قبل الاشتقاق الثاني يمنع الكسور المعقدة."
+      },
+      {
+        "title": "نموذج 4 (P123) — س3: معدل تغير حجم الأسطوانة dV/dt عند t = 0",
+        "problem": "قسم هندسة الحاسوب (صباحي): أسطوانة نصف قطرها $r(t)=1+t^2+\\cos t$ وارتفاعها $h(t)=2+e^t+\\sin t$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
+        "steps": [
+          "عند $t=0$: $r(0)=2$، $h(0)=3$.",
+          "المشتقات عند $t=0$: $\\dot{r}(0)=2(0)-\\sin(0)=0$، $\\dot{h}(0)=e^0+\\cos(0)=2$.",
+          "قاعدة السلسلة: $$\\frac{dV}{dt} = 2\\pi(2)(3)(0) + \\pi(2)^2(2) = 8\\pi \\approx 25.13$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 8\\pi \\approx 25.13$$",
+        "tip": "بما أن $\\dot{r}(0)=0$ يصفر الحد الأول بالكامل فوراً!"
+      },
+      {
+        "title": "نموذج 5 (P124) — س1: متسلسلة فورير لجيب التمام لـ f(x) = π + x على 0 < x < π",
+        "problem": "قسم هندسة الحاسوب (مسائي): أوجد مفكوك متسلسلة فورير لجيب التمام للدالة $f(x) = (\\pi + x)$ للفترة $0 < x < \\pi$.",
+        "steps": [
+          "متسلسلة جيب تمام على $(0,\\pi)$ تعني $b_n=0$ و $L=\\pi$.",
+          "حساب $a_0$: $$a_0 = \\frac{1}{\\pi}\\int_{0}^{\\pi}(\\pi+x)\\,dx = \\frac{1}{\\pi}\\left(\\pi^2+\\frac{\\pi^2}{2}\\right) = \\frac{3\\pi}{2}$$",
+          "حساب $a_n$ بالتجزئة: $$a_n = \\frac{2}{\\pi}\\left[\\frac{(\\pi+x)\\sin(nx)}{n}+\\frac{\\cos(nx)}{n^2}\\right]_{0}^{\\pi} = \\frac{2}{\\pi n^2}\\big[(-1)^n - 1\\big]$$",
+          "الأعداد الزوجية تعطي $0$، والفردية تعطي $a_n = -\\frac{4}{\\pi n^2}$."
+        ],
+        "result": "$$f(x) = \\frac{3\\pi}{2} - \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos 3x}{9} + \\frac{\\cos 5x}{25} + \\cdots\\right)$$",
+        "tip": "قارنها بنموذج 1 س1 ($\\pi - x$): الفرق الوحيد هو الثابت $\\frac{3\\pi}{2}$ وإشارة السالب!"
+      },
+      {
+        "title": "نموذج 5 (P124) — س2: أقل مساحة سطحية لخزان مفتوح حجمه 108 m³",
+        "problem": "قسم هندسة الحاسوب (مسائي): خزان مستطيل مفتوح من الأعلى حجمه $108\\text{ m}^3$. أوجد أبعاده الثلاثة التي تصغّر المساحة السطحية والمساحة النهائية.",
+        "steps": [
+          "بما أنه <strong>مفتوح من الأعلى</strong> (5 أوجه): $S = xy + 2xz + 2yz$.",
+          "من الحجم $xyz=108$ نجد $z = \\frac{108}{xy}$ ونعوّض: $$S(x,y) = xy + \\frac{216}{y} + \\frac{216}{x}$$",
+          "نساوي المشتقات بالصفر: $x^2y = 216$ و $xy^2 = 216 \\implies x = y$.",
+          "إذن $x^3 = 216 \\implies x = y = 6\\text{ m}$، و $z = \\frac{108}{36} = 3\\text{ m}$.",
+          "التحقق بهسيان: $S_{xx}=2,\\; S_{yy}=2,\\; S_{xy}=1 \\implies D=3>0$ (صغرى محلية!).",
+          "المساحة الصغرى: $S_{\\min} = 36 + 36 + 36 = 108\\text{ m}^2$."
+        ],
+        "result": "الأبعاد: $6\\text{ m} \\times 6\\text{ m} \\times 3\\text{ m}$ | المساحة الصغرى: $S_{\\min} = 108\\text{ m}^2$",
+        "tip": "اختصار ذهبي للخزان المفتوح: $x = y = \\sqrt[3]{2V}$ و $z = x/2$ دائماً!"
+      },
+      {
+        "title": "نموذج 5 (P124) — س3: المشتقة الضمنية ∂z/∂x",
+        "problem": "قسم هندسة الحاسوب (مسائي): أوجد $\\frac{\\partial z}{\\partial x}$ للسطح المعرّف ضمنياً بـ $f(x,y,z) = x\\sinh(z) + y\\coth(z) + \\tan^{-1}(xz)$.",
+        "steps": [
+          "نستخدم قانون الاشتقاق الضمني (لا تنسَ إشارة السالب!): $\\frac{\\partial z}{\\partial x} = -\\frac{f_x}{f_z}$.",
+          "نحسب البسط $f_x$ (باعتبار $y, z$ ثابتين): $$f_x = \\sinh(z) + \\frac{z}{1+x^2z^2}$$",
+          "نحسب المقام $f_z$ (مع تذكّر أن $(\\coth z)' = -\\operatorname{csch}^2 z$): $$f_z = x\\cosh(z) - y\\operatorname{csch}^2(z) + \\frac{x}{1+x^2z^2}$$",
+          "نقسم ونضع إشارة السالب أمام الكسر."
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\sinh(z) + \\frac{z}{1+x^2z^2}}{x\\cosh(z) - y\\operatorname{csch}^2(z) + \\frac{x}{1+x^2z^2}}$$",
+        "tip": "أكثر خطأ شائع هو نسيان السالب أمام الكسر أو كتابة $+y\\operatorname{csch}^2(z)$ بدل السالب!"
+      }
+    ],
+    "practice": []
   }
 };
 
