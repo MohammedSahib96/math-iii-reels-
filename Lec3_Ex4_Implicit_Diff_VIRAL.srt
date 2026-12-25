@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:09,475
+Move every term to one side so F = 0.
+
+2
+00:00:09,475 --> 00:00:19,740
+Then the derivative is minus (partial of bottom) over (partial of top).
+
+3
+00:00:19,740 --> 00:00:30,422
+Compute F_x = 3x² - 6y and F_y = 3y² - 6x.
+
+4
+00:00:30,422 --> 00:00:39,417
+Plug into dy/dx = -F_x / F_y.
+
+5
+00:00:39,417 --> 00:00:47,850
+Cancel 3 and distribute the minus sign: (2y - x²)/(y² - 2x).
+
+6
+00:00:47,850 --> 00:01:00,026
+Compute all three partials and factor out the 3.
+
+7
+00:01:00,026 --> 00:01:09,767
+∂z/∂x = -(x²+2yz)/(z²+2xy).
+
+8
+00:01:09,767 --> 00:01:18,290
+∂z/∂y = -(y²+2xz)/(z²+2xy).
+
+9
+00:01:18,290 --> 00:01:33,814
+At (0,1,2), F_x = 2e⁰ - (1)(2) = 2 - 2 = 0.
+
+10
+00:01:33,814 --> 00:01:47,009
+F_z = 0 + 2(1)(2) - 0 = 4.
+
+11
+00:01:47,009 --> 00:01:57,100
+Therefore ∂z/∂x = -0/4 = 0!

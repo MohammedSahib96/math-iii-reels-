@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:08,105
+For f_x, treat every y like a frozen constant.
+
+2
+00:00:08,105 --> 00:00:16,210
+For f_y, treat every x like a frozen constant.
+
+3
+00:00:16,210 --> 00:00:27,480
+Example 2.1: f = x³y² + 4x²y - 7y³ + 5x.
+
+4
+00:00:27,480 --> 00:00:38,106
+f_x = 3x²y² + 8xy + 5 (since -7y³ has no x).
+
+5
+00:00:38,106 --> 00:00:48,410
+f_y = 2x³y + 4x² - 21y² (since 5x has no y).
+
+6
+00:00:48,410 --> 00:00:57,151
+Both e²ˣ and sin(3x+2y) depend on x — use the product rule!
+
+7
+00:00:57,151 --> 00:01:05,406
+Derivative of first times second, plus first times derivative of second.
+
+8
+00:01:05,406 --> 00:01:12,690
+Factor out e²ˣ to get the clean final expression.
+
+9
+00:01:12,690 --> 00:01:23,422
+e²ˣ has zero y's, so pull it straight out as a constant.
+
+10
+00:01:23,422 --> 00:01:32,008
+Differentiate sin(3x+2y) w.r.t. y using the chain rule: factor of 2.
+
+11
+00:01:32,008 --> 00:01:39,520
+Final answer: f_y = 2e²ˣ cos(3x+2y)!

@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:08,950
+Find both the half-range cosine and sine series for f(x) = 1 - x on 0 < x < 1.
+
+2
+00:00:08,950 --> 00:00:19,890
+Here L = 1, so nπx/L simplifies cleanly to nπx.
+
+3
+00:00:19,890 --> 00:00:28,482
+Part (a), cosine series: compute a₀ = ∫₀¹ (1 - x) dx.
+
+4
+00:00:28,482 --> 00:00:36,169
+Integrating gives [x - x²/2] from 0 to 1, which is 1 - 1/2.
+
+5
+00:00:36,169 --> 00:00:42,500
+So the DC coefficient is a₀ = 1/2.
+
+6
+00:00:42,500 --> 00:00:51,629
+Compute aₙ by parts: u = 1 - x, du = -dx, dv = cos(nπx) dx.
+
+7
+00:00:51,629 --> 00:00:59,684
+Then v = sin(nπx)/(nπ).
+
+8
+00:00:59,684 --> 00:01:09,350
+Apply uv - ∫v du to get the bracketed antiderivative from 0 to 1.
+
+9
+00:01:09,350 --> 00:01:21,392
+At x=1: sin(nπ)=0, leaving -(-1)ⁿ/(n²π²). At x=0: leaving -1/(n²π²).
+
+10
+00:01:21,392 --> 00:01:31,533
+Subtracting gives aₙ = 2/(n²π²) · [1 - (-1)ⁿ].
+
+11
+00:01:31,533 --> 00:01:41,040
+So even n gives 0, and odd n gives 4/(n²π²)!
+
+12
+00:01:41,040 --> 00:01:54,244
+Part (b), sine series: integrate 2(1-x)sin(nπx) by parts.
+
+13
+00:01:54,244 --> 00:02:04,807
+At x=1 both terms are 0. At x=0 the cosine term gives -1/(nπ).
+
+14
+00:02:04,807 --> 00:02:14,050
+Subtracting flips the sign positive: bₙ = 2/(nπ)!

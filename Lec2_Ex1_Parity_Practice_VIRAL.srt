@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,964
+Let's practice classifying functions as even, odd, or neither.
+
+2
+00:00:04,964 --> 00:00:09,752
+Golden rule: replace every x with -x.
+
+3
+00:00:09,752 --> 00:00:17,730
+Same function back = Even. Exact negative = Odd. Otherwise = Neither.
+
+4
+00:00:17,730 --> 00:00:26,330
+Part 1: f(x) = x sin(x). Substitute -x into both factors.
+
+5
+00:00:26,330 --> 00:00:34,929
+Since sine is odd, sin(-x) = -sin(x). Multiply: (-) × (-) = (+).
+
+6
+00:00:34,929 --> 00:00:42,300
+We get x sin(x) = f(x). Therefore, it is Even!
+
+7
+00:00:42,300 --> 00:00:51,120
+Part 2: f(x) = cos(x) / x. Substitute -x top and bottom.
+
+8
+00:00:51,120 --> 00:00:59,450
+Cosine is even so cos(-x) = cos(x). Pull the denominator's minus sign out front.
+
+9
+00:00:59,450 --> 00:01:06,800
+We get -f(x). Therefore, it is Odd!
+
+10
+00:01:06,800 --> 00:01:17,326
+Part 3: f(x) = x + x². Substitute -x to get -x + x².
+
+11
+00:01:17,326 --> 00:01:26,744
+It does not equal x + x² and does not equal -x - x².
+
+12
+00:01:26,744 --> 00:01:34,500
+Therefore, x + x² is Neither even nor odd!
