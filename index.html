@@ -1041,82 +1041,156 @@
     ],
     "examples": [
       {
-        "title": "Example 1.1 & 1.2 — Multivariable Function Evaluation (P36–P37)",
-        "problem": "Ex 1.1: Evaluate $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ at $(\\frac{\\pi}{2}, 1)$ and $(1, e-1)$. Ex 1.2: Evaluate $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ at $(1, \\frac{\\pi}{2}, 1)$.",
+        "title": "Example 1.1 — Evaluate a 2-Variable Function (P36)",
+        "problem": "Evaluate $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ at (a) $\\left(\\frac{\\pi}{2}, 1\\right)$ and (b) $(1, e-1)$.",
         "steps": [
-          "<strong>How multivariable plugging works:</strong> Just substitute each letter ($x$, $y$, $z$) with its given number one-by-one before touching any $\\cos$, $\\sin$, or $\\ln$.",
-          "Ex 1.1(a) — Plug $(x,y) = \\left(\\frac{\\pi}{2}, 1\\right)$ directly into $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) + \\ln\\!\\left(\\frac{\\pi}{2}+1\\right)$$",
-          "Simplify using $\\cos\\!\\left(\\frac{\\pi}{2}\\right) = 0$ and common denominator $\\frac{\\pi}{2}+1 = \\frac{\\pi+2}{2}$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + 0 + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
-          "Ex 1.1(b) — Plug $(x,y) = (1, e-1)$ into $f(x,y)$: $$f(1,e-1) = (1)^2(e-1) + \\cos(e-1) + \\ln(1 + e - 1) = (e-1) + \\cos(e-1) + \\ln(e)$$",
-          "Use $\\ln(e) = 1$, so $(e-1) + 1 = e$ cancels the $-1$: $$f(1,e-1) = e + \\cos(e-1)$$",
-          "Ex 1.2 — Plug $(x,y,z) = \\left(1, \\frac{\\pi}{2}, 1\\right)$ into $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$: $$w = (1)^2\\!\\left(\\frac{\\pi}{2}\\right)(1) + e^{2(1)}\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1} = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
-          "<strong>Remember these exact values:</strong> $\\cos(\\frac{\\pi}{2}) = 0$, $\\sin(\\frac{\\pi}{2}) = 1$, and $\\ln(e) = 1$."
+          "<strong>How multivariable plugging works:</strong> Simply replace every $x$ with the first coordinate and every $y$ with the second coordinate before simplifying any trig or logarithm.",
+          "Part (a) — Plug in $x = \\frac{\\pi}{2}$ and $y = 1$: $$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) + \\ln\\!\\left(\\frac{\\pi}{2} + 1\\right)$$",
+          "Simplify each piece using $\\cos\\!\\left(\\frac{\\pi}{2}\\right) = 0$ and common denominator $\\frac{\\pi}{2} + 1 = \\frac{\\pi+2}{2}$: $$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + 0 + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
+          "Part (b) — Plug in $x = 1$ and $y = e - 1$: $$f(1, e-1) = (1)^2(e-1) + \\cos(1\\cdot(e-1)) + \\ln(1 + e - 1)$$",
+          "Simplify using $\\ln(e) = 1$, so $(e - 1) + 1 = e$: $$f(1, e-1) = e + \\cos(e - 1)$$"
         ],
-        "result": "$$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\quad f(1, e-1) = e + \\cos(e-1), \\quad w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
-        "tip": "Substitute every coordinate first before simplifying trig or ln terms."
+        "result": "$$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\qquad f(1, e-1) = e + \\cos(e - 1)$$",
+        "tip": "Always remember the exact values: $\\cos(\\frac{\\pi}{2}) = 0$, $\\sin(\\frac{\\pi}{2}) = 1$, and $\\ln(e) = 1$.",
+        "reelIdx": 0
       },
       {
-        "title": "Example 2.1 & 2.2 — First-Order Partial Derivatives (P38)",
-        "problem": "Ex 2.1: $f = x^3y^2 + 4x^2y - 7y^3 + 5x$. Ex 2.2: $f = e^{2x}\\sin(3x+2y)$.",
+        "title": "Example 1.2 — Evaluate a 3-Variable Function (P37)",
+        "problem": "Evaluate $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ at $\\left(1, \\frac{\\pi}{2}, 1\\right)$.",
         "steps": [
-          "<strong>The golden rule of partial derivatives:</strong> When you see $\\frac{\\partial}{\\partial x}$, highlight every $x$ and pretend every $y$ is just a plain number like $5$! When you see $\\frac{\\partial}{\\partial y}$, highlight every $y$ and pretend every $x$ is just $5$.",
-          "Ex 2.1 — Find $f_x$ for $f = x^3y^2 + 4x^2y - 7y^3 + 5x$ by treating $y$ as a constant (so $\\frac{\\partial}{\\partial x}(-7y^3)=0$): $$f_x = 3x^2y^2 + 8xy + 0 + 5 = 3x^2y^2 + 8xy + 5$$",
-          "Ex 2.1 — Find $f_y$ by treating $x$ as a constant (so $\\frac{\\partial}{\\partial y}(5x)=0$): $$f_y = x^3(2y) + 4x^2(1) - 21y^2 + 0 = 2x^3y + 4x^2 - 21y^2$$",
-          "Ex 2.2 — Find $f_x$ for $f = e^{2x}\\sin(3x+2y)$ using the Product Rule ($x$ appears in BOTH factors): $$f_x = \\underbrace{(2e^{2x})}_{\\text{deriv of }e^{2x}}\\sin(3x+2y) + e^{2x}\\underbrace{\\big(3\\cos(3x+2y)\\big)}_{\\text{deriv of }\\sin(3x+2y)} = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big]$$",
-          "Ex 2.2 — Find $f_y$: Here $e^{2x}$ is strictly a constant factor, so just differentiate $\\sin(3x+2y)$ with respect to $y$ (chain factor $2$): $$f_y = 2e^{2x}\\cos(3x+2y)$$",
-          "<strong>Watch for the Product Rule:</strong> If the letter you are differentiating appears in TWO things multiplied together (like $e^{2x}$ and $\\sin(3x+2y)$), you MUST use $(uv)' = u'v + uv'$."
+          "List the three substitutions clearly: $x = 1$, $y = \\frac{\\pi}{2}$, and $z = 1$.",
+          "Plug them into every term of $w$: $$w = (1)^2\\left(\\frac{\\pi}{2}\\right)(1) + e^{2(1)}\\sin\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) + \\sqrt{1 + \\frac{\\pi}{2} + 1}$$",
+          "Simplify each piece using $\\sin\\!\\left(\\frac{\\pi}{2}\\right) = 1$ and $1 + 1 = 2$: $$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2 + \\frac{\\pi}{2}}$$"
         ],
-        "result": "$f_x = 3x^2y^2+8xy+5,\\ f_y = 2x^3y+4x^2-21y^2 \\mid f_x = e^{2x}(2\\sin(3x+2y)+3\\cos(3x+2y)),\\ f_y = 2e^{2x}\\cos(3x+2y)$",
-        "tip": "Watch for the product rule when x appears in BOTH factors of a product."
+        "result": "$$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2 + \\frac{\\pi}{2}}$$",
+        "tip": "Substitute carefully inside the square root and trig function first, then simplify.",
+        "reelIdx": 0
       },
       {
-        "title": "Example 2.3 & 2.4 — Clairaut’s Theorem & Laplace PDE (P39–P40)",
-        "problem": "Ex 2.3: Verify $f_{xy} = f_{yx}$ for $f = x^3y^2 + e^{2x}\\sin(y)$. Ex 2.4: Show $u = e^x\\cos(y)$ satisfies $u_{xx} + u_{yy} = 0$.",
+        "title": "Example 2.1 — First-Order Partials of a Polynomial (P38)",
+        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = x^3y^2 + 4x^2y - 7y^3 + 5x$.",
         "steps": [
-          "<strong>Plain-English meaning:</strong> Clairaut's theorem says differentiating in $x$ then $y$ gives the exact same answer as differentiating in $y$ then $x$. Laplace's equation checks whether $u_{xx} + u_{yy} = 0$ (curving up in $x$ cancels curving down in $y$).",
-          "Ex 2.3 — First partials of $f = x^3y^2 + e^{2x}\\sin(y)$: $$f_x = 3x^2y^2 + 2e^{2x}\\sin y, \\qquad f_y = 2x^3y + e^{2x}\\cos y$$",
-          "Ex 2.3 — Pure second partials (differentiate $f_x$ w.r.t. $x$, and $f_y$ w.r.t. $y$): $$f_{xx} = 6xy^2 + 4e^{2x}\\sin y, \\qquad f_{yy} = 2x^3 - e^{2x}\\sin y$$",
-          "Ex 2.3 — Mixed partials (Clairaut's check): Differentiate $f_x$ w.r.t. $y$, and $f_y$ w.r.t. $x$: $$f_{xy} = 6x^2y + 2e^{2x}\\cos y, \\qquad f_{yx} = 6x^2y + 2e^{2x}\\cos y \\implies f_{xy} = f_{yx}\\;\\checkmark$$",
-          "Ex 2.4 — Differentiate $u = e^x\\cos(y)$ twice in $x$: $$u_x = e^x\\cos y \\implies u_{xx} = e^x\\cos y$$",
-          "Ex 2.4 — Differentiate $u = e^x\\cos(y)$ twice in $y$: $$u_y = -e^x\\sin y \\implies u_{yy} = -e^x\\cos y$$",
-          "Ex 2.4 — Sum to verify Laplace's PDE: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$",
-          "<strong>Quick check:</strong> If your mixed partials $f_{xy}$ and $f_{yx}$ don't match on a normal smooth function, stop and re-check one derivative — it's an instant typo detector!"
+          "<strong>The golden rule:</strong> For $f_x$, treat $y$ like a plain constant number (like $5$). For $f_y$, treat $x$ like a plain constant number.",
+          "Compute $f_x$ term-by-term (notice $-7y^3$ has NO $x$, so its derivative is $0$): $$f_x = (3x^2)y^2 + (8x)y - 0 + 5 = 3x^2y^2 + 8xy + 5$$",
+          "Compute $f_y$ term-by-term (notice $5x$ has NO $y$, so its derivative is $0$): $$f_y = x^3(2y) + 4x^2(1) - 21y^2 + 0 = 2x^3y + 4x^2 - 21y^2$$"
         ],
-        "result": "$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos(y) \\mid u_{xx} + u_{yy} = 0$",
-        "tip": "If $f_{xy} \\neq f_{yx}$ on a smooth function, immediately re-check your algebra!"
+        "result": "$$f_x = 3x^2y^2 + 8xy + 5, \\qquad f_y = 2x^3y + 4x^2 - 21y^2$$",
+        "tip": "Any term that does NOT contain the variable you are differentiating becomes $0$ instantly.",
+        "reelIdx": 1
       },
       {
-        "title": "Example 3.1, 3.2 & 3.3 — Multivariable Chain Rule (P41–P43)",
-        "problem": "Ex 3.1: $z = x^2y + 3xy^4$, $x = \\sin(2t)$, $y = \\cos(t)$, find $\\frac{dz}{dt}$ at $t = 0$. Ex 3.2: $z = e^x\\cos y$, $x = u^2 - v^2$, $y = 2uv$. Ex 3.3: $z = f(x,y)$, $x = r\\cos\\theta$, $y = r\\sin\\theta$.",
+        "title": "Example 2.2 — First-Order Partials with Product Rule (P38)",
+        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = e^{2x}\\sin(3x + 2y)$.",
         "steps": [
-          "<strong>Think of the Chain Rule like a road map:</strong> To get from $z$ to $t$, you can travel through $x$ OR through $y$. Multiply derivatives along each road, then ADD the roads together: $\\frac{dz}{dt} = z_x x_t + z_y y_t$.",
-          "Ex 3.1 — Compute the partials of $z = x^2y + 3xy^4$: $$z_x = 2xy + 3y^4, \\qquad z_y = x^2 + 12xy^3$$",
-          "Ex 3.1 — Compute the single-variable derivatives of $x=\\sin(2t)$ and $y=\\cos(t)$: $$\\frac{dx}{dt} = 2\\cos(2t), \\qquad \\frac{dy}{dt} = -\\sin(t)$$",
-          "Ex 3.1 — Evaluate all intermediate variables at $t = 0$: $x = \\sin(0) = 0$, $y = \\cos(0) = 1$, $\\frac{dx}{dt} = 2\\cos(0) = 2$, $\\frac{dy}{dt} = -\\sin(0) = 0$, $z_x = 2(0)(1) + 3(1)^4 = 3$, $z_y = 0^2 + 12(0)(1)^3 = 0$.",
-          "Ex 3.1 — Substitute into the Chain Rule: $$\\frac{dz}{dt} = z_x\\frac{dx}{dt} + z_y\\frac{dy}{dt} = (3)(2) + (0)(0) = 6$$",
-          "Ex 3.2 — For $z = e^x\\cos y$ with $x = u^2-v^2,\\; y = 2uv$, compute: $z_x = e^x\\cos y$, $z_y = -e^x\\sin y$, $x_u = 2u$, $x_v = -2v$, $y_u = 2v$, $y_v = 2u$.",
-          "Ex 3.2 — Sum products along both branches for $z_u$ and $z_v$: $$z_u = z_x x_u + z_y y_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = z_x x_v + z_y y_v = -2e^x(v\\cos y + u\\sin y)$$",
-          "Ex 3.3 — For polar $x = r\\cos\\theta,\\; y = r\\sin\\theta$, compute $\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta$ and $\\frac{\\partial y}{\\partial\\theta} = r\\cos\\theta$, then apply the Chain Rule: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta) = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
-          "<strong>Numerical tip:</strong> Plug in $t=0$ right away to turn messy trig expressions into small integers before multiplying!"
+          "For $f_x$: notice $x$ appears in BOTH factors ($e^{2x}$ and $\\sin(3x+2y)$), so we MUST use the Product Rule $(uv)' = u'v + uv'$.",
+          "Apply the Product Rule in $x$: $$f_x = (2e^{2x})\\sin(3x+2y) + e^{2x}\\big(3\\cos(3x+2y)\\big) = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big]$$",
+          "For $f_y$: here $e^{2x}$ has NO $y$, so it is just a constant multiplier! Differentiate only $\\sin(3x+2y)$ w.r.t. $y$ (inner derivative is $2$): $$f_y = e^{2x}\\cdot 2\\cos(3x+2y) = 2e^{2x}\\cos(3x+2y)$$"
         ],
-        "result": "Ex 3.1: $\\frac{dz}{dt} = 6 \\mid$ Ex 3.2: $z_u, z_v$ above $\\mid$ Ex 3.3: $r(f_y\\cos\\theta - f_x\\sin\\theta)$",
-        "tip": "Always evaluate intermediate values $x, y$ at $t_0$ immediately for numerical Chain Rule questions."
+        "result": "$$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big], \\qquad f_y = 2e^{2x}\\cos(3x+2y)$$",
+        "tip": "Check if the differentiating variable appears in both factors before choosing constant-multiple vs. Product Rule.",
+        "reelIdx": 1
       },
       {
-        "title": "Example 4.1, 4.2 & 4.3 — Implicit Differentiation (P43–P45)",
-        "problem": "Ex 4.1: $x^3+y^3-6xy=0$. Ex 4.2: $x^3+y^3+z^3+6xyz=1$. Ex 4.3: $e^{xz}+yz^2-xyz=5$ at $(0,1,2)$.",
+        "title": "Example 2.3 — Verify Clairaut’s Theorem (f_xy = f_yx) (P39)",
+        "problem": "Compute all second-order partial derivatives and verify $f_{xy} = f_{yx}$ for $f(x,y) = x^3y^2 + e^{2x}\\sin(y)$.",
         "steps": [
-          "<strong>Why implicit differentiation is so easy:</strong> Move everything to one side so the equation equals $0$ (call it $F=0$). Then just divide partial derivatives and <strong>put a minus sign in front</strong>: $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
-          "Ex 4.1 — Rewrite as $F(x,y) = x^3 + y^3 - 6xy = 0$. Compute $F_x = 3x^2 - 6y$ and $F_y = 3y^2 - 6x$.",
-          "Ex 4.1 — Apply $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ and factor out $3$: $$\\frac{dy}{dx} = -\\frac{3x^2 - 6y}{3y^2 - 6x} = -\\frac{x^2 - 2y}{y^2 - 2x} = \\frac{2y - x^2}{y^2 - 2x}$$",
-          "Ex 4.2 — Rewrite as $F(x,y,z) = x^3 + y^3 + z^3 + 6xyz - 1 = 0$. Compute $F_x = 3x^2+6yz$, $F_y = 3y^2+6xz$, $F_z = 3z^2+6xy$.",
-          "Ex 4.2 — Divide numerator and denominator by $3$ and apply the implicit formula (keep the minus sign!): $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$",
-          "Ex 4.3 — For $F(x,y,z) = e^{xz} + yz^2 - xyz - 5 = 0$, find $F_x = ze^{xz} - yz$ and $F_z = xe^{xz} + 2yz - xy$.",
-          "Ex 4.3 — Evaluate at $(0,1,2)$: $F_x(0,1,2) = 2e^0 - (1)(2) = 2 - 2 = 0$, and $F_z(0,1,2) = 0 + 2(1)(2) - 0 = 4$. Thus: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z} = -\\frac{0}{4} = 0$$",
-          "<strong>Most common mistake:</strong> Forgetting the minus sign in front of the fraction! Always circle that minus sign on your exam paper."
+          "Compute both first partial derivatives: $$f_x = 3x^2y^2 + 2e^{2x}\\sin(y), \\qquad f_y = 2x^3y + e^{2x}\\cos(y)$$",
+          "Compute the pure second partial derivatives ($f_{xx}$ and $f_{yy}$): $$f_{xx} = 6xy^2 + 4e^{2x}\\sin(y), \\qquad f_{yy} = 2x^3 - e^{2x}\\sin(y)$$",
+          "Compute $f_{xy}$ by differentiating $f_x$ w.r.t. $y$: $$f_{xy} = 6x^2y + 2e^{2x}\\cos(y)$$",
+          "Compute $f_{yx}$ by differentiating $f_y$ w.r.t. $x$: $$f_{yx} = 6x^2y + 2e^{2x}\\cos(y)$$",
+          "Compare: $f_{xy}$ and $f_{yx}$ are 100% identical, so Clairaut’s theorem is verified!"
         ],
-        "result": "$$\\text{4.1: } \\frac{2y-x^2}{y^2-2x}, \\qquad \\text{4.2: } -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\text{4.3: } \\frac{\\partial z}{\\partial x} = 0$$",
-        "tip": "Don’t forget Practice Exercises on P45: $f(x,y) = x^2\\tan(y) - y^3e^{3x}$, $\\arctan(y/x)$, $w = x^2y + yz^2$ at $(u,v)=(1,2)$, and $x^2+2y^2+3z^2+4xyz=10$ at $(1,1,1)$."
+        "result": "$$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos(y) \\quad (\\text{Verified! }\\checkmark)$$",
+        "tip": "If $f_{xy} \\neq f_{yx}$ on a smooth function, re-check your algebra immediately!",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 2.4 — Verify Laplace’s Equation (P40)",
+        "problem": "Show that $u(x,y) = e^x\\cos(y)$ satisfies Laplace’s PDE: $u_{xx} + u_{yy} = 0$.",
+        "steps": [
+          "Differentiate $u$ twice with respect to $x$ (treat $\\cos y$ as constant): $$u_x = e^x\\cos(y) \\implies u_{xx} = e^x\\cos(y)$$",
+          "Differentiate $u$ twice with respect to $y$ (treat $e^x$ as constant): $$u_y = -e^x\\sin(y) \\implies u_{yy} = -e^x\\cos(y)$$",
+          "Add $u_{xx} + u_{yy}$ together: $$u_{xx} + u_{yy} = e^x\\cos(y) - e^x\\cos(y) = 0\\;\\checkmark$$"
+        ],
+        "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{Laplace Verified! }\\checkmark)$$",
+        "tip": "Curving up in $x$ ($+e^x\\cos y$) exactly cancels curving down in $y$ ($-e^x\\cos y$).",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 3.1 — Single-Parameter Chain Rule dz/dt (P41)",
+        "problem": "Let $z = x^2y + 3xy^4$, where $x = \\sin(2t)$ and $y = \\cos(t)$. Find $\\frac{dz}{dt}$ at $t = 0$.",
+        "steps": [
+          "<strong>Road map:</strong> To go from $z$ to $t$, travel through $x$ and through $y$: $\\frac{dz}{dt} = z_x\\frac{dx}{dt} + z_y\\frac{dy}{dt}$.",
+          "Compute partials of $z$: $$z_x = 2xy + 3y^4, \\qquad z_y = x^2 + 12xy^3$$",
+          "Differentiate $x(t)$ and $y(t)$ w.r.t. $t$: $$\\frac{dx}{dt} = 2\\cos(2t), \\qquad \\frac{dy}{dt} = -\\sin(t)$$",
+          "Evaluate everything right at $t = 0$: $x = \\sin(0) = 0$, $y = \\cos(0) = 1$, $\\frac{dx}{dt} = 2$, $\\frac{dy}{dt} = 0$, $z_x = 0 + 3 = 3$, $z_y = 0$.",
+          "Plug all numbers into the Chain Rule formula: $$\\frac{dz}{dt} = (3)(2) + (0)(0) = 6$$"
+        ],
+        "result": "$$\\left.\\frac{dz}{dt}\\right|_{t=0} = 6$$",
+        "tip": "Plug in $t = 0$ immediately for numerical questions so you only multiply small integers.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.2 — Two-Parameter Chain Rule z_u and z_v (P42)",
+        "problem": "Let $z = e^x\\cos(y)$, where $x = u^2 - v^2$ and $y = 2uv$. Find $\\frac{\\partial z}{\\partial u}$ and $\\frac{\\partial z}{\\partial v}$.",
+        "steps": [
+          "Compute partials of $z$ w.r.t. $x$ and $y$: $$z_x = e^x\\cos(y), \\qquad z_y = -e^x\\sin(y)$$",
+          "Compute partials of $x$ and $y$ w.r.t. $u$ and $v$: $$x_u = 2u, \\quad x_v = -2v, \\qquad y_u = 2v, \\quad y_v = 2u$$",
+          "Apply the Chain Rule for $z_u$: $$z_u = z_x x_u + z_y y_u = (e^x\\cos y)(2u) + (-e^x\\sin y)(2v) = 2e^x(u\\cos y - v\\sin y)$$",
+          "Apply the Chain Rule for $z_v$: $$z_v = z_x x_v + z_y y_v = (e^x\\cos y)(-2v) + (-e^x\\sin y)(2u) = -2e^x(v\\cos y + u\\sin y)$$"
+        ],
+        "result": "$$z_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = -2e^x(v\\cos y + u\\sin y)$$",
+        "tip": "Factor out $2e^x$ (and $-2e^x$) at the end to keep your answer clean.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.3 — Polar Chain Rule ∂z/∂θ (P43)",
+        "problem": "If $z = f(x,y)$ with $x = r\\cos\\theta$ and $y = r\\sin\\theta$, find $\\frac{\\partial z}{\\partial\\theta}$.",
+        "steps": [
+          "Compute the derivatives of $x$ and $y$ with respect to $\\theta$ (hold $r$ constant!): $$\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta, \\qquad \\frac{\\partial y}{\\partial\\theta} = r\\cos\\theta$$",
+          "Substitute into the Chain Rule $\\frac{\\partial z}{\\partial\\theta} = f_x\\frac{\\partial x}{\\partial\\theta} + f_y\\frac{\\partial y}{\\partial\\theta}$: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta)$$",
+          "Factor out $r$ to write the standard textbook form: $$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$"
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
+        "tip": "Remember: $\\frac{d}{d\\theta}(\\cos\\theta) = -\\sin\\theta$ gives the minus sign on the $f_x$ term.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 4.1 — Implicit Differentiation dy/dx (P43–P44)",
+        "problem": "Find $\\frac{dy}{dx}$ for $x^3 + y^3 - 6xy = 0$.",
+        "steps": [
+          "Define $F(x,y) = x^3 + y^3 - 6xy = 0$.",
+          "Compute the two partial derivatives: $$F_x = 3x^2 - 6y, \\qquad F_y = 3y^2 - 6x$$",
+          "Apply $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ (keep the minus sign!), factor out $3$, and cancel: $$\\frac{dy}{dx} = -\\frac{3x^2 - 6y}{3y^2 - 6x} = -\\frac{x^2 - 2y}{y^2 - 2x} = \\frac{2y - x^2}{y^2 - 2x}$$"
+        ],
+        "result": "$$\\frac{dy}{dx} = \\frac{2y - x^2}{y^2 - 2x}$$",
+        "tip": "Moving the minus sign into the numerator flips $(x^2 - 2y)$ into $(2y - x^2)$.",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.2 — Implicit Differentiation ∂z/∂x and ∂z/∂y (P44)",
+        "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x^3 + y^3 + z^3 + 6xyz = 1$.",
+        "steps": [
+          "Rewrite as $F(x,y,z) = x^3 + y^3 + z^3 + 6xyz - 1 = 0$.",
+          "Compute all three partial derivatives: $$F_x = 3x^2 + 6yz, \\qquad F_y = 3y^2 + 6xz, \\qquad F_z = 3z^2 + 6xy$$",
+          "Apply $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$ and $\\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$, dividing numerator and denominator by $3$: $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2 + 2yz}{z^2 + 2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2 + 2xz}{z^2 + 2xy}$$"
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{x^2 + 2yz}{z^2 + 2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2 + 2xz}{z^2 + 2xy}$$",
+        "tip": "Always double-check the minus sign in front of both fractions!",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.3 — Implicit Derivative at a Point (P45)",
+        "problem": "Find $\\frac{\\partial z}{\\partial x}$ for $e^{xz} + yz^2 - xyz = 5$ at $(0, 1, 2)$.",
+        "steps": [
+          "Write $F(x,y,z) = e^{xz} + yz^2 - xyz - 5 = 0$.",
+          "Compute $F_x$ and $F_z$: $$F_x = ze^{xz} - yz, \\qquad F_z = xe^{xz} + 2yz - xy$$",
+          "Evaluate both at $(x, y, z) = (0, 1, 2)$ (remember $e^0 = 1$): $$F_x(0,1,2) = 2(1) - (1)(2) = 0, \\qquad F_z(0,1,2) = 0 + 2(1)(2) - 0 = 4$$",
+          "Apply the implicit derivative formula: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z} = -\\frac{0}{4} = 0$$"
+        ],
+        "result": "$$\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0,1,2)} = 0$$",
+        "tip": "Substituting $(0,1,2)$ before dividing makes the final arithmetic effortless.",
+        "reelIdx": 4
       }
     ],
     "practice": [
@@ -1178,78 +1252,125 @@
         "title": "Example 1.1 — Log & Arctan Identity + Laplace (P46–P47)",
         "problem": "For $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$, show $x f_x + y f_y = 1$ and $f_{xx} + f_{yy} = 0$.",
         "steps": [
-          "<strong>Clever algebra trick first:</strong> Rewrite $\\ln\\sqrt{u}$ as $\\frac{1}{2}\\ln(u)$ before differentiating! It removes the square root completely and makes every fraction twice as simple.",
-          "Use the logarithm power rule to remove the square root before differentiating: $$f(x,y) = \\ln(x^2+y^2)^{1/2} + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
-          "Compute $f_x$ (treat $y$ as constant). For $\\tan^{-1}(y/x)$, multiply by $\\frac{\\partial}{\\partial x}(y/x) = -\\frac{y}{x^2}$: $$f_x = \\frac{1}{2}\\cdot\\frac{2x}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(-\\frac{y}{x^2}\\right) = \\frac{x}{x^2+y^2} - \\frac{y}{x^2+y^2} = \\frac{x-y}{x^2+y^2}$$",
-          "Compute $f_y$ (treat $x$ as constant). Multiply by $\\frac{\\partial}{\\partial y}(y/x) = \\frac{1}{x}$: $$f_y = \\frac{1}{2}\\cdot\\frac{2y}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(\\frac{1}{x}\\right) = \\frac{y}{x^2+y^2} + \\frac{x}{x^2+y^2} = \\frac{x+y}{x^2+y^2}$$",
-          "Verify the first identity $xf_x + yf_y = 1$: Multiply numerators and combine over the common denominator $x^2+y^2$ (note $-xy + xy = 0$): $$xf_x + yf_y = \\frac{x(x-y) + y(x+y)}{x^2+y^2} = \\frac{x^2 - xy + xy + y^2}{x^2+y^2} = \\frac{x^2+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
-          "Compute $f_{xx}$ using the Quotient Rule on $\\frac{x-y}{x^2+y^2}$: $$f_{xx} = \\frac{(1)(x^2+y^2) - (x-y)(2x)}{(x^2+y^2)^2} = \\frac{x^2+y^2-2x^2+2xy}{(x^2+y^2)^2} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}$$",
-          "Compute $f_{yy}$ using the Quotient Rule on $\\frac{x+y}{x^2+y^2}$: $$f_{yy} = \\frac{(1)(x^2+y^2) - (x+y)(2y)}{(x^2+y^2)^2} = \\frac{x^2+y^2-2xy-2y^2}{(x^2+y^2)^2} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
-          "Add $f_{xx} + f_{yy}$ to verify Laplace's PDE: every numerator term cancels exactly: $$f_{xx} + f_{yy} = \\frac{(-x^2+x^2) + (2xy-2xy) + (y^2-y^2)}{(x^2+y^2)^2} = 0\\;\\checkmark$$",
-          "<strong>Watch the Chain Rule on $\\tan^{-1}(y/x)$:</strong> Treat $y$ as a constant when differentiating $y/x = yx^{-1}$ in $x$, which gives $-y x^{-2} = -\\frac{y}{x^2}$."
+          "<strong>Clever algebra trick first:</strong> Rewrite $\\ln\\sqrt{u}$ as $\\frac{1}{2}\\ln(u)$ to remove the square root completely: $$f(x,y) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
+          "Compute $f_x$ (treat $y$ as constant): $$f_x = \\frac{x}{x^2+y^2} - \\frac{y}{x^2+y^2} = \\frac{x-y}{x^2+y^2}$$",
+          "Compute $f_y$ (treat $x$ as constant): $$f_y = \\frac{y}{x^2+y^2} + \\frac{x}{x^2+y^2} = \\frac{x+y}{x^2+y^2}$$",
+          "Verify the first identity ($-xy$ cancels $+xy$): $$xf_x + yf_y = \\frac{x^2 - xy + xy + y^2}{x^2+y^2} = \\frac{x^2+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
+          "Compute $f_{xx}$ and $f_{yy}$ via Quotient Rule: $$f_{xx} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}, \\qquad f_{yy} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
+          "Add them: every numerator term cancels exactly, so $f_{xx} + f_{yy} = 0\\;\\checkmark$!"
         ],
-        "result": "$$x\\frac{\\partial f}{\\partial x} + y\\frac{\\partial f}{\\partial y} = 1 \\quad \\text{and} \\quad \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} = 0$$",
-        "tip": "Rewrite $\\ln\\sqrt{u}$ as $\\frac{1}{2}\\ln(u)$ FIRST — it cuts the algebra in half!"
+        "result": "$$xf_x + yf_y = 1 \\quad \\text{and} \\quad f_{xx} + f_{yy} = 0$$",
+        "tip": "Rewriting $\\ln\\sqrt{u} = \\frac{1}{2}\\ln(u)$ cuts the algebra in half!",
+        "reelIdx": 0
       },
       {
-        "title": "Example 1.2 & 1.3 — Ratio Identity & Hyperbolic/Sech (P47–P48)",
-        "problem": "Ex 1.2: $z_1 = \\sin(xy) \\Rightarrow \\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$. Ex 1.3: $f = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
+        "title": "Example 1.2 — Partial Derivative Ratio Identity (P47)",
+        "problem": "For $z_1 = \\sin(xy)$, show that $\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$.",
         "steps": [
-          "<strong>Know your sign table:</strong> Ordinary trig and hyperbolic functions look similar, so watch the signs carefully: $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$ and $(\\operatorname{sech} u)' = -\\operatorname{sech} u\\tanh u$.",
-          "Ex 1.2 — Differentiate $z_1 = \\sin(xy)$ with respect to $x$ and $y$: $$\\frac{\\partial z_1}{\\partial x} = y\\cos(xy), \\qquad \\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$$",
-          "Ex 1.2 — Divide the first by $y$ and the second by $x$ to verify equality: $$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\cos(xy) = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y}\\;\\checkmark$$",
-          "Ex 1.3 — Recall the derivative rules: $\\frac{d}{du}[\\cot^{-1}u] = -\\frac{1}{1+u^2}$, $\\frac{d}{du}[\\tanh u] = \\operatorname{sech}^2 u$, and $\\frac{d}{du}[\\operatorname{sech} u] = -\\operatorname{sech} u\\tanh u$.",
-          "Ex 1.3 — Differentiate $f = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$ w.r.t. $x$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\frac{1}{y} = -\\frac{y}{x^2+y^2}$): $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "Ex 1.3 — Differentiate w.r.t. $y$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\left(-\\frac{x}{y^2}\\right) = +\\frac{x}{x^2+y^2}$): $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "<strong>Clean fraction tip:</strong> $\\frac{1}{1 + x^2/y^2}\\cdot\\frac{1}{y} = \\frac{y^2}{x^2+y^2}\\cdot\\frac{1}{y} = \\frac{y}{x^2+y^2}$ (multiply top and bottom by $y^2$ to kill the inner fraction!)."
+          "Differentiate $z_1 = \\sin(xy)$ w.r.t. $x$ (treat $y$ as constant): $$\\frac{\\partial z_1}{\\partial x} = y\\cos(xy)$$",
+          "Differentiate w.r.t. $y$ (treat $x$ as constant): $$\\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$$",
+          "Divide the first by $y$ and the second by $x$ to verify equality: $$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\cos(xy) = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y}\\;\\checkmark$$"
         ],
-        "result": "Exact partials verified against P48.",
-        "tip": "Notice the sign difference: $\\frac{d}{du}[\\cot^{-1}(u)] = -\\frac{1}{1+u^2}$, $\\frac{d}{du}[\\operatorname{sech}(u)] = -\\operatorname{sech}(u)\\tanh(u)$."
+        "result": "$$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$$",
+        "tip": "Symmetric functions in $x$ and $y$ often give matching ratios like this.",
+        "reelIdx": 1
       },
       {
-        "title": "Example 2.1 & 2.2 — Arctan Second Partials & 1D Wave PDE (P48–P50)",
-        "problem": "Ex 2.1: $z = \\tan^{-1}(y/x)$. Ex 2.2: Show $u = \\cosh(x-ct) + \\sinh(x+ct)$ satisfies $u_{tt} = c^2 u_{xx}$.",
+        "title": "Example 1.3 — Inverse Cot & Hyperbolic Sech Partials (P48)",
+        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
         "steps": [
-          "<strong>How to check a Wave PDE:</strong> Don't panic when you see $u_{tt} = c^2 u_{xx}$! Just treat it like a check: find $u_{xx}$, find $u_{tt}$, and confirm the second equals $c^2$ times the first.",
-          "Ex 2.1 — First partials of $z = \\tan^{-1}(y/x)$: $$z_x = \\frac{1}{1+(y/x)^2}\\left(-\\frac{y}{x^2}\\right) = -\\frac{y}{x^2+y^2}, \\qquad z_y = \\frac{1}{1+(y/x)^2}\\left(\\frac{1}{x}\\right) = \\frac{x}{x^2+y^2}$$",
-          "Ex 2.1 — Pure second partials via Quotient Rule: $$z_{xx} = -\\frac{0 - y(2x)}{(x^2+y^2)^2} = \\frac{2xy}{(x^2+y^2)^2}, \\qquad z_{yy} = \\frac{0 - x(2y)}{(x^2+y^2)^2} = -\\frac{2xy}{(x^2+y^2)^2}$$ Their sum is $z_{xx}+z_{yy} = 0$ (Laplace verified!).",
-          "Ex 2.1 — Mixed partial check: $$z_{xy} = \\frac{-(x^2+y^2) - (-y)(2y)}{(x^2+y^2)^2} = \\frac{y^2-x^2}{(x^2+y^2)^2} = z_{yx}\\;\\checkmark$$",
-          "Ex 2.2 — Differentiate $u = \\cosh(x-ct) + \\sinh(x+ct)$ twice w.r.t. $x$ (recall $(\\cosh)'=\\sinh$ and $(\\sinh)'=\\cosh$): $$u_x = \\sinh(x-ct) + \\cosh(x+ct) \\implies u_{xx} = \\cosh(x-ct) + \\sinh(x+ct) = u$$",
-          "Ex 2.2 — Differentiate twice w.r.t. $t$ (chain factors $-c$ and $+c$ appear twice, giving $(-c)^2 = c^2$ and $(+c)^2 = c^2$): $$u_t = -c\\sinh(x-ct) + c\\cosh(x+ct) \\implies u_{tt} = c^2\\big[\\cosh(x-ct) + \\sinh(x+ct)\\big] = c^2 u = c^2 u_{xx}\\;\\checkmark$$",
-          "<strong>Hyperbolic sign reminder:</strong> Unlike $\\sin$ and $\\cos$, BOTH $(\\sinh u)' = +\\cosh u$ and $(\\cosh u)' = +\\sinh u$ are positive!"
+          "<strong>Check your derivative table:</strong> $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$, $(\\tanh u)' = \\operatorname{sech}^2 u$, and $(\\operatorname{sech} u)' = -\\operatorname{sech} u\\tanh u$.",
+          "Compute $f_x$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\frac{1}{y} = -\\frac{y}{x^2+y^2}$): $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+          "Compute $f_y$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\left(-\\frac{x}{y^2}\\right) = +\\frac{x}{x^2+y^2}$): $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
         ],
-        "result": "Laplace & Wave Equations Verified!",
-        "tip": "Any function of the form g(x−ct) + h(x+ct) satisfies the 1D wave equation (d’Alembert’s solution)."
+        "result": "Exact $f_x$ and $f_y$ verified above against P48.",
+        "tip": "Multiply top and bottom of $\\frac{1}{1+x^2/y^2}$ by $y^2$ to kill the inner fraction immediately!",
+        "reelIdx": 1
       },
       {
-        "title": "Example 3.1 & 3.2 — Cylinder & Box Rates of Change (P50–P51)",
-        "problem": "Ex 3.1: Cylinder $r = 2+t^2+\\sin t$, $h = 3+\\ln(t+1)+\\cosh t$ at $t=0$. Ex 3.2: Box $L=13,\\ W=9,\\ H=5$; $\\dot{L}=+2,\\ \\dot{W}=-4,\\ \\dot{H}=+2$.",
+        "title": "Example 2.1 — Arctan Second Partials & Laplace (P48–P49)",
+        "problem": "For $z = \\tan^{-1}(y/x)$, compute $z_{xx}, z_{yy}, z_{xy}, z_{yx}$ and check Laplace’s equation.",
         "steps": [
-          "<strong>4-step related rates recipe:</strong> (1) Write the geometry formula ($V$ or $S$), (2) List the dimensions at $t=0$, (3) List their rates of change ($\\dot{r}, \\dot{h}, \\dots$) with $+$ for growing and $-$ for shrinking, (4) Plug into the Chain Rule.",
-          "Ex 3.1 — Evaluate dimensions at $t=0$ for $r=2+t^2+\\sin t$ and $h=3+\\ln(t+1)+\\cosh t$: $r(0) = 2+0+0 = 2\\text{ cm}$, and $h(0) = 3+0+1 = 4\\text{ cm}$.",
-          "Ex 3.1 — Differentiate $r(t)$ and $h(t)$ at $t=0$: $\\dot{r}(t) = 2t+\\cos t \\implies \\dot{r}(0) = 1\\text{ cm/s}$; $\\dot{h}(t) = \\frac{1}{t+1}+\\sinh t \\implies \\dot{h}(0) = 1+0 = 1\\text{ cm/s}$.",
-          "Ex 3.1 — Apply the Chain Rule to $V = \\pi r^2 h$: $$\\frac{dV}{dt} = 2\\pi r h \\frac{dr}{dt} + \\pi r^2 \\frac{dh}{dt} = 2\\pi(2)(4)(1) + \\pi(2)^2(1) = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\ \\text{cm}^3/\\text{s}$$",
-          "Ex 3.2 — Box Volume $V = LWH$ with $L=13,\\; W=9,\\; H=5$ and $\\dot{L}=+2,\\; \\dot{W}=-4,\\; \\dot{H}=+2$: $$\\frac{dV}{dt} = WH\\dot{L} + LH\\dot{W} + LW\\dot{H} = (45)(2) + (65)(-4) + (117)(2) = 90 - 260 + 234 = +64\\ \\text{cm}^3/\\text{s}$$",
-          "Ex 3.2 — Box Surface Area $S = 2(LW + LH + WH)$: $$\\frac{dS}{dt} = 2(W+H)\\dot{L} + 2(L+H)\\dot{W} + 2(L+W)\\dot{H} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\ \\text{cm}^2/\\text{s}$$",
-          "<strong>Physical meaning:</strong> For the box, $\\frac{dS}{dt} = 0$ means at that exact instant, the surface area isn't growing or shrinking because the shrinking width cancels the growing length and height!"
+          "First partials: $$z_x = -\\frac{y}{x^2+y^2}, \\qquad z_y = \\frac{x}{x^2+y^2}$$",
+          "Pure second partials via Quotient Rule: $$z_{xx} = \\frac{2xy}{(x^2+y^2)^2}, \\qquad z_{yy} = -\\frac{2xy}{(x^2+y^2)^2}$$",
+          "Check Laplace: $z_{xx} + z_{yy} = 0\\;\\checkmark$.",
+          "Mixed partials (Clairaut check): $$z_{xy} = z_{yx} = \\frac{y^2 - x^2}{(x^2+y^2)^2}\\;\\checkmark$$"
         ],
-        "result": "Cylinder: $20\\pi\\ \\text{cm}^3/\\text{s} \\mid$ Box: $\\frac{dV}{dt} = +64\\ \\text{cm}^3/\\text{s},\\ \\frac{dS}{dt} = 0\\ \\text{cm}^2/\\text{s}$",
-        "tip": "Always include negative signs for decreasing rates (like Ẇ = −4 cm/s)."
+        "result": "$$z_{xx} + z_{yy} = 0, \\qquad z_{xy} = z_{yx} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$",
+        "tip": "Memorize that $\\tan^{-1}(y/x)$ is harmonic ($z_{xx}+z_{yy}=0$)!",
+        "reelIdx": 2
       },
       {
-        "title": "Example 3.3, 4.1 & 4.2 — Second Mixed Chain Rule & Implicit Surfaces (P51–P53)",
-        "problem": "Ex 3.3: $w=f(x,y)$, $x=u\\sin^2 v$, $y=u\\cos^2 v$. Ex 4.1: $x^3+y^3+z^3+6xyz=1$ at $(0,1,1)$. Ex 4.2: $x\\cosh(z)+y\\tanh(z)+\\cot^{-1}(xz)=2$.",
+        "title": "Example 2.2 — Verify 1D Wave Equation (P49–P50)",
+        "problem": "Show that $u(x,t) = \\cosh(x - ct) + \\sinh(x + ct)$ satisfies the 1D wave PDE $u_{tt} = c^2 u_{xx}$.",
         "steps": [
-          "<strong>Stay organized with mixed chain rule:</strong> When differentiating $w_u = f_x x_u + f_y y_u$ w.r.t. $v$, remember BOTH $f_x$ and $f_y$ still depend on $x(u,v)$ and $y(u,v)$, so use the Chain Rule again on them!",
-          "Ex 3.3 — For $w=f(x,y)$ with $x=u\\sin^2 v,\\; y=u\\cos^2 v$, compute $x_u=\\sin^2 v$, $y_u=\\cos^2 v$, $x_v=2u\\sin v\\cos v = u\\sin(2v)$, $y_v=-u\\sin(2v)$.",
-          "Ex 3.3 — Find $w_u$: $$w_u = f_x x_u + f_y y_u = f_x\\sin^2 v + f_y\\cos^2 v$$",
-          "Ex 3.3 — Differentiate $w_u$ w.r.t. $v$ using Product + Chain Rule (factor out $\\sin(2v)$): $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
-          "Ex 4.1 — For $F = x^3+y^3+z^3+6xyz-1=0$, evaluate partials at $(0,1,1)$: $F_x = 3x^2+6yz = 6$, $F_y = 3y^2+6xz = 3$, $F_z = 3z^2+6xy = 3$. Thus: $$\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$$",
-          "Ex 4.2 — For $F = x\\cosh z + y\\tanh z + \\cot^{-1}(xz) - 2 = 0$, compute $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$ and $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$, then form $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
-          "<strong>Double-check signs:</strong> Every implicit partial derivative formula has a minus sign out front: $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
+          "Differentiate twice w.r.t. $x$ (both $(\\cosh)'=\\sinh$ and $(\\sinh)'=\\cosh$ are positive!): $$u_x = \\sinh(x-ct) + \\cosh(x+ct) \\implies u_{xx} = \\cosh(x-ct) + \\sinh(x+ct) = u$$",
+          "Differentiate twice w.r.t. $t$ (chain factors $-c$ and $+c$ appear twice, giving $+c^2$): $$u_t = -c\\sinh(x-ct) + c\\cosh(x+ct) \\implies u_{tt} = c^2\\big[\\cosh(x-ct) + \\sinh(x+ct)\\big] = c^2 u$$",
+          "Compare: $u_{tt} = c^2 u = c^2 u_{xx}\\;\\checkmark$!"
         ],
-        "result": "Ex 4.1: $\\frac{\\partial z}{\\partial x} = -2,\\ \\frac{\\partial z}{\\partial y} = -1$",
-        "tip": "Memorize P54–P57 Reference Sheet! Exam problems intentionally mix hyperbolic + inverse trig functions."
+        "result": "$$u_{tt} = c^2 u_{xx} \\quad (\\text{1D Wave PDE Verified! }\\checkmark)$$",
+        "tip": "Any sum $g(x-ct) + h(x+ct)$ satisfies the 1D wave equation (d’Alembert’s solution).",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 3.1 — Cylinder Volume Rate of Change (P50)",
+        "problem": "A cylinder has $r(t) = 2 + t^2 + \\sin(t)$ and $h(t) = 3 + \\ln(t+1) + \\cosh(t)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
+        "steps": [
+          "List dimensions at $t = 0$: $r(0) = 2\\text{ cm}$, $h(0) = 3 + 0 + 1 = 4\\text{ cm}$.",
+          "List rates at $t = 0$: $\\dot{r}(0) = 0 + \\cos(0) = 1\\text{ cm/s}$, $\\dot{h}(0) = \\frac{1}{1} + \\sinh(0) = 1\\text{ cm/s}$.",
+          "Apply Chain Rule to $V = \\pi r^2 h$: $$\\frac{dV}{dt} = 2\\pi r h\\dot{r} + \\pi r^2\\dot{h} = 2\\pi(2)(4)(1) + \\pi(2)^2(1) = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$",
+        "tip": "Write down the 4 values ($r, h, \\dot{r}, \\dot{h}$) before substituting into $\\frac{dV}{dt}$.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.2 — Rectangular Box Volume & Surface Area Rates (P51)",
+        "problem": "A box has $L=13, W=9, H=5\\text{ cm}$ with rates $\\dot{L}=+2, \\dot{W}=-4, \\dot{H}=+2\\text{ cm/s}$. Find $\\frac{dV}{dt}$ and $\\frac{dS}{dt}$.",
+        "steps": [
+          "Volume $V = LWH$: $$\\frac{dV}{dt} = WH\\dot{L} + LH\\dot{W} + LW\\dot{H} = (45)(2) + (65)(-4) + (117)(2) = 90 - 260 + 234 = +64\\text{ cm}^3/\\text{s}$$",
+          "Surface Area $S = 2(LW + LH + WH)$: $$\\frac{dS}{dt} = 2(W+H)\\dot{L} + 2(L+H)\\dot{W} + 2(L+W)\\dot{H} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\text{ cm}^2/\\text{s}$$"
+        ],
+        "result": "$$\\frac{dV}{dt} = +64\\text{ cm}^3/\\text{s}, \\qquad \\frac{dS}{dt} = 0\\text{ cm}^2/\\text{s (Stationary!)}$$",
+        "tip": "Always keep the negative sign for shrinking dimensions like $\\dot{W} = -4\\text{ cm/s}$.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.3 — Second Mixed Chain Rule w_uv (P51–P52)",
+        "problem": "Let $w = f(x,y)$ where $x = u\\sin^2 v$ and $y = u\\cos^2 v$. Find $w_u$ and $w_{uv}$.",
+        "steps": [
+          "Compute partials of $x, y$: $x_u = \\sin^2 v$, $y_u = \\cos^2 v$, $x_v = u\\sin(2v)$, $y_v = -u\\sin(2v)$.",
+          "Compute $w_u$: $$w_u = f_x\\sin^2 v + f_y\\cos^2 v$$",
+          "Differentiate $w_u$ w.r.t. $v$ (remember both $f_x, f_y$ still depend on $x, y$!): $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$"
+        ],
+        "result": "$$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
+        "tip": "Remember $2\\sin v\\cos v = \\sin(2v)$ simplifies both terms cleanly!",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.1 — Implicit Surface at (0, 1, 1) (P52)",
+        "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x^3 + y^3 + z^3 + 6xyz = 1$ at $(0, 1, 1)$.",
+        "steps": [
+          "Compute $F_x = 3x^2+6yz$, $F_y = 3y^2+6xz$, $F_z = 3z^2+6xy$.",
+          "Evaluate at $(0, 1, 1)$: $F_x = 6$, $F_y = 3$, $F_z = 3$.",
+          "Apply the implicit formulas (keep the minus sign!): $$\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$$"
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -1$$",
+        "tip": "Always double-check signs after substituting $(0,1,1)$.",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.2 — Implicit Hyperbolic & Inverse Cot Surface (P53)",
+        "problem": "Find $\\frac{\\partial z}{\\partial x}$ for $x\\cosh(z) + y\\tanh(z) + \\cot^{-1}(xz) = 2$.",
+        "steps": [
+          "Move the constant to the left: $F = x\\cosh z + y\\tanh z + \\cot^{-1}(xz) - 2 = 0$.",
+          "Compute $F_x$ (treat $y, z$ constant): $$F_x = \\cosh z - \\frac{z}{1 + x^2z^2}$$",
+          "Compute $F_z$ (treat $x, y$ constant): $$F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1 + x^2z^2}$$",
+          "Form $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z - \\frac{z}{1+x^2z^2}}{x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}}$$",
+        "tip": "Watch the minus sign on $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$!",
+        "reelIdx": 4
       }
     ],
     "practice": [
@@ -1448,19 +1569,28 @@
     ],
     "examples": [
       {
-        "title": "Example 1.1 & 1.2 — Partials & Laplace PDE (P69–P71)",
-        "problem": "Ex 1.1: $f = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$. Ex 1.2: Verify Laplace for $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$.",
+        "title": "Example 1.1 — Secant, Inverse Cot & Csch Partials (P69–P70)",
+        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$.",
         "steps": [
-          "<strong>Stay calm with big expressions:</strong> Break $f$ into 3 separate pieces and differentiate each piece one at a time, treating the other variable as a constant.",
-          "Ex 1.1 — Recall derivative formulas: $(\\sec u)' = \\sec u\\tan u$, $(\\cot^{-1} u)' = -\\frac{1}{1+u^2}$, and $(\\operatorname{csch} u)' = -\\operatorname{csch} u\\coth u$.",
-          "Ex 1.1 — Compute $f_x$ for $f = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$: $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
-          "Ex 1.1 — Compute $f_y$ (note $\\frac{\\partial}{\\partial y}(x/y) = -\\frac{x}{y^2}$ flips the minus sign on $\\cot^{-1}$ to $+$): $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$",
-          "Ex 1.2 — Differentiate $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$ twice in $x$: $$u_x = -2e^{-2y}\\sin(2x) + 2e^{2y}\\cos(2x) \\implies u_{xx} = -4e^{-2y}\\cos(2x) - 4e^{2y}\\sin(2x) = -4u$$",
-          "Ex 1.2 — Differentiate twice in $y$: $$u_y = -2e^{-2y}\\cos(2x) + 2e^{2y}\\sin(2x) \\implies u_{yy} = +4e^{-2y}\\cos(2x) + 4e^{2y}\\sin(2x) = +4u$$ Sum: $u_{xx} + u_{yy} = -4u + 4u = 0$ (Laplace verified!).",
-          "<strong>Laplace shortcut:</strong> Anytime you see $e^{\\pm ky}\\cos(kx)$, expect $u_{xx} = -k^2u$ and $u_{yy} = +k^2u$ — they always add to $0$!"
+          "Recall: $(\\sec u)' = \\sec u\\tan u$, $(\\cot^{-1} u)' = -\\frac{1}{1+u^2}$, and $(\\operatorname{csch} u)' = -\\operatorname{csch} u\\coth u$.",
+          "Compute $f_x$ (treat $y$ constant): $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
+          "Compute $f_y$ (treat $x$ constant; minus times minus on $\\cot^{-1}$ gives $+$): $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$"
         ],
-        "result": "Laplace Equation $u_{xx} + u_{yy} = 0$ Verified!",
-        "tip": "When $u = e^{\\pm ky}\\cos(kx)$ or $\\sin(kx)$, $u_{xx} = -k^2u$ and $u_{yy} = +k^2u$ — they ALWAYS cancel!"
+        "result": "Exact $f_x$ and $f_y$ verified above against P69–P70.",
+        "tip": "Break big functions into 3 small terms and differentiate one at a time.",
+        "reelIdx": 0
+      },
+      {
+        "title": "Example 1.2 — Verify Laplace PDE (P70–P71)",
+        "problem": "Verify that $u(x,y) = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$ satisfies $u_{xx} + u_{yy} = 0$.",
+        "steps": [
+          "Differentiate twice in $x$: $$u_{xx} = -4e^{-2y}\\cos(2x) - 4e^{2y}\\sin(2x) = -4u$$",
+          "Differentiate twice in $y$: $$u_{yy} = +4e^{-2y}\\cos(2x) + 4e^{2y}\\sin(2x) = +4u$$",
+          "Add them: $u_{xx} + u_{yy} = -4u + 4u = 0\\;\\checkmark$!"
+        ],
+        "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{Laplace Verified! }\\checkmark)$$",
+        "tip": "Whenever $u = e^{\\pm ky}\\cos(kx)$, expect $u_{xx}=-k^2u$ and $u_{yy}=+k^2u$!",
+        "reelIdx": 0
       },
       {
         "title": "Example 2.1 — Circular Cone Volume Rate (P71–P72)",
@@ -1474,21 +1604,32 @@
           "<strong>List your 4 numbers at $t=0$:</strong> $r=2, h=5, \\dot{r}=1, \\dot{h}=8$. Having them neatly listed prevents every arithmetic slip."
         ],
         "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{52\\pi}{3}\\,\\text{cm}^3/\\text{s} \\approx 54.45\\,\\text{cm}^3/\\text{s}$$",
-        "tip": "Write V_r and V_h cleanly BEFORE substituting numbers to avoid fraction mistakes."
+        "tip": "Write V_r and V_h cleanly BEFORE substituting numbers to avoid fraction mistakes.",
+        "reelIdx": 1
       },
       {
-        "title": "Example 2.2 & 2.3 — Chain Rule & Implicit $\\coth^{-1}$ (P72–P74)",
-        "problem": "Ex 2.2: $w=f(x,y)$, $x=\\sec^{-1}(u+v)$, $y=\\tanh(u-v)$. Ex 2.3: $x\\cosh(z) + y\\operatorname{sech}(z) + \\coth^{-1}(xz) = 3$.",
+        "title": "Example 2.2 — Chain Rule with sec⁻¹ and tanh (P72–P73)",
+        "problem": "Let $w = f(x,y)$ where $x = \\sec^{-1}(u+v)$ and $y = \\tanh(u-v)$. Find $w_u$ and $w_v$.",
         "steps": [
-          "<strong>Watch the inner derivative!</strong> For $y = \\tanh(u-v)$, differentiating w.r.t. $u$ multiplies by $+1$, while differentiating w.r.t. $v$ multiplies by $-1$.",
-          "Ex 2.2 — Differentiate $x = \\sec^{-1}(u+v)$ and $y = \\tanh(u-v)$ w.r.t. $u$ and $v$: $$x_u = x_v = \\frac{1}{|u+v|\\sqrt{(u+v)^2-1}}, \\qquad y_u = \\operatorname{sech}^2(u-v), \\qquad y_v = -\\operatorname{sech}^2(u-v)$$",
-          "Ex 2.2 — Substitute into the Chain Rule $w_u = f_x x_u + f_y y_u$ and $w_v = f_x x_v + f_y y_v$: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} + f_y\\operatorname{sech}^2(u-v), \\qquad w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} - f_y\\operatorname{sech}^2(u-v)$$",
-          "Ex 2.3 — Set $F(x,y,z) = x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) - 3 = 0$ and compute all three partials (recall $(\\coth^{-1}u)' = \\frac{1}{1-u^2}$): $$F_x = \\cosh z + \\frac{z}{1-x^2z^2}, \\qquad F_y = \\operatorname{sech} z, \\qquad F_z = x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$$",
-          "Ex 2.3 — Apply the implicit differentiation formulas: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
-          "<strong>Implicit derivative reminder:</strong> Move the constant to the left ($F=0$), compute $F_x, F_y, F_z$ separately, and keep the minus sign out front."
+          "Compute partials of $x$ and $y$: $$x_u = x_v = \\frac{1}{|u+v|\\sqrt{(u+v)^2 - 1}}, \\qquad y_u = \\operatorname{sech}^2(u-v), \\qquad y_v = -\\operatorname{sech}^2(u-v)$$",
+          "Apply the Chain Rule for $w_u = f_x x_u + f_y y_u$: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2 - 1}} + f_y\\operatorname{sech}^2(u-v)$$",
+          "Apply the Chain Rule for $w_v = f_x x_v + f_y y_v$ (watch the minus sign!): $$w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2 - 1}} - f_y\\operatorname{sech}^2(u-v)$$"
         ],
-        "result": "Verified against P73–P74.",
-        "tip": "Notice $\\frac{\\partial y}{\\partial v}$ picks up a minus sign from $(u - v)$!"
+        "result": "Verified $w_u$ and $w_v$ above against P72–P73.",
+        "tip": "The minus sign in $y = \\tanh(u-v)$ flips the second term of $w_v$.",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 2.3 — Implicit Surface with coth⁻¹ (P73–P74)",
+        "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x\\cosh(z) + y\\operatorname{sech}(z) + \\coth^{-1}(xz) = 3$.",
+        "steps": [
+          "Write $F = x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) - 3 = 0$.",
+          "Compute the three partials (recall $(\\coth^{-1}u)' = \\frac{1}{1-u^2}$): $$F_x = \\cosh z + \\frac{z}{1-x^2z^2}, \\qquad F_y = \\operatorname{sech} z, \\qquad F_z = x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$$",
+          "Apply $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$ and $\\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$."
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
+        "tip": "Never forget the minus sign in front of both implicit partial derivatives!",
+        "reelIdx": 2
       },
       {
         "title": "Example 3.1 — Four Critical Points $f = x^3+3xy^2-15x-12y$ (P74–P75)",
@@ -1506,7 +1647,8 @@
           "<strong>Notice the symmetry:</strong> Opposite pairs $(2,1)$ and $(-2,-1)$ give opposite values ($-28$ and $+28$)."
         ],
         "result": "Saddles: (1,2,−26), (−1,−2,26) | Min: (2,1,−28) | Max: (−2,−1,28)",
-        "tip": "Classic exam favorite — symmetric pairs give opposite values $\\pm 28$ and $\\pm 26$!"
+        "tip": "Classic exam favorite — symmetric pairs give opposite values $\\pm 28$ and $\\pm 26$!",
+        "reelIdx": 3
       },
       {
         "title": "Example 3.2 — Max Cone Volume (Fixed Slant Height) (P75–P76)",
@@ -1521,7 +1663,8 @@
           "<strong>Quick check:</strong> Verify $r^2 + h^2 = (3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27$."
         ],
         "result": "$$h = 3\\,\\text{cm}, \\quad r = 3\\sqrt{2}\\,\\text{cm}, \\qquad V_{\\max} = 18\\pi\\,\\text{cm}^3 \\approx 56.55\\,\\text{cm}^3$$",
-        "tip": "Verify Pythagorean check: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$."
+        "tip": "Verify Pythagorean check: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$.",
+        "reelIdx": 4
       },
       {
         "title": "Example 3.3 — Closed 6-Face Tank Min Surface Area (P76–P77)",
@@ -1536,7 +1679,8 @@
           "<strong>Golden check:</strong> A closed tank with minimum surface area is ALWAYS a perfect cube: $x = y = z = \\sqrt[3]{V} = \\sqrt[3]{216} = 6$."
         ],
         "result": "Cube: $6\\ \\text{m} \\times 6\\ \\text{m} \\times 6\\ \\text{m} \\mid S_{\\min} = 216\\ \\text{m}^2$",
-        "tip": "Closed tank minimum is ALWAYS a cube (x = y = z = ∛V). Compare with Lec 5 open-top tank!"
+        "tip": "Closed tank minimum is ALWAYS a cube (x = y = z = ∛V). Compare with Lec 5 open-top tank!",
+        "reelIdx": 5
       }
     ],
     "practice": [
@@ -1598,66 +1742,245 @@
           "<strong>Notice the difference in projections:</strong> When projecting onto $\\vec{A}$, divide by $\\|\\vec{A}\\|^2$ and multiply by $\\vec{A}$. When projecting onto $\\vec{B}$, divide by $\\|\\vec{B}\\|^2$ and multiply by $\\vec{B}$!"
         ],
         "result": "$\\vec{A}\\cdot\\vec{B} = -16 \\mid \\theta \\approx 139.63^{\\circ} \\mid \\operatorname{proj}_{\\vec{A}}\\vec{B}$ & $\\operatorname{proj}_{\\vec{B}}\\vec{A}$ verified above.",
-        "tip": "Verify in the 3D Vector Lab — these exact numbers are preloaded!"
+        "tip": "Verify in the 3D Vector Lab — these exact numbers are preloaded!",
+        "reelIdx": 0
       },
       {
-        "title": "Example 1.2 & 1.3 — Orthogonality & Work Done (P90–P91)",
-        "problem": "Ex 1.2: Find $c$ so $\\vec{u}=\\langle c,4,-3\\rangle \\perp \\vec{v}=\\langle 3,-c,2\\rangle$. Ex 1.3: Work done by $\\vec{F}=\\langle 4,2,5\\rangle\\ \\text{N}$ over $\\vec{D}=\\langle 3,-4,6\\rangle\\ \\text{m}$.",
+        "title": "Example 1.2 — Orthogonal Vectors (Find c)",
+        "problem": "Find the value of $c$ such that $\\vec{u} = \\langle c, 4, -3 \\rangle$ and $\\vec{v} = \\langle 3, -c, 2 \\rangle$ are orthogonal.",
         "steps": [
-          "<strong>Dot product cheat sheet:</strong> Dot product gives a single NUMBER (scalar). If that number is $0$, the two arrows meet at a perfect $90^\\circ$ right angle!",
-          "Ex 1.2 — Two vectors are orthogonal ($\\perp$) if and only if their dot product equals zero: $$\\vec{u}\\cdot\\vec{v} = (c)(3) + (4)(-c) + (-3)(2) = 0$$",
-          "Ex 1.2 — Simplify and solve for $c$: $$3c - 4c - 6 = 0 \\implies -c = 6 \\implies c = -6$$",
-          "Ex 1.3 — Work is the scalar dot product $W = \\vec{F}\\cdot\\vec{D}$: $$W = (4)(3) + (2)(-4) + (5)(6) = 12 - 8 + 30 = 34\\ \\text{J}$$",
-          "<strong>Physics link:</strong> Work is just Force dotted with Displacement ($W = \\vec{F}\\cdot\\vec{D}$), measured in Joules."
+          "Recall the perpendicularity rule: two nonzero vectors are orthogonal (at a $90^\\circ$ angle) if and only if their dot product equals zero: $\\vec{u} \\cdot \\vec{v} = 0$.",
+          "Compute the dot product by multiplying matching components and adding them: $(c)(3) + (4)(-c) + (-3)(2) = 0$.",
+          "Simplify each term carefully: $3c - 4c - 6 = 0$.",
+          "Combine the like $c$ terms: $-c - 6 = 0$.",
+          "Solve for $c$ by adding $6$ to both sides and multiplying by $-1$: $-c = 6 \\implies c = -6$.",
+          "Sanity check: substitute $c = -6$ back into $\\vec{u} = \\langle -6, 4, -3 \\rangle$ and $\\vec{v} = \\langle 3, 6, 2 \\rangle$. Their dot product is $(-6)(3) + (4)(6) + (-3)(2) = -18 + 24 - 6 = 0$ ✓."
         ],
-        "result": "c = −6   |   W = 34 Joules",
-        "tip": "Work is a SCALAR (dot product), whereas Torque is a VECTOR (cross product)."
+        "result": "$c = -6$",
+        "tip": "Always plug your answer back into the dot product at the end—if you don't get exactly $0$, check your minus signs.",
+        "reelIdx": 1
       },
       {
-        "title": "Example 2.1–2.4 — Cross Product, Volume, Torque & Coplanarity (P92–P94)",
-        "problem": "Ex 2.1: Triangle $P_1(1,1,1),\\ P_2(2,3,4),\\ P_3(4,1,5)$. Ex 2.2: Volume $\\vec{u}=\\langle 2,-1,3\\rangle,\\ \\vec{v}=\\langle 1,3,-1\\rangle,\\ \\vec{w}=\\langle 3,2,4\\rangle$. Ex 2.3: Torque $\\vec{r}=\\langle 1,2,1\\rangle,\\ \\vec{F}=\\langle 2,1,-3\\rangle$. Ex 2.4: Coplanarity of 4 points.",
+        "title": "Example 1.3 — Work Done by a Constant Force",
+        "problem": "Find the work done by the force $\\vec{F} = \\langle 4, 2, 5 \\rangle\\text{ N}$ moving an object along the displacement $\\vec{D} = \\langle 3, -4, 6 \\rangle\\text{ m}$.",
         "steps": [
-          "<strong>How not to mess up a cross product:</strong> Cover up column 1 for $\\mathbf{i}$, column 2 for $\\mathbf{j}$ (and ALWAYS flip its sign with a minus!), and column 3 for $\\mathbf{k}$.",
-          "Ex 2.1 — Build two edge vectors from $P_1(1,1,1)$: $\\vec{A} = \\overrightarrow{P_1P_2} = \\langle 1,2,3\\rangle$ and $\\vec{B} = \\overrightarrow{P_1P_3} = \\langle 3,0,4\\rangle$.",
-          "Ex 2.1 — Compute the $3\\times 3$ cross product determinant (remember the minus sign on $\\mathbf{j}$!): $$\\vec{A}\\times\\vec{B} = \\big((2)(4)-(3)(0)\\big)\\mathbf{i} - \\big((1)(4)-(3)(3)\\big)\\mathbf{j} + \\big((1)(0)-(2)(3)\\big)\\mathbf{k} = \\langle 8, 5, -6\\rangle$$",
-          "Ex 2.1 — Compute parallelogram and triangle areas: $$\\|\\vec{A}\\times\\vec{B}\\| = \\sqrt{8^2+5^2+(-6)^2} = \\sqrt{64+25+36} = \\sqrt{125} = 5\\sqrt{5} \\implies \\text{Area}_{\\triangle} = \\frac{5\\sqrt{5}}{2} \\approx 5.59$$",
-          "Ex 2.2 — Parallelepiped volume via scalar triple product $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})$: $$\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 2(12+2) - (-1)(4+3) + 3(2-9) = 28 + 7 - 21 = 14\\text{ cubic units}$$",
-          "Ex 2.3 — Torque $\\vec{\\tau} = \\vec{r}\\times\\vec{F}$: $$\\vec{\\tau} = \\langle 1,2,1\\rangle\\times\\langle 2,1,-3\\rangle = (-6-1)\\mathbf{i} - (-3-2)\\mathbf{j} + (1-4)\\mathbf{k} = \\langle -7, 5, -3\\rangle\\ \\text{N}\\cdot\\text{m}$$ $$\\|\\vec{\\tau}\\| = \\sqrt{49+25+9} = \\sqrt{83} \\approx 9.11\\ \\text{N}\\cdot\\text{m}$$",
-          "Ex 2.4 — Coplanarity test: compute the scalar triple product of the three edge vectors from $A$: $$\\overrightarrow{AB}\\cdot(\\overrightarrow{AC}\\times\\overrightarrow{AD}) = -9 - 36 + 45 = 0 \\implies \\text{All 4 points are Coplanar!}$$",
-          "<strong>Geometry shortcut:</strong> Area of a triangle is simply HALF the length of the cross product $\\frac{1}{2}\\|\\vec{A}\\times\\vec{B}\\|$."
+          "Recall the work formula in 3D: $W = \\vec{F} \\cdot \\vec{D}$, which measures how much force pushes in the direction of motion.",
+          "Write out the component-by-component multiplication: $W = (4)(3) + (2)(-4) + (5)(6)$.",
+          "Evaluate each product separately: $(4)(3) = 12$, $(2)(-4) = -8$, and $(5)(6) = 30$.",
+          "Sum the results from left to right: $12 - 8 = 4$, then $4 + 30 = 34$.",
+          "Attach the physical unit: since force is in Newtons ($\\text{N}$) and displacement is in meters ($\\text{m}$), work is in Joules ($\\text{N}\\cdot\\text{m} = \\text{J}$).",
+          "Sanity check: the work is positive ($34\\text{ J}$), meaning the force overall helps push the object forward rather than opposing its motion."
         ],
-        "result": "$\\text{Area}_{\\triangle} = \\frac{5\\sqrt{5}}{2} \\mid \\text{Vol} = 14 \\mid \\vec{\\tau} = \\langle -7, 5, -3 \\rangle \\mid$ Coplanar ($\\det = 0$)",
-        "tip": "Check the $\\mathbf{j}$-component minus sign in EVERY $3\\times 3$ determinant: $\\mathbf{i}(+) - \\mathbf{j}(-) + \\mathbf{k}(+)$."
+        "result": "$W = 34\\text{ J}$",
+        "tip": "Work is a scalar (a single number with units of Joules), never a vector—so never leave angle brackets $\\langle \\rangle$ around the final answer.",
+        "reelIdx": 1
       },
       {
-        "title": "Example 3.1–3.5 — 3D Lines, Intersection & Distances (P95–P97)",
-        "problem": "All 5 line examples from Lec 7 Section 3.",
+        "title": "Example 2.1 — Area of a Parallelogram & Triangle via Cross Product",
+        "problem": "Find the area of the parallelogram and the triangle determined by the points $P_1(1,1,1)$, $P_2(2,3,4)$, and $P_3(4,1,5)$.",
         "steps": [
-          "<strong>Two ingredients make every 3D line:</strong> You only ever need (1) one starting point $P_0(x_0, y_0, z_0)$ and (2) one direction arrow $\\vec{V} = \\langle a, b, c\\rangle$. Then write $x=x_0+at,\\; y=y_0+bt,\\; z=z_0+ct$.",
-          "Ex 3.1 — Given $P_0(3,-2,4)$ and direction $\\vec{V}=\\langle 2,5,-3\\rangle$, write parametric and symmetric equations: $$x=3+2t,\\; y=-2+5t,\\; z=4-3t \\qquad \\Longleftrightarrow \\qquad \\frac{x-3}{2} = \\frac{y+2}{5} = \\frac{z-4}{-3}$$",
-          "Ex 3.2 — Substitute the line equations into the plane $2x+y+2z=12$, combine terms to get $7t+6=12 \\implies t=\\frac{6}{7}$, then plug back into the line: $$P\\!\\left(\\frac{13}{7},\\; \\frac{18}{7},\\; \\frac{20}{7}\\right)$$",
-          "Ex 3.3 — Point-to-line distance for $S(1,1,5)$: form $\\overrightarrow{P_0S}\\times\\vec{V} = \\langle 2,6,1\\rangle$ and divide magnitudes: $$d = \\frac{\\|\\overrightarrow{P_0S}\\times\\vec{V}\\|}{\\|\\vec{V}\\|} = \\frac{\\sqrt{4+36+1}}{\\sqrt{9}} = \\frac{\\sqrt{41}}{3} \\approx 2.134$$",
-          "Ex 3.4 — Line through $A(2,4,1)$ and $B(5,1,7)$: compute $\\vec{V} = B - A = \\langle 3,-3,6\\rangle$, then use point $A$: $$x = 2+3t,\\quad y = 4-3t,\\quad z = 1+6t$$",
-          "Ex 3.5 — Distance between parallel lines $L_1, L_2$: pick a point $P_1\\in L_1$ and $S\\in L_2$, compute $\\overrightarrow{P_1S}\\times\\vec{V} = \\langle -5,-2,1\\rangle$: $$d = \\frac{\\sqrt{25+4+1}}{\\sqrt{11}} = \\sqrt{\\frac{30}{11}} \\approx 1.651$$",
-          "<strong>Tip for parallel lines:</strong> Just pick ANY point on line 1 and measure its point-to-line distance to line 2!"
+          "Build two side vectors starting from the same corner $P_1$: $\\vec{A} = \\overrightarrow{P_1P_2} = \\langle 2-1, 3-1, 4-1 \\rangle = \\langle 1, 2, 3 \\rangle$ and $\\vec{B} = \\overrightarrow{P_1P_3} = \\langle 4-1, 1-1, 5-1 \\rangle = \\langle 3, 0, 4 \\rangle$.",
+          "Compute the cross product $\\vec{A} \\times \\vec{B} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 2 & 3 \\\\ 3 & 0 & 4 \\end{vmatrix}$.",
+          "Expand each cofactor carefully (remember the minus sign on $\\mathbf{j}$): $\\mathbf{i}(2\\cdot4 - 3\\cdot0) - \\mathbf{j}(1\\cdot4 - 3\\cdot3) + \\mathbf{k}(1\\cdot0 - 2\\cdot3) = 8\\mathbf{i} - (-5)\\mathbf{j} + (-6)\\mathbf{k} = \\langle 8, 5, -6 \\rangle$.",
+          "Quick perpendicularity check: $\\vec{A}\\cdot(\\vec{A}\\times\\vec{B}) = 8+10-18 = 0$ and $\\vec{B}\\cdot(\\vec{A}\\times\\vec{B}) = 24+0-24 = 0$ ✓.",
+          "Find the parallelogram area as the magnitude of the cross product: $\\text{Area}_{\\text{para}} = \\|\\vec{A} \\times \\vec{B}\\| = \\sqrt{8^2 + 5^2 + (-6)^2} = \\sqrt{64 + 25 + 36} = \\sqrt{125} = 5\\sqrt{5} \\approx 11.18$.",
+          "Divide by $2$ to get the triangle area: $\\text{Area}_{\\triangle} = \\frac{1}{2}\\|\u000bec{A}\\times\\vec{B}\\| = \\frac{5\\sqrt{5}}{2} \\approx 5.59$."
         ],
-        "result": "All 5 worked line results verified against P95–P97.",
-        "tip": "For parallel lines, simply pick ANY point on $L_1$ and compute its distance to $L_2$!"
+        "result": "$\\text{Area}_{\\text{para}} = 5\\sqrt{5} \\approx 11.18$, $\\quad \\text{Area}_{\\triangle} = \\frac{5\\sqrt{5}}{2} \\approx 5.59$",
+        "tip": "Both vectors MUST start at the same vertex ($P_1$). If you forget to divide by $2$, you get the parallelogram area instead of the triangle area.",
+        "reelIdx": 2
       },
       {
-        "title": "Example 4.1–4.5 — Planes, Angles, Distances & Intersection Line (P98–P100)",
-        "problem": "All 5 plane examples from Lec 7 Section 4.",
+        "title": "Example 2.2 — Volume of a Parallelepiped (Scalar Triple Product)",
+        "problem": "Find the volume of the parallelepiped defined by the vectors $\\vec{u} = \\langle 2, -1, 3 \\rangle$, $\\vec{v} = \\langle 1, 3, -1 \\rangle$, and $\\vec{w} = \\langle 3, 2, 4 \\rangle$.",
         "steps": [
-          "<strong>Two ingredients make every plane:</strong> (1) one point $P_0$ on the plane, and (2) one normal vector $\\vec{N} = \\langle A,B,C\\rangle$ sticking straight out at $90^\\circ$ from the plane.",
-          "Ex 4.1 — Plane through 3 points: form two vectors $\\langle 1,-1,3\\rangle$ and $\\langle -1,-3,2\\rangle$, take their cross product for normal $\\vec{N} = \\langle 7,-5,-4\\rangle$, then substitute one point to get $7x - 5y - 4z = 6$.",
-          "Ex 4.2 — Plane perpendicular to the intersection of two planes: $\\vec{N} = \\langle 2,1,-1\\rangle\\times\\langle 1,2,1\\rangle = \\langle 3,-3,3\\rangle \\sim \\langle 1,-1,1\\rangle \\implies x - y + z = 0$.",
-          "Ex 4.3 — Angle between planes uses $\\cos\\theta = \\frac{|\\vec{N}_1\\cdot\\vec{N}_2|}{\\|\\vec{N}_1\\|\\|\\vec{N}_2\\|} = \\frac{4}{3\\sqrt{2}} \\implies \\theta \\approx 19.47^\\circ$. Distance from $(1,1,1)$ to $2x-3y+7z=11$: $$d = \\frac{|2(1)-3(1)+7(1)-11|}{\\sqrt{4+9+49}} = \\frac{|-5|}{\\sqrt{62}} = \\frac{5}{\\sqrt{62}}$$",
-          "Ex 4.4 — Parallel planes (ensure matching $(A,B,C)$ coefficients first!): $$d = \\frac{|D_1 - D_2|}{\\sqrt{A^2+B^2+C^2}} = \\frac{|20 - 5|}{\\sqrt{2^2+2^2+1^2}} = \\frac{15}{3} = 5\\text{ units}$$",
-          "Ex 4.5 — Line of intersection of two planes: direction vector $\\vec{V} = \\langle 1,1,1\\rangle\\times\\langle 1,-2,3\\rangle = \\langle 5,-2,-3\\rangle$. Set $z=0$ to find a common point $\\left(\\frac{4}{3}, -\\frac{1}{3}, 0\\right)$: $$x = \\frac{4}{3}+5t,\\quad y = -\\frac{1}{3}-2t,\\quad z = -3t$$",
-          "<strong>Parallel planes trap:</strong> Before subtracting $|D_1 - D_2|$, make sure the numbers in front of $x, y, z$ are EXACTLY the same in both equations!"
+          "The volume equals the absolute value of the scalar triple product: $V = |\\vec{u} \\cdot (\\vec{v} \\times \\vec{w})|$.",
+          "Write the three vectors as the rows of a $3 \\times 3$ determinant: $\\begin{vmatrix} 2 & -1 & 3 \\\\ 1 & 3 & -1 \\\\ 3 & 2 & 4 \\end{vmatrix}$.",
+          "Expand along the first row (using signs $+, -, +$): $2[(3)(4) - (-1)(2)] - (-1)[(1)(4) - (-1)(3)] + 3[(1)(2) - (3)(3)]$.",
+          "Evaluate each $2 \\times 2$ bracket: $2(12 + 2) + 1(4 + 3) + 3(2 - 9) = 2(14) + 1(7) + 3(-7)$.",
+          "Multiply and sum: $28 + 7 - 21 = 14$.",
+          "Take the absolute value (volume is always nonnegative): $V = |14| = 14\\text{ cubic units}$."
         ],
-        "result": "All 5 plane results verified against P98–P100.",
-        "tip": "Remember for parallel planes: make the $(A, B, C)$ coefficients MATCH before using $\\frac{|D_1 - D_2|}{\\|\\vec{N}\\|}$!"
+        "result": "$V = 14\\text{ cubic units}$",
+        "tip": "Watch the double negative on the middle term: $-(-1)$ becomes $+1$. If the determinant comes out negative, simply take its absolute value for the volume.",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 2.3 — Torque Vector & Magnitude",
+        "problem": "Find the torque vector $\\vec{\\tau}$ and its magnitude when a force $\\vec{F} = 2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}\\text{ N}$ is applied at position vector $\\vec{r} = \\mathbf{i} + 2\\mathbf{j} + \\mathbf{k}\\text{ m}$.",
+        "steps": [
+          "Recall the torque formula: $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$. Order matters here because $\\vec{r} \\times \\vec{F} = -(\\vec{F} \\times \\vec{r})$!",
+          "Set up the determinant with $\\vec{r}$ in the second row and $\\vec{F}$ in the third row: $\\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 2 & 1 \\\\ 2 & 1 & -3 \\end{vmatrix}$.",
+          "Compute each component: $\\mathbf{i}[(2)(-3)-(1)(1)] - \\mathbf{j}[(1)(-3)-(1)(2)] + \\mathbf{k}[(1)(1)-(2)(2)]$.",
+          "Simplify carefully: $\\mathbf{i}(-6 - 1) - \\mathbf{j}(-3 - 2) + \\mathbf{k}(1 - 4) = -7\\mathbf{i} + 5\\mathbf{j} - 3\\mathbf{k}\\text{ N}\\cdot\\text{m}$.",
+          "Sanity check: $\\vec{r} \\cdot \\vec{\\tau} = -7 + 10 - 3 = 0$ and $\\vec{F} \\cdot \\vec{\\tau} = -14 + 5 + 9 = 0$ ✓.",
+          "Compute the magnitude: $\\|\\vec{\\tau}\\| = \\sqrt{(-7)^2 + 5^2 + (-3)^2} = \\sqrt{49 + 25 + 9} = \\sqrt{83} \\approx 9.11\\text{ N}\\cdot\\text{m}$."
+        ],
+        "result": "$\\vec{\\tau} = -7\\mathbf{i} + 5\\mathbf{j} - 3\\mathbf{k}\\text{ N}\\cdot\\text{m}, \\quad \\|\\vec{\\tau}\\| = \\sqrt{83} \\approx 9.11\\text{ N}\\cdot\\text{m}$",
+        "tip": "Think 'wrench first, push second': $\\vec{r}$ always goes on top of $\\vec{F}$ in the determinant for torque.",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 2.4 — Testing Coplanarity of Four Points",
+        "problem": "Determine whether the four points $A(1,0,1)$, $B(2,4,6)$, $C(3,-1,2)$, and $D(4,3,7)$ lie in the same plane (are coplanar).",
+        "steps": [
+          "Four points are coplanar if the volume of the parallelepiped formed by three edge vectors from a common point $A$ equals zero.",
+          "Form the three vectors starting at $A$: $\\overrightarrow{AB} = \\langle 1, 4, 5 \\rangle$, $\\overrightarrow{AC} = \\langle 2, -1, 1 \\rangle$, and $\\overrightarrow{AD} = \\langle 3, 3, 6 \\rangle$.",
+          "Compute the scalar triple product $\\overrightarrow{AB} \\cdot (\\overrightarrow{AC} \\times \\overrightarrow{AD}) = \\begin{vmatrix} 1 & 4 & 5 \\\\ 2 & -1 & 1 \\\\ 3 & 3 & 6 \\end{vmatrix}$.",
+          "Expand along row 1: $1[(-1)(6)-(1)(3)] - 4[(2)(6)-(1)(3)] + 5[(2)(3)-(-1)(3)]$.",
+          "Simplify each bracket: $1(-6 - 3) - 4(12 - 3) + 5(6 + 3) = 1(-9) - 4(9) + 5(9) = -9 - 36 + 45 = 0$.",
+          "Since the determinant is exactly $0$, the enclosed volume is zero—so the four points lie on the same flat plane."
+        ],
+        "result": "Yes, the four points are coplanar (scalar triple product $= 0$).",
+        "tip": "If you ever notice one vector is a linear combination of the others (here $\\overrightarrow{AD} = \\overrightarrow{AB} + \\overrightarrow{AC}$), that immediately confirms coplanarity!",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 3.1 — Parametric & Symmetric Equations of a 3D Line",
+        "problem": "Find the parametric and symmetric equations of the line passing through $P_0(3, -2, 4)$ and parallel to $\\vec{V} = 2\\mathbf{i} + 5\\mathbf{j} - 3\\mathbf{k}$.",
+        "steps": [
+          "Identify the starting point $(x_0, y_0, z_0) = (3, -2, 4)$ and direction vector $(a, b, c) = (2, 5, -3)$.",
+          "Substitute directly into the parametric equations $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$.",
+          "This gives $x = 3 + 2t$, $y = -2 + 5t$, and $z = 4 - 3t$ (for any real number $t$).",
+          "To get the symmetric equations, solve each equation for $t$: $t = \\frac{x-3}{2}$, $t = \\frac{y+2}{5}$, and $t = \\frac{z-4}{-3}$.",
+          "Set the three expressions for $t$ equal to each other: $\\frac{x-3}{2} = \\frac{y+2}{5} = \\frac{z-4}{-3}$.",
+          "Sanity check: plugging $t=0$ into the parametric form returns $(3,-2,4)$, and the symmetric denominators $(2,5,-3)$ match $\\vec{V}$ ✓."
+        ],
+        "result": "Parametric: $x = 3 + 2t,\\; y = -2 + 5t,\\; z = 4 - 3t$; Symmetric: $\\frac{x-3}{2} = \\frac{y+2}{5} = \\frac{z-4}{-3}$",
+        "tip": "Be careful with signs in the symmetric form: $y_0 = -2$ becomes $y - (-2) = y + 2$ in the numerator.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.2 — Intersection of a Line and a Plane",
+        "problem": "Find the point where the line $L: x = 1 + t,\\; y = 3t,\\; z = 2 + t$ intersects the plane $2x + y + 2z = 12$.",
+        "steps": [
+          "Substitute the line's parametric expressions for $x, y, z$ directly into the plane equation: $2(1 + t) + (3t) + 2(2 + t) = 12$.",
+          "Expand the parentheses: $2 + 2t + 3t + 4 + 2t = 12$.",
+          "Combine the $t$ terms and the constants: $(2 + 3 + 2)t + (2 + 4) = 12 \\implies 7t + 6 = 12$.",
+          "Solve for $t$: $7t = 6 \\implies t = \\frac{6}{7}$.",
+          "Plug $t = \\frac{6}{7}$ back into the line equations: $x = 1 + \\frac{6}{7} = \\frac{13}{7}$, $y = 3\\left(\\frac{6}{7}\\right) = \\frac{18}{7}$, $z = 2 + \\frac{6}{7} = \\frac{20}{7}$.",
+          "Sanity check in the plane equation: $2\\left(\\frac{13}{7}\\right) + \\frac{18}{7} + 2\\left(\\frac{20}{7}\\right) = \\frac{26 + 18 + 40}{7} = \\frac{84}{7} = 12$ ✓."
+        ],
+        "result": "$P\\left(\\frac{13}{7},\\; \\frac{18}{7},\\; \\frac{20}{7}\\right)$",
+        "tip": "Always plug your final point back into the plane equation—if you get the right-hand side ($12$), your answer is 100% correct.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.3 — Distance from a Point to a Line in 3D",
+        "problem": "Find the shortest distance from the point $S(1, 1, 5)$ to the line $L: x = 2t,\\; y = 2 - t,\\; z = 1 + 2t$.",
+        "steps": [
+          "Read a point on the line (at $t=0$): $P_0(0, 2, 1)$, and the line's direction vector: $\\vec{V} = \\langle 2, -1, 2 \\rangle$.",
+          "Form the connecting vector $\\overrightarrow{P_0S} = \\langle 1-0, 1-2, 5-1 \\rangle = \\langle 1, -1, 4 \\rangle$.",
+          "Compute the cross product $\\overrightarrow{P_0S} \\times \\vec{V} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & -1 & 4 \\\\ 2 & -1 & 2 \\end{vmatrix} = \\mathbf{i}(-2+4) - \\mathbf{j}(2-8) + \\mathbf{k}(-1+2) = \\langle 2, 6, 1 \\rangle$.",
+          "Compute both magnitudes: $\\|\\overrightarrow{P_0S} \\times \\vec{V}\\| = \\sqrt{2^2 + 6^2 + 1^2} = \\sqrt{41}$ and $\\|\\vec{V}\\| = \\sqrt{2^2 + (-1)^2 + 2^2} = \\sqrt{9} = 3$.",
+          "Apply the point-to-line distance formula: $d = \\frac{\\|\\overrightarrow{P_0S} \\times \\vec{V}\\|}{\\|\\vec{V}\\|} = \\frac{\\sqrt{41}}{3} \\approx 2.134$.",
+          "Sanity check: $\\sqrt{41}$ is slightly larger than $6$, so $6.4/3 \\approx 2.13$, which is positive and sensible."
+        ],
+        "result": "$d = \\frac{\\sqrt{41}}{3} \\approx 2.134$",
+        "tip": "Think geometrically: the cross product magnitude is the area of the parallelogram (base $\\times$ height). Dividing by the base $\\|\\vec{V}\\|$ leaves the perpendicular height $d$.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.4 — Line Through Two Given Points",
+        "problem": "Find the parametric equations of the line passing through the points $A(2, 4, 1)$ and $B(5, 1, 7)$.",
+        "steps": [
+          "Compute the direction vector from $A$ to $B$: $\\vec{V} = \\overrightarrow{AB} = \\langle 5-2,\\; 1-4,\\; 7-1 \\rangle = \\langle 3, -3, 6 \\rangle$.",
+          "Choose $A(2, 4, 1)$ as the starting point (using $B$ also produces the same line).",
+          "Substitute into $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$: $x = 2 + 3t$, $y = 4 - 3t$, $z = 1 + 6t$.",
+          "Sanity check at $t = 0$: $(2, 4, 1) = A$ ✓.",
+          "Sanity check at $t = 1$: $(2+3, 4-3, 1+6) = (5, 1, 7) = B$ ✓."
+        ],
+        "result": "$x = 2 + 3t,\\quad y = 4 - 3t,\\quad z = 1 + 6t$",
+        "tip": "Testing $t = 0$ and $t = 1$ in your head takes two seconds and guarantees both given points lie on your line.",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 3.5 — Distance Between Two Parallel Lines",
+        "problem": "Find the distance between the parallel lines $L_1: x = 1 + t,\\; y = 2 - t,\\; z = 3t$ and $L_2: x = 2 + t,\\; y = -t,\\; z = 1 + 3t$.",
+        "steps": [
+          "Notice both lines share the same direction vector $\\vec{V} = \\langle 1, -1, 3 \\rangle$, confirming they are parallel.",
+          "Pick a point on each line (using $t = 0$): $P_1(1, 2, 0) \\in L_1$ and $S(2, 0, 1) \\in L_2$.",
+          "Form the connecting vector $\\overrightarrow{P_1S} = \\langle 2-1, 0-2, 1-0 \\rangle = \\langle 1, -2, 1 \\rangle$.",
+          "Compute the cross product $\\overrightarrow{P_1S} \\times \\vec{V} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & -2 & 1 \\\\ 1 & -1 & 3 \\end{vmatrix} = \\mathbf{i}(-6+1) - \\mathbf{j}(3-1) + \\mathbf{k}(-1+2) = \\langle -5, -2, 1 \\rangle$.",
+          "Find both magnitudes: $\\|\\overrightarrow{P_1S} \\times \\vec{V}\\| = \\sqrt{25 + 4 + 1} = \\sqrt{30}$ and $\\|\\vec{V}\\| = \\sqrt{1 + 1 + 9} = \\sqrt{11}$.",
+          "Divide to get the perpendicular distance: $d = \\frac{\\sqrt{30}}{\\sqrt{11}} = \\sqrt{\\frac{30}{11}} \\approx 1.651$."
+        ],
+        "result": "$d = \\sqrt{\\frac{30}{11}} \\approx 1.651$",
+        "tip": "The distance between two parallel lines is simply the distance from ANY point on one line to the other line—use the exact same point-to-line formula!",
+        "reelIdx": 3
+      },
+      {
+        "title": "Example 4.1 — Plane Through Three Non-Collinear Points",
+        "problem": "Find the equation of the plane passing through the points $P_1(1, 1, -1)$, $P_2(2, 0, 2)$, and $P_3(0, -2, 1)$.",
+        "steps": [
+          "Form two vectors lying inside the plane starting from $P_1$: $\\vec{A} = \\overrightarrow{P_1P_2} = \\langle 1, -1, 3 \\rangle$ and $\\vec{B} = \\overrightarrow{P_1P_3} = \\langle -1, -3, 2 \\rangle$.",
+          "Find a normal vector perpendicular to the plane using the cross product: $\\vec{N} = \\vec{A} \\times \\vec{B} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & -1 & 3 \\\\ -1 & -3 & 2 \\end{vmatrix}$.",
+          "Expand carefully: $\\mathbf{i}(-2 + 9) - \\mathbf{j}(2 + 3) + \\mathbf{k}(-3 - 1) = \\langle 7, -5, -4 \\rangle$.",
+          "Use the point-normal plane formula with $P_1(1, 1, -1)$: $7(x - 1) - 5(y - 1) - 4(z + 1) = 0$.",
+          "Expand and simplify: $7x - 7 - 5y + 5 - 4z - 4 = 0 \\implies 7x - 5y - 4z = 6$.",
+          "Sanity check all three points: $P_1$: $7-5+4=6$ ✓; $P_2$: $14-0-8=6$ ✓; $P_3$: $0+10-4=6$ ✓."
+        ],
+        "result": "$7x - 5y - 4z = 6$",
+        "tip": "Checking all three given points in the final equation takes ten seconds and catches any sign slip immediately.",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.2 — Plane Perpendicular to a Line of Intersection",
+        "problem": "Find the equation of the plane passing through $P(2, 1, -1)$ that is perpendicular to the line of intersection of the planes $2x + y - z = 3$ and $x + 2y + z = 2$.",
+        "steps": [
+          "Read the normal vectors of the two given planes: $\\vec{N}_1 = \\langle 2, 1, -1 \\rangle$ and $\\vec{N}_2 = \\langle 1, 2, 1 \\rangle$.",
+          "The direction vector of their intersection line is $\\vec{N}_1 \\times \\vec{N}_2$. Since our target plane is perpendicular to that line, this vector IS our plane's normal $\\vec{N}$!",
+          "Compute the cross product: $\\vec{N} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2 & 1 & -1 \\\\ 1 & 2 & 1 \\end{vmatrix} = \\mathbf{i}(1+2) - \\mathbf{j}(2+1) + \\mathbf{k}(4-1) = \\langle 3, -3, 3 \\rangle$.",
+          "Simplify the normal vector by dividing by $3$ (keeps the exact same direction): $\\vec{N} = \\langle 1, -1, 1 \\rangle$.",
+          "Write the plane equation through $P(2, 1, -1)$: $1(x - 2) - 1(y - 1) + 1(z + 1) = 0$.",
+          "Simplify: $x - y + z - 2 + 1 + 1 = 0 \\implies x - y + z = 0$."
+        ],
+        "result": "$x - y + z = 0$",
+        "tip": "Notice how dividing $\\langle 3, -3, 3 \\rangle$ by $3$ makes the algebra super clean without changing the plane.",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.3 — Angle Between Planes & Point-to-Plane Distance",
+        "problem": "(1) Find the acute angle between the planes $x + y + z = 5$ and $x + 2y + z = 7$. (2) Find the distance from the point $P(1, 1, 1)$ to the plane $2x - 3y + 7z = 11$.",
+        "steps": [
+          "Part (1): Extract the normal vectors $\\vec{N}_1 = \\langle 1, 1, 1 \\rangle$ and $\\vec{N}_2 = \\langle 1, 2, 1 \\rangle$.",
+          "Compute the dot product and magnitudes: $\\vec{N}_1 \\cdot \\vec{N}_2 = 1 + 2 + 1 = 4$, $\\|\\vec{N}_1\\| = \\sqrt{3}$, and $\\|\\vec{N}_2\\| = \\sqrt{6}$.",
+          "Find the cosine of the acute angle: $\\cos\\theta = \\frac{|4|}{\\sqrt{3}\\sqrt{6}} = \\frac{4}{\\sqrt{18}} = \\frac{4}{3\\sqrt{2}} \\approx 0.9428 \\implies \\theta \\approx 19.47^\\circ$.",
+          "Part (2): Rewrite the plane in the form $2x - 3y + 7z - 11 = 0$, so $A=2, B=-3, C=7, D=-11$.",
+          "Apply the point-to-plane formula at $P(1, 1, 1)$: $d = \\frac{|2(1) - 3(1) + 7(1) - 11|}{\\sqrt{2^2 + (-3)^2 + 7^2}} = \\frac{|2 - 3 + 7 - 11|}{\\sqrt{4 + 9 + 49}} = \\frac{|-5|}{\\sqrt{62}} = \\frac{5}{\\sqrt{62}} \\approx 0.635$."
+        ],
+        "result": "(1) $\\theta \\approx 19.47^\\circ$; $\\quad$ (2) $d = \\frac{5}{\\sqrt{62}} \\approx 0.635$",
+        "tip": "Don't forget to move the constant ($11$) to the left side before taking the absolute value in the point-to-plane distance formula!",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.4 — Distance Between Two Parallel Planes",
+        "problem": "Find the distance between the parallel planes $2x - 2y + z = 5$ and $2x - 2y + z = 20$.",
+        "steps": [
+          "Confirm both planes share the exact same coefficients $(A, B, C) = (2, -2, 1)$ so they are parallel.",
+          "Write the constants as $d_1 = 5$ and $d_2 = 20$.",
+          "Compute the length of the shared normal vector: $\\sqrt{A^2 + B^2 + C^2} = \\sqrt{2^2 + (-2)^2 + 1^2} = \\sqrt{4 + 4 + 1} = \\sqrt{9} = 3$.",
+          "Apply the parallel-planes distance formula: $d = \\frac{|d_2 - d_1|}{\\sqrt{A^2 + B^2 + C^2}} = \\frac{|20 - 5|}{3} = \\frac{15}{3} = 5$.",
+          "Sanity check: pick any point on the first plane such as $(0, 0, 5)$ and plug it into the point-to-plane distance to the second plane: $\\frac{|0 - 0 + 5 - 20|}{3} = 5$ ✓."
+        ],
+        "result": "$d = 5$",
+        "tip": "Before subtracting $|d_2 - d_1|$, make sure the $x, y, z$ coefficients of both plane equations are scaled to match identically!",
+        "reelIdx": 4
+      },
+      {
+        "title": "Example 4.5 — Line of Intersection of Two Planes",
+        "problem": "Find the parametric equations of the line of intersection of the planes $x + y + z = 1$ and $x - 2y + 3z = 2$.",
+        "steps": [
+          "Read the two normal vectors: $\\vec{N}_1 = \\langle 1, 1, 1 \\rangle$ and $\\vec{N}_2 = \\langle 1, -2, 3 \\rangle$.",
+          "Compute the direction vector of the intersection line using their cross product: $\\vec{V} = \\vec{N}_1 \\times \\vec{N}_2 = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 1 & 1 \\\\ 1 & -2 & 3 \\end{vmatrix} = \\mathbf{i}(3+2) - \\mathbf{j}(3-1) + \\mathbf{k}(-2-1) = \\langle 5, -2, -3 \\rangle$.",
+          "Find one point on both planes by setting $z = 0$: the system becomes $x + y = 1$ and $x - 2y = 2$.",
+          "Subtract the second equation from the first: $(x+y) - (x-2y) = 1 - 2 \\implies 3y = -1 \\implies y = -\\frac{1}{3}$.",
+          "Plug $y = -\\frac{1}{3}$ into $x + y = 1$: $x = 1 + \\frac{1}{3} = \\frac{4}{3}$. So a point on the line is $P_0\\left(\\frac{4}{3}, -\\frac{1}{3}, 0\\right)$.",
+          "Write the parametric equations: $x = \\frac{4}{3} + 5t,\\; y = -\\frac{1}{3} - 2t,\\; z = -3t$."
+        ],
+        "result": "$x = \\frac{4}{3} + 5t,\\quad y = -\\frac{1}{3} - 2t,\\quad z = -3t$",
+        "tip": "Sanity check: plug the parametric formulas into both planes—the $t$ terms vanish ($5 - 2 - 3 = 0$ and $5 + 4 - 9 = 0$), proving the entire line lies in both planes!",
+        "reelIdx": 4
       }
     ],
     "practice": [
@@ -1716,7 +2039,8 @@
           "<strong>#1 Exam Trap:</strong> ALWAYS divide $\\vec{v}$ by its length $\\|\\vec{v}\\|$ to make it a unit vector (length = 1) before taking the dot product!"
         ],
         "result": "$$D_{\\hat{u}} f(1, 0, 0) = \\frac{2}{3}$$",
-        "tip": "Forgetting to divide $\\vec{v}$ by $\\|\\vec{v}\\| = 3$ is the #1 mistake on directional derivative exam questions!"
+        "tip": "Forgetting to divide $\\vec{v}$ by $\\|\\vec{v}\\| = 3$ is the #1 mistake on directional derivative exam questions!",
+        "reelIdx": 0
       },
       {
         "title": "Example 1.2 — Max Rate of Change (Hyperbolic) (P105)",
@@ -1731,21 +2055,38 @@
           "<strong>Algebra identity:</strong> Remember $\\sinh^2(u) + 1 = \\cosh^2(u)$ — it turns messy square roots into clean single terms."
         ],
         "result": "$$\\|\\nabla f(1,1)\\| = \\sqrt{2}\\cosh(1) \\approx 2.182, \\qquad \\hat{u}_{\\max} = \\frac{\\nabla f(1,1)}{\\sqrt{2}\\cosh(1)}$$",
-        "tip": "Use the hyperbolic identity $\\sinh^2(u) + 1 = \\cosh^2(u)$ to simplify cleanly!"
+        "tip": "Use the hyperbolic identity $\\sinh^2(u) + 1 = \\cosh^2(u)$ to simplify cleanly!",
+        "reelIdx": 1
       },
       {
-        "title": "Example 2.1 & 2.2 — Tangent Planes & Normal Lines (P107)",
-        "problem": "Ex 2.1: $x^3+2y^2+z^3+3xyz=7$ at $(1,1,1)$. Ex 2.2: Explicit surface at $(0,0)$.",
+        "title": "Example 2.1 — Tangent Plane & Normal Line (Implicit Surface)",
+        "problem": "Find the equations of the tangent plane and normal line to the surface $x^3 + 2y^2 + z^3 + 3xyz = 7$ at the point $P_0(1, 1, 1)$.",
         "steps": [
-          "<strong>Why gradient gives the tangent plane:</strong> For any surface $F(x,y,z) = C$, the gradient $\\nabla F(P_0)$ sticks straight out perpendicular to the surface — so it IS the normal vector $\\vec{N}$ of the tangent plane!",
-          "Write the implicit surface as $F(x,y,z) = x^3 + 2y^2 + z^3 + 3xyz - 7 = 0$ and compute partials: $$F_x = 3x^2+3yz, \\qquad F_y = 4y+3xz, \\qquad F_z = 3z^2+3xy$$",
-          "Evaluate the normal vector $\\vec{N} = \\nabla F(1,1,1)$: $$F_x(1,1,1)=6, \\quad F_y(1,1,1)=7, \\quad F_z(1,1,1)=6 \\implies \\vec{N} = \\langle 6, 7, 6\\rangle$$",
-          "Write the tangent plane equation and simplify: $$6(x-1) + 7(y-1) + 6(z-1) = 0 \\implies 6x + 7y + 6z = 19$$",
-          "Write the normal line in both symmetric and parametric forms: $$\\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6} \\qquad (x=1+6t,\\; y=1+7t,\\; z=1+6t)$$",
-          "<strong>Instant check:</strong> Plug $P_0(1,1,1)$ back into $6x+7y+6z=19$: $6+7+6=19$, so the point sits right on your plane!"
+          "Move the constant to write the surface as a level surface $F(x, y, z) = x^3 + 2y^2 + z^3 + 3xyz - 7 = 0$.",
+          "Check that $P_0(1, 1, 1)$ lies on the surface: $1 + 2 + 1 + 3 - 7 = 0$ ✓.",
+          "Compute the three partial derivatives (holding the other two variables constant): $F_x = 3x^2 + 3yz$, $F_y = 4y + 3xz$, and $F_z = 3z^2 + 3xy$.",
+          "Evaluate the gradient normal vector at $P_0(1, 1, 1)$: $F_x = 3 + 3 = 6$, $F_y = 4 + 3 = 7$, $F_z = 3 + 3 = 6 \\implies \\vec{N} = \\nabla F(1,1,1) = \\langle 6, 7, 6 \\rangle$.",
+          "Write the tangent plane equation: $6(x - 1) + 7(y - 1) + 6(z - 1) = 0 \\implies 6x + 7y + 6z = 19$.",
+          "Write the normal line using the same point and normal vector: $\\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6}$."
         ],
-        "result": "$$6x + 7y + 6z = 19, \\qquad \\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6}$$",
-        "tip": "Verify $P_0(1,1,1)$ sits ON your plane: $6+7+6 = 19$ ✓."
+        "result": "Tangent plane: $6x + 7y + 6z = 19$; Normal line: $\\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6}$",
+        "tip": "The gradient $\\nabla F(P_0)$ plays double duty: it gives the coefficients of the tangent plane AND the denominators of the normal line!",
+        "reelIdx": 2
+      },
+      {
+        "title": "Example 2.2 — Tangent Plane to an Explicit Surface $z = f(x, y)$",
+        "problem": "Find the equation of the tangent plane to the surface $z = x\\sec(y) + y\\sinh(x)$ at the point $P_0(0, 0, 0)$.",
+        "steps": [
+          "Identify the function $f(x, y) = x\\sec(y) + y\\sinh(x)$ and verify the point: $f(0, 0) = 0\\cdot 1 + 0\\cdot 0 = 0$ ✓.",
+          "Compute the partial derivative with respect to $x$ (treating $y$ as constant): $f_x = \\sec(y) + y\\cosh(x)$.",
+          "Compute the partial derivative with respect to $y$ (treating $x$ as constant): $f_y = x\\sec(y)\\tan(y) + \\sinh(x)$.",
+          "Evaluate both derivatives at $(0, 0)$ (remember $\\sec 0 = 1$, $\\tan 0 = 0$, $\\sinh 0 = 0$, $\\cosh 0 = 1$): $f_x(0, 0) = 1 + 0 = 1$ and $f_y(0, 0) = 0 + 0 = 0$.",
+          "Substitute into the explicit tangent plane formula $z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$.",
+          "This simplifies cleanly to $z - 0 = 1(x - 0) + 0(y - 0) \\implies z = x$ (or $x - z = 0$)."
+        ],
+        "result": "$z = x$ (equivalently $x - z = 0$)",
+        "tip": "At $(0,0,0)$ the surface tilts at a $45^\\circ$ slope in the $x$-direction ($f_x=1$) and is completely flat in the $y$-direction ($f_y=0$).",
+        "reelIdx": 2
       },
       {
         "title": "Example 3.1 — Circular Helix Kinematics (P109)",
@@ -1759,7 +2100,8 @@
           "<strong>Speed vs. Velocity:</strong> Velocity $\\vec{v}(t)$ is a vector (arrow); speed $\\|\\vec{v}(t)\\|$ is just its length (a positive number)."
         ],
         "result": "$$v = 2\\sqrt{13}\\,\\text{m/s}, \\qquad \\mathbf{T}\\!\\left(\\frac{\\pi}{4}\\right) = \\left\\langle -\\frac{3}{\\sqrt{13}},\\, 0,\\, \\frac{2}{\\sqrt{13}} \\right\\rangle$$",
-        "tip": "Check $\\|\\vec{T}(\\frac{\\pi}{4})\\| = \\sqrt{\\frac{9}{13} + \\frac{4}{13}} = 1$ ✓."
+        "tip": "Check $\\|\\vec{T}(\\frac{\\pi}{4})\\| = \\sqrt{\\frac{9}{13} + \\frac{4}{13}} = 1$ ✓.",
+        "reelIdx": 3
       },
       {
         "title": "Example 3.2 — Space Probe Trajectory (P110)",
@@ -1773,7 +2115,8 @@
           "<strong>Quick check at $t=0$:</strong> Plug $t=0$ into every component using $\\sinh(0)=0$ and $\\cosh(0)=1$."
         ],
         "result": "$\\vec{v}(0) = \\langle 2,0,1\\rangle \\mid \\|\\vec{v}(0)\\| = \\sqrt{5} \\approx 2.236 \\mid \\vec{a}(0) = \\langle 0,4,0\\rangle$",
-        "tip": "Notice $a(t)$ in the $\\mathbf{k}$-component uses the chain rule on $(1+t^2)^{-1} \\Rightarrow -\\frac{2t}{(1+t^2)^2}$."
+        "tip": "Notice $a(t)$ in the $\\mathbf{k}$-component uses the chain rule on $(1+t^2)^{-1} \\Rightarrow -\\frac{2t}{(1+t^2)^2}$.",
+        "reelIdx": 4
       }
     ],
     "practice": [
@@ -2568,16 +2911,16 @@
               <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-yellow-300">${ui.exLabel} ${i + 1}</span>
               <h4 class="mt-0.5 text-sm font-semibold text-white sm:text-[15px]">${ex.title}</h4>
             </div>
-            ${l.id !== 'extra' ? `<button type="button" data-open-reel-idx="${i}" class="open-ex-reel-btn shrink-0 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
-              state.reelConfidence[l.id + ':' + i] === 'got'
+            ${l.id !== 'extra' ? (() => { const rIdx = (ex.reelIdx !== undefined ? ex.reelIdx : i); const conf = state.reelConfidence[l.id + ':' + rIdx]; return `<button type="button" data-open-reel-idx="${rIdx}" class="open-ex-reel-btn shrink-0 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
+              conf === 'got'
                 ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
-                : state.reelConfidence[l.id + ':' + i] === 'review'
+                : conf === 'review'
                   ? 'border-yellow-400/40 bg-yellow-500/15 text-yellow-200 hover:bg-yellow-500/25'
                   : 'border-purple-400/35 bg-purple-500/15 text-purple-200 hover:bg-purple-500/30'
             }">
-              <span>${state.reelConfidence[l.id + ':' + i] === 'got' ? '✓' : state.reelConfidence[l.id + ':' + i] === 'review' ? '↻' : '▶'}</span>
-              <span>${state.reelConfidence[l.id + ':' + i] === 'got' ? ui.gotIt : state.reelConfidence[l.id + ':' + i] === 'review' ? ui.review : ui.reel}</span>
-            </button>` : ''}
+              <span>${conf === 'got' ? '✓' : conf === 'review' ? '↻' : '▶'}</span>
+              <span>${conf === 'got' ? ui.gotIt : conf === 'review' ? ui.review : ui.reel}</span>
+            </button>`; })() : ''}
           </div>
           <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">${ex.problem}</p>
           <div class="space-y-1.5">
@@ -4106,82 +4449,156 @@
     ],
     "examples": [
       {
-        "title": "مثال 1.1 و 1.2 — تعويض الدوال متعددة المتغيرات (P36–P37)",
-        "problem": "مثال 1.1: احسب قيمة $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ عند $(\\frac{\\pi}{2},1)$ وعند $(1,e-1)$. مثال 1.2: احسب $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ عند $(1,\\frac{\\pi}{2},1)$.",
+        "title": "مثال 1.1 — تعويض دالة بمتغيرين (P36)",
+        "problem": "احسب قيمة $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ عند (a) $(\\frac{\\pi}{2}, 1)$ و (b) $(1, e-1)$.",
         "steps": [
-          "<strong>طريقة التعويض البسيطة:</strong> عوّض كل حرف ($x, y, z$) برقمه خطوةً بخطوة قبل تبسيط أي دالة مثلثية أو لوغاريتم.",
-          "مثال 1.1(a) — نعوّض $(x,y)=(\\frac{\\pi}{2},1)$ مباشرة: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\right) + \\ln\\!\\left(\\frac{\\pi}{2}+1\\right)$$",
-          "نبسّط باستخدام $\\cos(\\frac{\\pi}{2})=0$ وتوحيد المقامات $\\frac{\\pi}{2}+1=\\frac{\\pi+2}{2}$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
-          "مثال 1.1(b) — نعوّض $(x,y)=(1,e-1)$: $$f(1,e-1) = (1)^2(e-1) + \\cos(e-1) + \\ln(1+e-1) = (e-1) + \\cos(e-1) + \\ln(e)$$",
-          "بما أن $\\ln(e)=1$، يختصر $+1$ مع $-1$: $$f(1,e-1) = e + \\cos(e-1)$$",
-          "مثال 1.2 — نعوّض $(1,\\frac{\\pi}{2},1)$: $$w = (1)^2\\!\\left(\\frac{\\pi}{2}\\right)(1) + e^{2}\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1} = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
-          "<strong>قيم أساسية:</strong> $\\cos(\\frac{\\pi}{2})=0$، $\\sin(\\frac{\\pi}{2})=1$، و $\\ln(e)=1$."
+          "عوّض كل حرف بقيمته المعطاة أولاً قبل تبسيط أي دالة مثلثية أو لوغاريتم.",
+          "الفرع (a) عند $(\\frac{\\pi}{2},1)$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\right) + \\ln\\!\\left(\\frac{\\pi}{2}+1\\right)$$",
+          "نبسّط باستخدام $\\cos(\\frac{\\pi}{2})=0$ وتوحيد المقامات: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
+          "الفرع (b) عند $(1,e-1)$: $$f(1,e-1) = (e-1) + \\cos(e-1) + \\ln(e)$$",
+          "بما أن $\\ln(e)=1$، يختصر $+1$ مع $-1$: $$f(1,e-1) = e + \\cos(e-1)$$"
         ],
-        "result": "$$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\quad f(1, e-1) = e + \\cos(e-1), \\quad w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
-        "tip": "عوّض جميع الإحداثيات أولاً قبل تبسيط الدوال المثلثية أو اللوغاريتمية."
+        "result": "$$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\qquad f(1,e-1) = e + \\cos(e-1)$$",
+        "tip": "تذكّر القيم الأساسية: $\\cos(\\frac{\\pi}{2})=0$، $\\sin(\\frac{\\pi}{2})=1$، و $\\ln(e)=1$.",
+        "reelIdx": 0
       },
       {
-        "title": "مثال 2.1 و 2.2 — المشتقات الجزئية من الرتبة الأولى (P38)",
-        "problem": "مثال 2.1: $f = x^3y^2 + 4x^2y - 7y^3 + 5x$. مثال 2.2: $f = e^{2x}\\sin(3x+2y)$.",
+        "title": "مثال 1.2 — تعويض دالة بثلاثة متغيرات (P37)",
+        "problem": "احسب $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ عند $(1, \\frac{\\pi}{2}, 1)$.",
         "steps": [
-          "<strong>القاعدة الذهبية للمشتقات الجزئية:</strong> عند الاشتقاق بالنسبة لـ $x$، اعتبر كل $y$ كأنه رقم عادي مثل $5$! والعكس عند الاشتقاق بالنسبة لـ $y$.",
-          "مثال 2.1 — نجد $f_x$ باعتبار $y$ ثابتاً (لذا مشتقة $-7y^3$ صفر): $$f_x = 3x^2y^2 + 8xy + 5$$",
-          "مثال 2.1 — نجد $f_y$ باعتبار $x$ ثابتاً (لذا مشتقة $5x$ صفر): $$f_y = 2x^3y + 4x^2 - 21y^2$$",
-          "مثال 2.2 — نجد $f_x$ بقاعدة الضرب لأن $x$ موجود في العاملين: $$f_x = (2e^{2x})\\sin(3x+2y) + e^{2x}\\big(3\\cos(3x+2y)\\big) = e^{2x}\\big[2\\sin(3x+2y)+3\\cos(3x+2y)\\big]$$",
-          "مثال 2.2 — نجد $f_y$ باعتبار $e^{2x}$ ثابتاً: $$f_y = 2e^{2x}\\cos(3x+2y)$$",
-          "<strong>انتبه لقاعدة الضرب:</strong> إذا ظهر المتغير الذي تشتق بالنسبة له في عاملَين مضروبَين ببعض، فلازم تستخدم $(uv)' = u'v + uv'$."
+          "نحدد القيم: $x=1$، $y=\\frac{\\pi}{2}$، $z=1$.",
+          "نعوّض في كل حد: $$w = (1)^2\\left(\\frac{\\pi}{2}\\right)(1) + e^2\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1}$$",
+          "نبسّط باستخدام $\\sin(\\frac{\\pi}{2})=1$: $$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$"
         ],
-        "result": "$f_x = 3x^2y^2+8xy+5,\\; f_y = 2x^3y+4x^2-21y^2 \\mid f_x = e^{2x}(2\\sin(3x+2y)+3\\cos(3x+2y)),\\; f_y = 2e^{2x}\\cos(3x+2y)$",
-        "tip": "انتبه لتطبيق قاعدة الضرب كلما ظهر المتغير $x$ في عاملَي الجداء."
+        "result": "$$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
+        "tip": "عوّض داخل الجذر والدالة المثلثية أولاً ثم بسّط.",
+        "reelIdx": 0
       },
       {
-        "title": "مثال 2.3 و 2.4 — نظرية كليرو ومعادلة لابلاس (P39–P40)",
-        "problem": "مثال 2.3: تحقّق من $f_{xy} = f_{yx}$ للدالة $f = x^3y^2 + e^{2x}\\sin(y)$. مثال 2.4: أثبت أن $u = e^x\\cos(y)$ تحقق $u_{xx} + u_{yy} = 0$.",
+        "title": "مثال 2.1 — المشتقات الجزئية الأولى لكثيرة حدود (P38)",
+        "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = x^3y^2 + 4x^2y - 7y^3 + 5x$.",
         "steps": [
-          "<strong>المعنى البسيط:</strong> نظرية كليرو تقول إن الاشتقاق بـ $x$ ثم $y$ يساوي $y$ ثم $x$. ومعادلة لابلاس تفحص هل $u_{xx}+u_{yy}=0$.",
-          "مثال 2.3 — المشتقات الأولى: $$f_x = 3x^2y^2 + 2e^{2x}\\sin y, \\qquad f_y = 2x^3y + e^{2x}\\cos y$$",
-          "مثال 2.3 — المشتقات الثانية النقية: $$f_{xx} = 6xy^2 + 4e^{2x}\\sin y, \\qquad f_{yy} = 2x^3 - e^{2x}\\sin y$$",
-          "مثال 2.3 — المشتقات المختلطة (فحص كليرو): $$f_{xy} = 6x^2y + 2e^{2x}\\cos y = f_{yx}\\;\\checkmark$$",
-          "مثال 2.4 — المشتقة الثانية بالنسبة لـ $x$: $$u_x = e^x\\cos y \\implies u_{xx} = e^x\\cos y$$",
-          "مثال 2.4 — المشتقة الثانية بالنسبة لـ $y$: $$u_y = -e^x\\sin y \\implies u_{yy} = -e^x\\cos y$$",
-          "مثال 2.4 — جمعهما للتحقق من لابلاس: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$",
-          "<strong>كاشف الأخطاء:</strong> إذا لم يتساويا ($f_{xy} \\neq f_{yx}$) لدالة ملساء، فتوقف وراجع حساباتك فوراً!"
+          "القاعدة الذهبية: عند حساب $f_x$ اعتبر $y$ ثابتاً، وعند حساب $f_y$ اعتبر $x$ ثابتاً.",
+          "حساب $f_x$ (مشتقة $-7y^3$ تساوي صفراً): $$f_x = 3x^2y^2 + 8xy + 5$$",
+          "حساب $f_y$ (مشتقة $5x$ تساوي صفراً): $$f_y = 2x^3y + 4x^2 - 21y^2$$"
         ],
-        "result": "$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos(y) \\mid u_{xx} + u_{yy} = 0$",
-        "tip": "إذا حصلت على $f_{xy} \\neq f_{yx}$ لدالة ملساء، راجع الجبر فوراً!"
+        "result": "$$f_x = 3x^2y^2 + 8xy + 5, \\qquad f_y = 2x^3y + 4x^2 - 21y^2$$",
+        "tip": "أي حد لا يحتوي على المتغير الذي تشتق بالنسبة له تصبح مشتقته صفراً فوراً.",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 3.1 و 3.2 و 3.3 — قاعدة السلسلة متعددة المتغيرات (P41–P43)",
-        "problem": "مثال 3.1: $z = x^2y + 3xy^4$، $x = \\sin(2t)$، $y = \\cos(t)$، أوجد $\\frac{dz}{dt}$ عند $t=0$. مثال 3.2: $z = e^x\\cos y$، $x = u^2-v^2$، $y = 2uv$. مثال 3.3: $z = f(x,y)$، $x = r\\cos\\theta$، $y = r\\sin\\theta$.",
+        "title": "مثال 2.2 — المشتقات الجزئية مع قاعدة الضرب (P38)",
+        "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = e^{2x}\\sin(3x + 2y)$.",
         "steps": [
-          "<strong>تخيّل قاعدة السلسلة كخريطة طرق:</strong> للوصول من $z$ إلى $t$ هناك طريقان (عبر $x$ وعبر $y$). نضرب على طول كل طريق ثم نجمع الطريقين!",
-          "مثال 3.1 — حساب مشتقات $z$: $$z_x = 2xy + 3y^4, \\qquad z_y = x^2 + 12xy^3$$",
-          "مثال 3.1 — اشتقاق $x(t)$ و $y(t)$: $$\\frac{dx}{dt} = 2\\cos(2t), \\qquad \\frac{dy}{dt} = -\\sin(t)$$",
-          "مثال 3.1 — التعويض عند $t=0$: $x=0$، $y=1$، $\\frac{dx}{dt}=2$، $\\frac{dy}{dt}=0$، $z_x=3$، $z_y=0$.",
-          "مثال 3.1 — تطبيق قاعدة السلسلة: $$\\frac{dz}{dt} = (3)(2) + (0)(0) = 6$$",
-          "مثال 3.2 — حساب المشتقات الجزئية: $z_x=e^x\\cos y$، $z_y=-e^x\\sin y$، $x_u=2u$، $x_v=-2v$، $y_u=2v$، $y_v=2u$.",
-          "مثال 3.2 — الجمع على مساري الشجرة: $$z_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = -2e^x(v\\cos y + u\\sin y)$$",
-          "مثال 3.3 — في القطبي: $\\frac{\\partial x}{\\partial\\theta}=-r\\sin\\theta$ و $\\frac{\\partial y}{\\partial\\theta}=r\\cos\\theta$، إذن: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta) = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
-          "<strong>نصيحة حسابية:</strong> عوّض قيمة $t=0$ مبكراً لتحويل الدوال إلى أرقام صغيرة سهلة الضرب."
+          "لحساب $f_x$: المتغير $x$ موجود في العاملين معاً، فنستخدم قاعدة الضرب $(uv)' = u'v + uv'$.",
+          "تطبيق قاعدة الضرب: $$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big]$$",
+          "لحساب $f_y$: الحد $e^{2x}$ ثابت، فنشتق الجيب فقط بالنسبة لـ $y$: $$f_y = 2e^{2x}\\cos(3x+2y)$$"
         ],
-        "result": "مثال 3.1: $\\frac{dz}{dt} = 6 \\mid$ مثال 3.2: $z_u, z_v$ أعلاه $\\mid$ مثال 3.3: $r(f_y\\cos\\theta - f_x\\sin\\theta)$",
-        "tip": "عوّض القيم العددية لـ $x, y$ عند $t_0$ مباشرة لتجنب التعقيد الجبري."
+        "result": "$$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big], \\qquad f_y = 2e^{2x}\\cos(3x+2y)$$",
+        "tip": "تأكد دائماً هل المتغير يظهر في العاملين قبل اختيار قاعدة الضرب.",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 4.1 و 4.2 و 4.3 — الاشتقاق الضمني (P43–P45)",
-        "problem": "مثال 4.1: $x^3+y^3-6xy=0$. مثال 4.2: $x^3+y^3+z^3+6xyz=1$. مثال 4.3: $e^{xz}+yz^2-xyz=5$ عند $(0,1,2)$.",
+        "title": "مثال 2.3 — التحقق من نظرية كليرو (P39)",
+        "problem": "تحقّق أن $f_{xy} = f_{yx}$ للدالة $f(x,y) = x^3y^2 + e^{2x}\\sin(y)$.",
         "steps": [
-          "<strong>سهولة الاشتقاق الضمني:</strong> انقل كل الحدود لطرف واحد ليصبح $F=0$، ثم اقسم المشتقات الجزئية وضع <strong>إشارة سالب أمام الكسر</strong>.",
-          "مثال 4.1 — نكتب $F(x,y) = x^3+y^3-6xy=0$ ونجد $F_x=3x^2-6y$ و $F_y=3y^2-6x$.",
-          "مثال 4.1 — نطبّق $\\frac{dy}{dx}=-\\frac{F_x}{F_y}$ ونختصر $3$: $$\\frac{dy}{dx} = -\\frac{3x^2-6y}{3y^2-6x} = \\frac{2y-x^2}{y^2-2x}$$",
-          "مثال 4.2 — نجد $F_x=3x^2+6yz$ و $F_y=3y^2+6xz$ و $F_z=3z^2+6xy$.",
-          "مثال 4.2 — نختصر $3$ ونطبّق الصيغة مع إشارة السالب: $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$",
-          "مثال 4.3 — نجد $F_x = ze^{xz}-yz$ و $F_z = xe^{xz}+2yz-xy$.",
-          "مثال 4.3 — نعوّض $(0,1,2)$: $F_x = 2e^0 - 2 = 0$، و $F_z = 0 + 4 - 0 = 4$، إذن: $$\\frac{\\partial z}{\\partial x} = -\\frac{0}{4} = 0$$",
-          "<strong>أكثر خطأ شائع:</strong> نسيان إشارة السالب أمام الكسر! ضع حولها دائرة في الامتحان."
+          "المشتقات الأولى: $f_x = 3x^2y^2 + 2e^{2x}\\sin y$ و $f_y = 2x^3y + e^{2x}\\cos y$.",
+          "المشتقات الثانية النقية: $f_{xx} = 6xy^2 + 4e^{2x}\\sin y$ و $f_{yy} = 2x^3 - e^{2x}\\sin y$.",
+          "نشتق $f_x$ بالنسبة لـ $y$: $$f_{xy} = 6x^2y + 2e^{2x}\\cos y$$",
+          "نشتق $f_y$ بالنسبة لـ $x$: $$f_{yx} = 6x^2y + 2e^{2x}\\cos y$$",
+          "الناتجان متطابقان تماماً، إذن نظرية كليرو متحققة!"
         ],
-        "result": "$$\\text{4.1: } \\frac{2y-x^2}{y^2-2x}, \\qquad \\text{4.2: } -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\text{4.3: } \\frac{\\partial z}{\\partial x} = 0$$",
-        "tip": "لا تنسَ تمارين الصفحة P45 الأربعة في المراجعة النهائية!"
+        "result": "$$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos y \\quad (\\text{متحققة! }\\checkmark)$$",
+        "tip": "إذا لم تتساوَ المشتقتان المختلطتان لدالة ملساء، راجع حساباتك فوراً!",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 2.4 — التحقق من معادلة لابلاس (P40)",
+        "problem": "أثبت أن $u(x,y) = e^x\\cos(y)$ تحقق معادلة لابلاس $u_{xx} + u_{yy} = 0$.",
+        "steps": [
+          "نشتق مرتين بالنسبة لـ $x$: $u_x = e^x\\cos y \\implies u_{xx} = e^x\\cos y$.",
+          "نشتق مرتين بالنسبة لـ $y$: $u_y = -e^x\\sin y \\implies u_{yy} = -e^x\\cos y$.",
+          "نجمع الناتجين: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$"
+        ],
+        "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{متحققة! }\\checkmark)$$",
+        "tip": "التقوس الموجب في $x$ يلغي التقوس السالب في $y$ بالضبط.",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 3.1 — قاعدة السلسلة لمتغير وسيطي واحد (P41)",
+        "problem": "لتكن $z = x^2y + 3xy^4$ حيث $x=\\sin(2t)$ و $y=\\cos(t)$. أوجد $\\frac{dz}{dt}$ عند $t=0$.",
+        "steps": [
+          "الطريقان من $z$ إلى $t$: عبر $x$ وعبر $y$، إذن $\\frac{dz}{dt} = z_x\\frac{dx}{dt} + z_y\\frac{dy}{dt}$.",
+          "مشتقات $z$: $z_x = 2xy + 3y^4$ و $z_y = x^2 + 12xy^3$.",
+          "مشتقات $x$ و $y$: $\\frac{dx}{dt} = 2\\cos(2t)$ و $\\frac{dy}{dt} = -\\sin(t)$.",
+          "نعوّض عند $t=0$: $x=0$، $y=1$، $\\dot{x}=2$، $\\dot{y}=0$، $z_x=3$، $z_y=0$.",
+          "النتيجة: $$\\frac{dz}{dt} = (3)(2) + (0)(0) = 6$$"
+        ],
+        "result": "$$\\left.\\frac{dz}{dt}\\right|_{t=0} = 6$$",
+        "tip": "عوّض $t=0$ مبكراً لتحويل الدوال إلى أرقام بسيطة.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.2 — قاعدة السلسلة بمتغيرين (P42)",
+        "problem": "لتكن $z = e^x\\cos y$ حيث $x=u^2-v^2$ و $y=2uv$. أوجد $z_u$ و $z_v$.",
+        "steps": [
+          "مشتقات $z$: $z_x = e^x\\cos y$ و $z_y = -e^x\\sin y$.",
+          "مشتقات $x$ و $y$: $x_u=2u$، $x_v=-2v$، $y_u=2v$، $y_v=2u$.",
+          "نحسب $z_u$: $$z_u = z_x x_u + z_y y_u = 2e^x(u\\cos y - v\\sin y)$$",
+          "نحسب $z_v$: $$z_v = z_x x_v + z_y y_v = -2e^x(v\\cos y + u\\sin y)$$"
+        ],
+        "result": "$$z_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = -2e^x(v\\cos y + u\\sin y)$$",
+        "tip": "أخرج $2e^x$ كعامل مشترك لتبسيط الجواب.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.3 — قاعدة السلسلة في الإحداثيات القطبية (P43)",
+        "problem": "إذا كانت $z=f(x,y)$ حيث $x=r\\cos\\theta$ و $y=r\\sin\\theta$، فأوجد $\\frac{\\partial z}{\\partial\\theta}$.",
+        "steps": [
+          "نشتق $x$ و $y$ بالنسبة لـ $\\theta$ (مع تثبيت $r$): $\\frac{\\partial x}{\\partial\\theta}=-r\\sin\\theta$ و $\\frac{\\partial y}{\\partial\\theta}=r\\cos\\theta$.",
+          "نعوّض في قاعدة السلسلة: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta)$$",
+          "نخرج $r$ كعامل مشترك: $$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$"
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
+        "tip": "مشتقة $\\cos\\theta$ هي $-\\sin\\theta$ وهي مصدر إشارة السالب.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 4.1 — الاشتقاق الضمني dy/dx (P43–P44)",
+        "problem": "أوجد $\\frac{dy}{dx}$ للمعادلة $x^3 + y^3 - 6xy = 0$.",
+        "steps": [
+          "نعرّف $F(x,y) = x^3+y^3-6xy=0$.",
+          "نحسب المشتقتين: $F_x = 3x^2-6y$ و $F_y = 3y^2-6x$.",
+          "نطبق $\\frac{dy}{dx}=-\\frac{F_x}{F_y}$ ونختصر $3$: $$\\frac{dy}{dx} = -\\frac{x^2-2y}{y^2-2x} = \\frac{2y-x^2}{y^2-2x}$$"
+        ],
+        "result": "$$\\frac{dy}{dx} = \\frac{2y-x^2}{y^2-2x}$$",
+        "tip": "إدخال السالب للبسط يحوّل $(x^2-2y)$ إلى $(2y-x^2)$.",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.2 — الاشتقاق الضمني لـ ∂z/∂x و ∂z/∂y (P44)",
+        "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ و $\\frac{\\partial z}{\\partial y}$ للمعادلة $x^3+y^3+z^3+6xyz=1$.",
+        "steps": [
+          "ننقل الثابت لليسار: $F = x^3+y^3+z^3+6xyz-1=0$.",
+          "نحسب المشتقات: $F_x=3x^2+6yz$، $F_y=3y^2+6xz$، $F_z=3z^2+6xy$.",
+          "نقسم على $3$ ونضع السالب أمام الكسر: $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$"
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$",
+        "tip": "لا تنسَ إشارة السالب أمام كلا الكسرين!",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.3 — الاشتقاق الضمني عند نقطة (P45)",
+        "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ للمعادلة $e^{xz}+yz^2-xyz=5$ عند $(0,1,2)$.",
+        "steps": [
+          "نعرّف $F = e^{xz}+yz^2-xyz-5=0$.",
+          "نحسب $F_x = ze^{xz}-yz$ و $F_z = xe^{xz}+2yz-xy$.",
+          "نعوّض $(0,1,2)$: $F_x = 2-2 = 0$ و $F_z = 0+4-0 = 4$.",
+          "إذن: $$\\frac{\\partial z}{\\partial x} = -\\frac{0}{4} = 0$$"
+        ],
+        "result": "$$\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0,1,2)} = 0$$",
+        "tip": "تعويض النقطة قبل القسمة يسهّل الحساب كثيراً.",
+        "reelIdx": 4
       }
     ],
     "practice": [
@@ -4217,81 +4634,128 @@
     ],
     "examples": [
       {
-        "title": "مثال 1.1 — متطابقة اللوغاريتم و $\\tan^{-1}$ ومعادلة لابلاس (P46–P47)",
-        "problem": "للدالة $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$، أثبت أن $xf_x + yf_y = 1$ وأن $f_{xx} + f_{yy} = 0$.",
+        "title": "مثال 1.1 — متطابقة اللوغاريتم و tan⁻¹ ومعادلة لابلاس (P46–P47)",
+        "problem": "للدالة $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$، أثبت أن $xf_x + yf_y = 1$ و $f_{xx} + f_{yy} = 0$.",
         "steps": [
-          "<strong>حيلة جبرية ذكية:</strong> حوّل $\\ln\\sqrt{u}$ إلى $\\frac{1}{2}\\ln(u)$ قبل الاشتقاق للتخلص من الجذر وتبسيط الكسور.",
-          "نستخدم خاصية قوى اللوغاريتم للتخلص من الجذر التربيعي قبل الاشتقاق: $$f(x,y) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
-          "نحسب $f_x$ (باعتبار $y$ ثابتاً، ومع الضرب بمشتقة $y/x$ وهي $-y/x^2$): $$f_x = \\frac{x}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(-\\frac{y}{x^2}\\right) = \\frac{x-y}{x^2+y^2}$$",
-          "نحسب $f_y$ (باعتبار $x$ ثابتاً، ومع الضرب بمشتقة $y/x$ وهي $1/x$): $$f_y = \\frac{y}{x^2+y^2} + \\frac{1}{1+(y/x)^2}\\left(\\frac{1}{x}\\right) = \\frac{x+y}{x^2+y^2}$$",
-          "نثبت المتطابقة الأولى (يلغى $-xy$ مع $+xy$): $$xf_x + yf_y = \\frac{x^2-xy+xy+y^2}{x^2+y^2} = \\frac{x^2+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
-          "نحسب $f_{xx}$ بقاعدة القسمة على $\\frac{x-y}{x^2+y^2}$: $$f_{xx} = \\frac{(x^2+y^2) - 2x(x-y)}{(x^2+y^2)^2} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}$$",
-          "نحسب $f_{yy}$ بقاعدة القسمة على $\\frac{x+y}{x^2+y^2}$: $$f_{yy} = \\frac{(x^2+y^2) - 2y(x+y)}{(x^2+y^2)^2} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
-          "نجمع $f_{xx}+f_{yy}$ للتحقق من لابلاس: كل حد في البسط يعاكس نظيره تماماً فينتج $0$.",
-          "<strong>انتبه لمشتقة $y/x$:</strong> باعتبار $y$ ثابتاً تكون مشتقتها بالنسبة لـ $x$ هي $-\\frac{y}{x^2}$."
+          "حوّل $\\ln\\sqrt{u}$ إلى $\\frac{1}{2}\\ln(u)$ للتخلص من الجذر: $$f(x,y) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
+          "حساب $f_x$: $$f_x = \\frac{x-y}{x^2+y^2}$$",
+          "حساب $f_y$: $$f_y = \\frac{x+y}{x^2+y^2}$$",
+          "إثبات المتطابقة الأولى: $$xf_x + yf_y = \\frac{x^2-xy+xy+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
+          "حساب $f_{xx}$ و $f_{yy}$ بقاعدة القسمة: $$f_{xx} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}, \\qquad f_{yy} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
+          "جمعهما يعطي $f_{xx}+f_{yy}=0\\;\\checkmark$."
         ],
-        "result": "$$x\\frac{\\partial f}{\\partial x} + y\\frac{\\partial f}{\\partial y} = 1 \\quad \\text{و} \\quad \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} = 0$$",
-        "tip": "حوّل $\\ln\\sqrt{u}$ إلى $\\frac{1}{2}\\ln(u)$ أولاً — تختصر نصف الجبر!"
+        "result": "$$xf_x + yf_y = 1 \\quad \\text{و} \\quad f_{xx} + f_{yy} = 0$$",
+        "tip": "التخلص من الجذر أولاً يختصر نصف الجبر!",
+        "reelIdx": 0
       },
       {
-        "title": "مثال 1.2 و 1.3 — متطابقة النسبة والدوال الزائدية (P47–P48)",
-        "problem": "مثال 1.2: أثبت لـ $z_1=\\sin(xy)$ أن $\\frac{1}{y}z_{1x}=\\frac{1}{x}z_{1y}=\\cos(xy)$. مثال 1.3: اشتق $f = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
+        "title": "مثال 1.2 — متطابقة نسبة المشتقات الجزئية (P47)",
+        "problem": "للدالة $z_1 = \\sin(xy)$، أثبت أن $\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$.",
         "steps": [
-          "<strong>احفظ الإشارات جيداً:</strong> $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$ و $(\\operatorname{sech} u)' = -\\operatorname{sech} u\\tanh u$.",
-          "مثال 1.2 — نشتق بالنسبة لـ $x$ و $y$: $\\frac{\\partial z_1}{\\partial x} = y\\cos(xy)$، و $\\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$.",
-          "مثال 1.2 — نقسم الأولى على $y$ والثانية على $x$: كلتا النسبتين تساويان $\\cos(xy)\\;\\checkmark$.",
-          "مثال 1.3 — القواعد المستخدمة: $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\tanh u)'=\\operatorname{sech}^2 u$، $(\\operatorname{sech} u)'=-\\operatorname{sech} u\\tanh u$.",
-          "مثال 1.3 — المشتقة بالنسبة لـ $x$: $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "مثال 1.3 — المشتقة بالنسبة لـ $y$: $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "<strong>تبسيط الكسر المركب:</strong> اضرب البسط والمقام في $y^2$ لإزالة الكسر الداخلي بسرعة."
+          "نشتق بالنسبة لـ $x$: $\\frac{\\partial z_1}{\\partial x} = y\\cos(xy)$.",
+          "نشتق بالنسبة لـ $y$: $\\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$.",
+          "نقسم الأولى على $y$ والثانية على $x$: كلتاهما تساويان $\\cos(xy)\\;\\checkmark$."
         ],
-        "result": "تم التحقق من المشتقات الجزئية مطابقة للصفحة P48.",
-        "tip": "انتبه لاختلاف الإشارة: $\\frac{d}{du}[\\cot^{-1}(u)] = -\\frac{1}{1+u^2}$، و $\\frac{d}{du}[\\operatorname{sech}(u)] = -\\operatorname{sech}(u)\\tanh(u)$."
+        "result": "$$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$$",
+        "tip": "الدوال المتناظرة في $x$ و $y$ غالباً ما تعطي نسباً متساوية هكذا.",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 2.1 و 2.2 — مشتقات $\\tan^{-1}$ ومعادلة الموجة (P48–P50)",
-        "problem": "مثال 2.1: $z = \\tan^{-1}(y/x)$. مثال 2.2: أثبت أن $u = \\cosh(x-ct) + \\sinh(x+ct)$ تحقق $u_{tt} = c^2 u_{xx}$.",
+        "title": "مثال 1.3 — مشتقات الدوال الزائدية و cot⁻¹ (P48)",
+        "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
         "steps": [
-          "<strong>فحص معادلة الموجة:</strong> ببساطة احسب $u_{xx}$ و $u_{tt}$ وتأكد أن الثاني يساوي $c^2$ ضرب الأول.",
-          "مثال 2.1 — المشتقات الأولى: $z_x = -\\frac{y}{x^2+y^2}$ و $z_y = \\frac{x}{x^2+y^2}$.",
-          "مثال 2.1 — المشتقات الثانية النقية: $z_{xx} = \\frac{2xy}{(x^2+y^2)^2}$ و $z_{yy} = -\\frac{2xy}{(x^2+y^2)^2}$ ومجموعهما صفر (لابلاس).",
-          "مثال 2.1 — المشتقة المختلطة: $z_{xy} = z_{yx} = \\frac{y^2-x^2}{(x^2+y^2)^2}\\;\\checkmark$.",
-          "مثال 2.2 — الاشتقاق مرتين بالنسبة لـ $x$: $$u_x = \\sinh(x-ct)+\\cosh(x+ct) \\implies u_{xx} = \\cosh(x-ct)+\\sinh(x+ct) = u$$",
-          "مثال 2.2 — الاشتقاق مرتين بالنسبة لـ $t$ (معامل السلسلة يظهر مرتين فيصبح $c^2$): $$u_{tt} = c^2\\big[\\cosh(x-ct)+\\sinh(x+ct)\\big] = c^2 u = c^2 u_{xx}\\;\\checkmark$$",
-          "<strong>تذكّر إشارة الزائدية:</strong> مشتقة $\\cosh$ هي $+\\sinh$ (موجب!) ومشتقة $\\sinh$ هي $+\\cosh$."
+          "قواعد الاشتقاق: $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\tanh u)'=\\operatorname{sech}^2 u$، $(\\operatorname{sech} u)'=-\\operatorname{sech} u\\tanh u$.",
+          "المشتقة بالنسبة لـ $x$: $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+          "المشتقة بالنسبة لـ $y$: $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
         ],
-        "result": "تم التحقق من معادلتَي لابلاس والموجة!",
-        "tip": "أي دالة بالصيغة $g(x-ct) + h(x+ct)$ تحقق معادلة الموجة أحادية البعد (حل دالمبير)."
+        "result": "المشتقات الجزئية مطابقة تماماً للصفحة P48.",
+        "tip": "اضرب بسط ومقام الكسر الأول بـ $y^2$ لتبسيطه بسرعة!",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 3.1 و 3.2 — معدلات تغير الأسطوانة والصندوق (P50–P51)",
-        "problem": "مثال 3.1: أسطوانة $r=2+t^2+\\sin t$، $h=3+\\ln(t+1)+\\cosh t$ عند $t=0$. مثال 3.2: صندوق $L=13,\\; W=9,\\; H=5$، $\\dot{L}=+2,\\; \\dot{W}=-4,\\; \\dot{H}=+2$.",
+        "title": "مثال 2.1 — المشتقات الثانية لـ tan⁻¹ ومعادلة لابلاس (P48–P49)",
+        "problem": "للدالة $z = \\tan^{-1}(y/x)$، احسب $z_{xx}, z_{yy}, z_{xy}, z_{yx}$ وتحقق من معادلة لابلاس.",
         "steps": [
-          "<strong>وصفة من 4 خطوات:</strong> (1) اكتب قانون الحجم أو المساحة، (2) احسب الأبعاد عند $t=0$، (3) احسب سرعات التغير مع الإشارات، (4) عوّض في قاعدة السلسلة.",
-          "مثال 3.1 — حساب الأبعاد عند $t=0$: $r(0)=2\\text{ cm}$ و $h(0)=3+0+1=4\\text{ cm}$.",
-          "مثال 3.1 — حساب المشتقات عند $t=0$: $\\dot{r}(0)=\\cos(0)=1\\text{ cm/s}$ و $\\dot{h}(0)=1+\\sinh(0)=1\\text{ cm/s}$.",
-          "مثال 3.1 — قاعدة السلسلة للحجم $V=\\pi r^2 h$: $$\\frac{dV}{dt} = 2\\pi(2)(4)(1) + \\pi(4)(1) = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\ \\text{cm}^3/\\text{s}$$",
-          "مثال 3.2 — معدل تغير حجم الصندوق: $$\\frac{dV}{dt} = (45)(2) + (65)(-4) + (117)(2) = 90 - 260 + 234 = +64\\ \\text{cm}^3/\\text{s}$$",
-          "مثال 3.2 — معدل تغير المساحة السطحية: $$\\frac{dS}{dt} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\ \\text{cm}^2/\\text{s}$$",
-          "<strong>المعنى الفيزيائي:</strong> $\\frac{dS}{dt}=0$ تعني أن المساحة السطحية ثابتة في تلك اللحظة بالذات!"
+          "المشتقات الأولى: $z_x = -\\frac{y}{x^2+y^2}$ و $z_y = \\frac{x}{x^2+y^2}$.",
+          "المشتقات الثانية النقية: $z_{xx} = \\frac{2xy}{(x^2+y^2)^2}$ و $z_{yy} = -\\frac{2xy}{(x^2+y^2)^2}$.",
+          "التحقق من لابلاس: $z_{xx}+z_{yy}=0\\;\\checkmark$.",
+          "المشتقات المختلطة: $z_{xy}=z_{yx}=\\frac{y^2-x^2}{(x^2+y^2)^2}\\;\\checkmark$."
         ],
-        "result": "الأسطوانة: $20\\pi\\ \\text{cm}^3/\\text{s} \\mid$ الصندوق: $\\frac{dV}{dt}=+64\\ \\text{cm}^3/\\text{s},\\; \\frac{dS}{dt}=0\\ \\text{cm}^2/\\text{s}$",
-        "tip": "لا تنسَ إشارة السالب للمعدلات المتناقصة (مثل $\\dot{W} = -4\\text{ cm/s}$)."
+        "result": "$$z_{xx}+z_{yy}=0, \\qquad z_{xy}=z_{yx}=\\frac{y^2-x^2}{(x^2+y^2)^2}$$",
+        "tip": "تذكّر أن $\\tan^{-1}(y/x)$ دالة توافقية دائماً!",
+        "reelIdx": 2
       },
       {
-        "title": "مثال 3.3 و 4.1 و 4.2 — المشتقة المختلطة والسطوح الضمنية (P51–P53)",
-        "problem": "مثال 3.3: $w=f(x,y)$، $x=u\\sin^2 v$، $y=u\\cos^2 v$. مثال 4.1: $x^3+y^3+z^3+6xyz=1$ عند $(0,1,1)$. مثال 4.2: $x\\cosh z + y\\tanh z + \\cot^{-1}(xz) = 2$.",
+        "title": "مثال 2.2 — إثبات معادلة الموجة أحادية البعد (P49–P50)",
+        "problem": "أثبت أن $u(x,t) = \\cosh(x-ct) + \\sinh(x+ct)$ تحقق $u_{tt} = c^2 u_{xx}$.",
         "steps": [
-          "<strong>تنظيم قاعدة السلسلة الثانية:</strong> تذكّر أن $f_x$ و $f_y$ لا تزالان تعتمدان على $x(u,v)$ و $y(u,v)$، لذلك نطبق قاعدة السلسلة عليهما مرة ثانية.",
-          "مثال 3.3 — حساب مشتقات التحويل: $x_u=\\sin^2 v$، $y_u=\\cos^2 v$، $x_v=u\\sin(2v)$، $y_v=-u\\sin(2v)$.",
-          "مثال 3.3 — المشتقة الأولى: $w_u = f_x\\sin^2 v + f_y\\cos^2 v$.",
-          "مثال 3.3 — الاشتقاق بالنسبة لـ $v$: $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
-          "مثال 4.1 — عند $(0,1,1)$: $F_x=6$، $F_y=3$، $F_z=3$، إذن $\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2$ و $\\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$.",
-          "مثال 4.2 — نجد $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$ و $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$ ثم نطبق $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
-          "<strong>تحقق من الإشارة:</strong> كل اشتقاق ضمني يحمل إشارة سالب أمام الكسر."
+          "الاشتقاق مرتين بالنسبة لـ $x$: $$u_{xx} = \\cosh(x-ct) + \\sinh(x+ct) = u$$",
+          "الاشتقاق مرتين بالنسبة لـ $t$: $$u_{tt} = c^2\\big[\\cosh(x-ct)+\\sinh(x+ct)\\big] = c^2 u$$",
+          "المقارنة: $u_{tt} = c^2 u_{xx}\\;\\checkmark$."
         ],
-        "result": "مثال 4.1: $\\frac{\\partial z}{\\partial x} = -2,\\; \\frac{\\partial z}{\\partial y} = -1$",
-        "tip": "احفظ ورقة القوانين P54–P57؛ أسئلة الامتحان تدمج الدوال الزائدية مع المثلثية العكسية!"
+        "result": "$$u_{tt} = c^2 u_{xx} \\quad (\\text{متحققة! }\\checkmark)$$",
+        "tip": "أي دالة بصيغة $g(x-ct)+h(x+ct)$ تحقق معادلة الموجة!",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 3.1 — معدل تغير حجم الأسطوانة (P50)",
+        "problem": "أسطوانة $r(t)=2+t^2+\\sin t$ و $h(t)=3+\\ln(t+1)+\\cosh t$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
+        "steps": [
+          "الأبعاد عند $t=0$: $r(0)=2\\text{ cm}$ و $h(0)=4\\text{ cm}$.",
+          "المعدلات عند $t=0$: $\\dot{r}(0)=1\\text{ cm/s}$ و $\\dot{h}(0)=1\\text{ cm/s}$.",
+          "قاعدة السلسلة: $$\\frac{dV}{dt} = 2\\pi(2)(4)(1) + \\pi(2)^2(1) = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$"
+        ],
+        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$",
+        "tip": "اكتب القيم الأربع أولاً قبل التعويض.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.2 — معدلات تغير حجم ومساحة الصندوق (P51)",
+        "problem": "صندوق $L=13, W=9, H=5$ بمعدلات $\\dot{L}=+2, \\dot{W}=-4, \\dot{H}=+2$. أوجد $\\frac{dV}{dt}$ و $\\frac{dS}{dt}$.",
+        "steps": [
+          "معدل تغير الحجم: $$\\frac{dV}{dt} = (45)(2)+(65)(-4)+(117)(2) = +64\\text{ cm}^3/\\text{s}$$",
+          "معدل تغير المساحة السطحية: $$\\frac{dS}{dt} = 2(14)(2)+2(18)(-4)+2(22)(2) = 0\\text{ cm}^2/\\text{s}$$"
+        ],
+        "result": "$$\\frac{dV}{dt}=+64\\text{ cm}^3/\\text{s}, \\qquad \\frac{dS}{dt}=0\\text{ cm}^2/\\text{s}$$",
+        "tip": "لا تنسَ إشارة السالب للأبعاد المتناقصة مثل $\\dot{W}=-4$.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.3 — المشتقة المختلطة بقاعدة السلسلة (P51–P52)",
+        "problem": "لتكن $w=f(x,y)$ حيث $x=u\\sin^2 v$ و $y=u\\cos^2 v$. أوجد $w_u$ و $w_{uv}$.",
+        "steps": [
+          "مشتقات التحويل: $x_u=\\sin^2 v$، $y_u=\\cos^2 v$، $x_v=u\\sin(2v)$، $y_v=-u\\sin(2v)$.",
+          "المشتقة الأولى: $w_u = f_x\\sin^2 v + f_y\\cos^2 v$.",
+          "المشتقة الثانية بالنسبة لـ $v$: $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$"
+        ],
+        "result": "$$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
+        "tip": "استعمل $2\\sin v\\cos v = \\sin(2v)$ لتبسيط الحدود.",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.1 — سطح ضمني عند (0, 1, 1) (P52)",
+        "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ و $\\frac{\\partial z}{\\partial y}$ للمعادلة $x^3+y^3+z^3+6xyz=1$ عند $(0,1,1)$.",
+        "steps": [
+          "نحسب $F_x=3x^2+6yz$، $F_y=3y^2+6xz$، $F_z=3z^2+6xy$.",
+          "نعوّض $(0,1,1)$: $F_x=6$، $F_y=3$، $F_z=3$.",
+          "النتيجة: $$\\frac{\\partial z}{\\partial x}=-\\frac{6}{3}=-2, \\qquad \\frac{\\partial z}{\\partial y}=-\\frac{3}{3}=-1$$"
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x}=-2, \\qquad \\frac{\\partial z}{\\partial y}=-1$$",
+        "tip": "راجع إشارة السالب أمام الكسر بعد التعويض.",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.2 — سطح ضمني زائدي وعكسي (P53)",
+        "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ للمعادلة $x\\cosh z + y\\tanh z + \\cot^{-1}(xz) = 2$.",
+        "steps": [
+          "نكتب $F = x\\cosh z + y\\tanh z + \\cot^{-1}(xz) - 2 = 0$.",
+          "البسط: $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$.",
+          "المقام: $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$.",
+          "نطبق $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z - \\frac{z}{1+x^2z^2}}{x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}}$$",
+        "tip": "انتبه لإشارة السالب في مشتقة $\\cot^{-1}(u)$.",
+        "reelIdx": 4
       }
     ],
     "practice": [
@@ -4450,19 +4914,28 @@
     ],
     "examples": [
       {
-        "title": "مثال 1.1 و 1.2 — مشتقات جزئية ومعادلة لابلاس (P69–P71)",
-        "problem": "مثال 1.1: $f = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$. مثال 1.2: تحقّق من لابلاس للدالة $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$.",
+        "title": "مثال 1.1 — مشتقات sec و cot⁻¹ و csch (P69–P70)",
+        "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$.",
         "steps": [
-          "<strong>قسّم الدالة إلى 3 أجزاء:</strong> اشتق كل جزء على حدة مع تثبيت المتغير الآخر.",
-          "مثال 1.1 — قواعد الاشتقاق: $(\\sec u)'=\\sec u\\tan u$، $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\operatorname{csch} u)'=-\\operatorname{csch} u\\coth u$.",
-          "مثال 1.1 — المشتقة بالنسبة لـ $x$: $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
-          "مثال 1.1 — المشتقة بالنسبة لـ $y$: $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$",
-          "مثال 1.2 — المشتقة الثانية بالنسبة لـ $x$: $u_{xx} = -4u$.",
-          "مثال 1.2 — المشتقة الثانية بالنسبة لـ $y$: $u_{yy} = +4u$، وبالتالي $u_{xx}+u_{yy} = -4u+4u = 0$ (لابلاس متحققة!).",
-          "<strong>اختصار لابلاس:</strong> أي دالة بصيغة $e^{\\pm ky}\\cos(kx)$ تحقق $u_{xx}+u_{yy}=-k^2u+k^2u=0$!"
+          "القواعد: $(\\sec u)'=\\sec u\\tan u$، $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\operatorname{csch} u)'=-\\operatorname{csch} u\\coth u$.",
+          "المشتقة بالنسبة لـ $x$: $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
+          "المشتقة بالنسبة لـ $y$: $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$"
         ],
-        "result": "تم التحقق من معادلة لابلاس $u_{xx} + u_{yy} = 0$!",
-        "tip": "عندما تكون $u = e^{\\pm ky}\\cos(kx)$ أو $\\sin(kx)$ فإن $u_{xx}=-k^2u$ و $u_{yy}=+k^2u$ فيلغي أحدهما الآخر دائماً!"
+        "result": "مطابقة تماماً للصفحتين P69–P70.",
+        "tip": "قسّم الدالة إلى 3 حدود واشتق كل حد على حدة.",
+        "reelIdx": 0
+      },
+      {
+        "title": "مثال 1.2 — التحقق من معادلة لابلاس (P70–P71)",
+        "problem": "تحقّق أن $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$ تحقق $u_{xx}+u_{yy}=0$.",
+        "steps": [
+          "المشتقة الثانية بالنسبة لـ $x$: $u_{xx} = -4u$.",
+          "المشتقة الثانية بالنسبة لـ $y$: $u_{yy} = +4u$.",
+          "الجمع: $u_{xx}+u_{yy} = -4u + 4u = 0\\;\\checkmark$."
+        ],
+        "result": "$$u_{xx}+u_{yy}=0 \\quad (\\text{متحققة! }\\checkmark)$$",
+        "tip": "دوال $e^{\\pm ky}\\cos(kx)$ تحقق لابلاس دائماً!",
+        "reelIdx": 0
       },
       {
         "title": "مثال 2.1 — معدل تغير حجم المخروط الدائري (P71–P72)",
@@ -4476,21 +4949,32 @@
           "<strong>نظّم أرقامك عند $t=0$:</strong> كتابة $r, h, \\dot{r}, \\dot{h}$ أولاً تمنع أخطاء الحساب."
         ],
         "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{52\\pi}{3}\\,\\text{cm}^3/\\text{s} \\approx 54.45\\,\\text{cm}^3/\\text{s}$$",
-        "tip": "اكتب $V_r$ و $V_h$ برموزهما أولاً قبل تعويض الأرقام لتفادي أخطاء الكسور."
+        "tip": "اكتب $V_r$ و $V_h$ برموزهما أولاً قبل تعويض الأرقام لتفادي أخطاء الكسور.",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 2.2 و 2.3 — قاعدة السلسلة والاشتقاق الضمني لـ $\\coth^{-1}$ (P72–P74)",
-        "problem": "مثال 2.2: $w=f(x,y)$، $x=\\sec^{-1}(u+v)$، $y=\\tanh(u-v)$. مثال 2.3: $x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) = 3$.",
+        "title": "مثال 2.2 — قاعدة السلسلة لـ sec⁻¹ و tanh (P72–P73)",
+        "problem": "لتكن $w=f(x,y)$ حيث $x=\\sec^{-1}(u+v)$ و $y=\\tanh(u-v)$. أوجد $w_u$ و $w_v$.",
         "steps": [
-          "<strong>انتبه لمشتقة الداخل:</strong> في $\\tanh(u-v)$ تكون المشتقة بالنسبة لـ $v$ مضروبة بـ $-1$.",
-          "مثال 2.2 — مشتقات التحويل: $x_u=x_v=\\frac{1}{|u+v|\\sqrt{(u+v)^2-1}}$، $y_u=\\operatorname{sech}^2(u-v)$، $y_v=-\\operatorname{sech}^2(u-v)$.",
-          "مثال 2.2 — تطبيق قاعدة السلسلة: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} + f_y\\operatorname{sech}^2(u-v), \\qquad w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} - f_y\\operatorname{sech}^2(u-v)$$",
-          "مثال 2.3 — نحسب $F_x = \\cosh z + \\frac{z}{1-x^2z^2}$ و $F_y = \\operatorname{sech} z$ و $F_z = x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$.",
-          "مثال 2.3 — نطبق $\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}$ و $\\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$.",
-          "<strong>تذكير بالاشتقاق الضمني:</strong> انقل الثابت للطرف الأيسر ولا تنسَ السالب أمام الكسر."
+          "مشتقات التحويل: $x_u=x_v=\\frac{1}{|u+v|\\sqrt{(u+v)^2-1}}$، $y_u=\\operatorname{sech}^2(u-v)$، $y_v=-\\operatorname{sech}^2(u-v)$.",
+          "حساب $w_u$: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} + f_y\\operatorname{sech}^2(u-v)$$",
+          "حساب $w_v$: $$w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} - f_y\\operatorname{sech}^2(u-v)$$"
         ],
-        "result": "مطابق تماماً للصفحتين P73–P74.",
-        "tip": "انتبه لإشارة السالب في $\\frac{\\partial y}{\\partial v}$ بسبب $(u-v)$!"
+        "result": "مطابقة تماماً للصفحتين P72–P73.",
+        "tip": "انتبه لإشارة السالب في $y_v$ بسبب $(u-v)$.",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 2.3 — السطح الضمني مع coth⁻¹ (P73–P74)",
+        "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ و $\\frac{\\partial z}{\\partial y}$ للمعادلة $x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) = 3$.",
+        "steps": [
+          "نكتب $F = x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) - 3 = 0$.",
+          "المشتقات الجزئية: $F_x=\\cosh z + \\frac{z}{1-x^2z^2}$، $F_y=\\operatorname{sech} z$، $F_z=x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$.",
+          "نطبق $\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}$ و $\\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$."
+        ],
+        "result": "$$\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$$",
+        "tip": "لا تنسَ إشارة السالب أمام الكسرين!",
+        "reelIdx": 2
       },
       {
         "title": "مثال 3.1 — أربع نقاط حرجة $f = x^3 + 3xy^2 - 15x - 12y$ (P74–P75)",
@@ -4508,7 +4992,8 @@
           "<strong>تناظر جميل:</strong> النقطتان المتعاكستان $(2,1)$ و $(-2,-1)$ تعطيان قيمتين متعاكستين $-28$ و $+28$."
         ],
         "result": "سرج: $(1,2,-26)$ و $(-1,-2,26)$ | صغرى: $(2,1,-28)$ | عظمى: $(-2,-1,28)$",
-        "tip": "سؤال امتحاني كلاسيكي — الأزواج المتناظرة تعطي قيماً متعاكسة $\\pm 28$ و $\\pm 26$!"
+        "tip": "سؤال امتحاني كلاسيكي — الأزواج المتناظرة تعطي قيماً متعاكسة $\\pm 28$ و $\\pm 26$!",
+        "reelIdx": 3
       },
       {
         "title": "مثال 3.2 — أكبر حجم للمخروط (راسم ثابت) (P75–P76)",
@@ -4523,7 +5008,8 @@
           "<strong>تحقق:</strong> $(3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27\\;\\checkmark$."
         ],
         "result": "$$h = 3\\,\\text{cm}, \\quad r = 3\\sqrt{2}\\,\\text{cm}, \\qquad V_{\\max} = 18\\pi\\,\\text{cm}^3 \\approx 56.55\\,\\text{cm}^3$$",
-        "tip": "تحقق بفيثاغورس: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$."
+        "tip": "تحقق بفيثاغورس: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$.",
+        "reelIdx": 4
       },
       {
         "title": "مثال 3.3 — أقل مساحة سطحية لخزان مغلق (6 أوجه) (P76–P77)",
@@ -4538,7 +5024,8 @@
           "<strong>تحقق ذهبي:</strong> أقل مساحة لخزان مغلق تكون دائماً مكعباً: $x=y=z=\\sqrt[3]{V}=6$."
         ],
         "result": "مكعب: $6\\text{ m} \\times 6\\text{ m} \\times 6\\text{ m} \\mid S_{\\min} = 216\\text{ m}^2$",
-        "tip": "الخزان المغلق الأصغر مساحة يكون دائماً مكعباً ($x=y=z=\\sqrt[3]{V}$)."
+        "tip": "الخزان المغلق الأصغر مساحة يكون دائماً مكعباً ($x=y=z=\\sqrt[3]{V}$).",
+        "reelIdx": 5
       }
     ],
     "practice": [
@@ -4582,66 +5069,239 @@
           "<strong>انتبه في الإسقاط:</strong> عند الإسقاط على $\\vec{A}$ نقسم على $\\|\\vec{A}\\|^2$ ونضرب في $\\vec{A}$، والعكس للإسقاط على $\\vec{B}$."
         ],
         "result": "$\\vec{A}\\cdot\\vec{B}=-16 \\mid \\theta\\approx 139.63^\\circ \\mid$ تم التحقق من كلا الإسقاطين أعلاه.",
-        "tip": "تحقق من الأرقام في مختبر المتجهات ثلاثية الأبعاد — فهي محمّلة مسبقاً!"
+        "tip": "تحقق من الأرقام في مختبر المتجهات ثلاثية الأبعاد — فهي محمّلة مسبقاً!",
+        "reelIdx": 0
       },
       {
-        "title": "مثال 1.2 و 1.3 — التعامد والشغل المبذول (P90–P91)",
-        "problem": "مثال 1.2: أوجد $c$ بحيث $\\vec{u}=\\langle c,4,-3\\rangle \\perp \\vec{v}=\\langle 3,-c,2\\rangle$. مثال 1.3: الشغل المبذول بالقوة $\\vec{F}=\\langle 4,2,5\\rangle\\text{ N}$ خلال إزاحة $\\vec{D}=\\langle 3,-4,6\\rangle\\text{ m}$.",
+        "title": "مثال 1.2 — المتجهان المتعامدان (إيجاد c)",
+        "problem": "أوجد قيمة $c$ بحيث يكون المتجهان $\\vec{u} = \\langle c, 4, -3 \\rangle$ و $\\vec{v} = \\langle 3, -c, 2 \\rangle$ متعامدين.",
         "steps": [
-          "<strong>خلاصة الضرب النقطي:</strong> ناتجه رقم واحد (قياسي). وإذا ساوى صفراً فالمتجهان متعامدان بزاوية $90^\\circ$!",
-          "مثال 1.2 — شرط التعامد هو $\\vec{u}\\cdot\\vec{v}=0$: $3c - 4c - 6 = 0$.",
-          "مثال 1.2 — نبسط المعادلة: $-c = 6 \\implies c = -6$.",
-          "مثال 1.3 — الشغل كمية قياسية بالضرب النقطي: $$W = \\vec{F}\\cdot\\vec{D} = 12 - 8 + 30 = 34\\text{ J}$$",
-          "<strong>رابط فيزيائي:</strong> الشغل هو حاصل الضرب النقطي للقوة في الإزاحة ($W=\\vec{F}\\cdot\\vec{D}$)."
+          "نستخدم قاعدة التعامد: يكون المتجهان غير الصفريين متعامدين (الزاوية بينهما $90^\\circ$) إذا وفقط إذا كان حاصل ضربهما النقطي يساوي صفراً: $\\vec{u} \\cdot \\vec{v} = 0$.",
+          "نضرب المركبات المتناظرة ونجمعها: $(c)(3) + (4)(-c) + (-3)(2) = 0$.",
+          "نبسّط كل حد بعناية: $3c - 4c - 6 = 0$.",
+          "نجمع الحدود المتشابهة لـ $c$: $-c - 6 = 0$.",
+          "نحل المعادلة لإيجاد $c$: $-c = 6 \\implies c = -6$.",
+          "تحقق سريع: نعوّض $c = -6$ في المتجهين فنجد $\\vec{u} = \\langle -6, 4, -3 \\rangle$ و $\\vec{v} = \\langle 3, 6, 2 \\rangle$. ضربهما النقطي $(-6)(3) + (4)(6) + (-3)(2) = -18 + 24 - 6 = 0$ ✓."
         ],
-        "result": "$c = -6$ | $W = 34\\text{ Joules}$",
-        "tip": "الشغل كمية قياسية (ضرب نقطي)، بينما العزم كمية متجهة (ضرب اتجاهي)."
+        "result": "$c = -6$",
+        "tip": "عوّض دائماً بقيمة $c$ الناتجة في الضرب النقطي للتأكد—إذا لم تحصل على صفر تماماً فراجع إشارات السالب.",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 2.1–2.4 — الضرب الاتجاهي والحجم والعزم والوقوع في مستوى واحد (P92–P94)",
-        "problem": "مثال 2.1: مساحة المثلث $P_1(1,1,1), P_2(2,3,4), P_3(4,1,5)$. مثال 2.2: الحجم. مثال 2.3: العزم. مثال 2.4: اختبار الوقوع في مستوى واحد.",
+        "title": "مثال 1.3 — الشغل المنجز بقوة ثابتة",
+        "problem": "أوجد الشغل المنجز بواسطة القوة $\\vec{F} = \\langle 4, 2, 5 \\rangle\\text{ N}$ عند تحريك جسم بإزاحة $\\vec{D} = \\langle 3, -4, 6 \\rangle\\text{ m}$.",
         "steps": [
-          "<strong>كيف تتجنب خطأ الضرب الاتجاهي:</strong> لا تنسَ أبداً إشارة السالب أمام مركبة $\\mathbf{j}$ عند فك محدد $3\\times 3$!",
-          "مثال 2.1 — نكوّن متجهَي ضلعين من $P_1$: $\\vec{A}=\\langle 1,2,3\\rangle$ و $\\vec{B}=\\langle 3,0,4\\rangle$.",
-          "مثال 2.1 — نحسب الضرب الاتجاهي (مع الانتباه لإشارة السالب على $\\mathbf{j}$): $\\vec{A}\\times\\vec{B} = \\langle 8, 5, -6\\rangle$.",
-          "مثال 2.1 — نحسب المساحات: $\\|\\vec{A}\\times\\vec{B}\\| = \\sqrt{125} = 5\\sqrt{5}$ (متوازي الأضلاع)، ومساحة المثلث $= \\frac{5\\sqrt{5}}{2} \\approx 5.59$.",
-          "مثال 2.2 — حجم متوازي السطوح: $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 28 + 7 - 21 = 14$ وحدة مكعبة.",
-          "مثال 2.3 — العزم: $\\vec{\\tau} = \\vec{r}\\times\\vec{F} = \\langle -7,5,-3\\rangle\\text{ N}\\cdot\\text{m}$ ومقداره $\\sqrt{83} \\approx 9.11$.",
-          "مثال 2.4 — اختبار المستوى الواحد: الضرب الثلاثي القياسي $= -9-36+45 = 0 \\implies$ النقاط الأربع تقع في مستوى واحد!",
-          "<strong>اختصار المساحة:</strong> مساحة المثلث هي نصف طول الضرب الاتجاهي $\\frac{1}{2}\\|\\vec{A}\\times\\vec{B}\\|$."
+          "قانون الشغل في الفضاء الثلاثي هو الضرب النقطي بين القوة والإزاحة: $W = \\vec{F} \\cdot \\vec{D}$.",
+          "نضرب المركبات المتناظرة ونجمعها: $W = (4)(3) + (2)(-4) + (5)(6)$.",
+          "نحسب كل حاصل ضرب على حدة: $4 \\times 3 = 12$، و $2 \\times (-4) = -8$، و $5 \\times 6 = 30$.",
+          "نجمع النواتج خطوة بخطوة: $12 - 8 = 4$، ثم $4 + 30 = 34$.",
+          "نضع الوحدة الفيزيائية: بما أن القوة بالنيوتن ($\\text{N}$) والإزاحة بالمتر ($\\text{m}$)، فوحدة الشغل هي الجول ($\\text{J}$).",
+          "تحقق سريع: الشغل موجب ($34\\text{ J}$)، أي أن القوة بمجملها تساعد في دفع الجسم بنفس اتجاه الحركة."
         ],
-        "result": "$\\text{Area}_{\\triangle} = \\frac{5\\sqrt{5}}{2} \\mid V = 14 \\mid \\vec{\\tau}=\\langle -7,5,-3\\rangle \\mid$ في مستوى واحد ($\\det=0$)",
-        "tip": "تأكد دائماً من إشارة السالب أمام مركبة $\\mathbf{j}$ في كل محدد $3\\times 3$: $\\mathbf{i}(+) - \\mathbf{j}(-) + \\mathbf{k}(+)$."
+        "result": "$W = 34\\text{ J}$",
+        "tip": "الشغل كمية قياسية (رقم واحد مع وحدة جول) وليس متجهاً، فلا تضع أقواس متجهات حول الناتج النهائي.",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 3.1–3.5 — المستقيمات ثلاثية الأبعاد والتقاطع والمسافات (P95–P97)",
-        "problem": "جميع أمثلة المستقيمات الخمسة في القسم 3 من المحاضرة 7.",
+        "title": "مثال 2.1 — مساحة متوازي الأضلاع والمثلث باستخدام الضرب الاتجاهي",
+        "problem": "أوجد مساحة متوازي الأضلاع ومساحة المثلث المحددين بالنقاط $P_1(1,1,1)$ و $P_2(2,3,4)$ و $P_3(4,1,5)$.",
         "steps": [
-          "<strong>عنصران فقط لأي مستقيم في الفضاء:</strong> نقطة البداية $P_0$ ومتجه الاتجاه $\\vec{V}$. ثم نكتب $x=x_0+at,\\; y=y_0+bt,\\; z=z_0+ct$.",
-          "مثال 3.1 ($P_0(3,-2,4),\\; \\vec{V}=\\langle 2,5,-3\\rangle$): $x=3+2t,\\; y=-2+5t,\\; z=4-3t$، وبالتناظر $\\frac{x-3}{2}=\\frac{y+2}{5}=\\frac{z-4}{-3}$.",
-          "مثال 3.2 (تقاطع المستقيم مع المستوى): نعوّض فينتج $7t+6=12 \\Rightarrow t=\\frac{6}{7} \\Rightarrow P(\\frac{13}{7},\\frac{18}{7},\\frac{20}{7})$.",
-          "مثال 3.3 (مسافة نقطة عن مستقيم): $\\overrightarrow{P_0S}\\times\\vec{V}=\\langle 2,6,1\\rangle \\Rightarrow d = \\frac{\\sqrt{41}}{3} \\approx 2.134$.",
-          "مثال 3.4 (مستقيم يمر بنقطتين): $\\vec{V}=B-A=\\langle 3,-3,6\\rangle \\Rightarrow x=2+3t,\\; y=4-3t,\\; z=1+6t$.",
-          "مثال 3.5 (المسافة بين مستقيمين متوازيين): $\\overrightarrow{P_1S}\\times\\vec{V}=\\langle -5,-2,1\\rangle \\Rightarrow d = \\sqrt{\\frac{30}{11}} \\approx 1.651$.",
-          "<strong>المستقيمان المتوازيان:</strong> اختر أي نقطة على الأول واحسب بعدها عن الثاني!"
+          "نكوّن متجهين يبدآن من نفس النقطة $P_1$: $\\vec{A} = \\overrightarrow{P_1P_2} = \\langle 1, 2, 3 \\rangle$ و $\\vec{B} = \\overrightarrow{P_1P_3} = \\langle 3, 0, 4 \\rangle$.",
+          "نحسب الضرب الاتجاهي بمحددة ثلاثية: $\\vec{A} \\times \\vec{B} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 2 & 3 \\\\ 3 & 0 & 4 \\end{vmatrix}$.",
+          "نفك المحددة (مع تذكر إشارة السالب أمام $\\mathbf{j}$): $\\mathbf{i}(8-0) - \\mathbf{j}(4-9) + \\mathbf{k}(0-6) = \\langle 8, 5, -6 \\rangle$.",
+          "تحقق سريع بالتعامد: $\\vec{A}\\cdot(\\vec{A}\\times\\vec{B}) = 8+10-18 = 0$ و $\\vec{B}\\cdot(\\vec{A}\\times\\vec{B}) = 24+0-24 = 0$ ✓.",
+          "مساحة متوازي الأضلاع هي طول متجه الضرب الاتجاهي: $\\sqrt{8^2 + 5^2 + (-6)^2} = \\sqrt{64+25+36} = \\sqrt{125} = 5\\sqrt{5} \\approx 11.18$.",
+          "مساحة المثلث هي نصف مساحة متوازي الأضلاع: $\\frac{5\\sqrt{5}}{2} \\approx 5.59$."
         ],
-        "result": "جميع نتائج المستقيمات الخمسة متحققة مع الصفحات P95–P97.",
-        "tip": "للمستقيمين المتوازيين، اختر أي نقطة على $L_1$ واحسب مسافتها إلى $L_2$ مباشرة!"
+        "result": "$\\text{مساحة متوازي الأضلاع} = 5\\sqrt{5} \\approx 11.18$, $\\quad \\text{مساحة المثلث} = \\frac{5\\sqrt{5}}{2} \\approx 5.59$",
+        "tip": "يجب أن ينطلق المتجهان من نفس الرأس ($P_1$). لا تنسَ القسمة على $2$ عند طلب مساحة المثلث.",
+        "reelIdx": 2
       },
       {
-        "title": "مثال 4.1–4.5 — المستويات والزوايا والمسافات وخط التقاطع (P98–P100)",
-        "problem": "جميع أمثلة المستويات الخمسة في القسم 4 من المحاضرة 7.",
+        "title": "مثال 2.2 — حجم متوازي السطوح (الضرب الثلاثي القياسي)",
+        "problem": "أوجد حجم متوازي السطوح المكوّن من المتجهات $\\vec{u} = \\langle 2, -1, 3 \\rangle$ و $\\vec{v} = \\langle 1, 3, -1 \\rangle$ و $\\vec{w} = \\langle 3, 2, 4 \\rangle$.",
         "steps": [
-          "<strong>عنصران فقط لأي مستوى:</strong> نقطة $P_0$ عليه ومتجه عمودي $\\vec{N}=\\langle A,B,C\\rangle$.",
-          "مثال 4.1 (مستوى عبر 3 نقاط): $\\vec{N}=\\langle 1,-1,3\\rangle\\times\\langle -1,-3,2\\rangle=\\langle 7,-5,-4\\rangle \\Rightarrow 7x-5y-4z=6$.",
-          "مثال 4.2 (عمودي على خط التقاطع): $\\vec{N}=\\langle 2,1,-1\\rangle\\times\\langle 1,2,1\\rangle=\\langle 3,-3,3\\rangle \\sim \\langle 1,-1,1\\rangle \\Rightarrow x-y+z=0$.",
-          "مثال 4.3: الزاوية $\\cos^{-1}\\!\\left(\\frac{4}{3\\sqrt{2}}\\right)\\approx 19.47^\\circ$؛ والمسافة من $(1,1,1)$ إلى $2x-3y+7z=11$ تساوي $\\frac{5}{\\sqrt{62}}$.",
-          "مثال 4.4 (مستويان متوازيان): $$d = \\frac{|20-5|}{\\sqrt{4+4+1}} = \\frac{15}{3} = 5$$",
-          "مثال 4.5 (خط تقاطع مستويين): $\\vec{V}=\\langle 1,1,1\\rangle\\times\\langle 1,-2,3\\rangle=\\langle 5,-2,-3\\rangle$، وعند $z=0$ النقطة $(\\frac{4}{3},-\\frac{1}{3},0)$.",
-          "<strong>فخ المستويين المتوازيين:</strong> طابق معاملات $(A,B,C)$ أولاً قبل استخدام $|D_1-D_2|$!"
+          "الحجم يساوي القيمة المطلقة للضرب الثلاثي القياسي: $V = |\\vec{u} \\cdot (\\vec{v} \\times \\vec{w})|$.",
+          "نرتّب المتجهات الثلاثة كصفوف في محددة $3 \\times 3$: $\\begin{vmatrix} 2 & -1 & 3 \\\\ 1 & 3 & -1 \\\\ 3 & 2 & 4 \\end{vmatrix}$.",
+          "نفك المحددة عبر الصف الأول (بالإشارات $+, -, +$): $2[(3)(4)-(-1)(2)] - (-1)[(1)(4)-(-1)(3)] + 3[(1)(2)-(3)(3)]$.",
+          "نبسّط الأقواس: $2(12+2) + 1(4+3) + 3(2-9) = 2(14) + 7 + 3(-7)$.",
+          "نحسب المجموع: $28 + 7 - 21 = 14$.",
+          "نأخذ القيمة المطلقة (الحجم دائماً غير سالب): $V = 14$ وحدة مكعبة."
         ],
-        "result": "جميع نتائج المستويات الخمسة متحققة مع الصفحات P98–P100.",
-        "tip": "تذكّر للمستويين المتوازيين: اجعل معاملات $(A,B,C)$ متطابقة أولاً قبل استخدام $\\frac{|D_1-D_2|}{\\|\\vec{N}\\|}$!"
+        "result": "$V = 14$ وحدة مكعبة",
+        "tip": "انتبه للإشارة السالبة المزدوجة في الحد الأوسط: $-(-1)$ تصبح $+1$. إذا ظهر الناتج سالباً فخذ قيمته المطلقة للحصول على الحجم.",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 2.3 — متجه عزم الدوران ومقداره",
+        "problem": "أوجد متجه عزم الدوران $\\vec{\\tau}$ ومقداره عند تأثير قوة $\\vec{F} = 2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}\\text{ N}$ عند متجه الموضع $\\vec{r} = \\mathbf{i} + 2\\mathbf{j} + \\mathbf{k}\\text{ m}$.",
+        "steps": [
+          "قانون عزم الدوران هو $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$. الترتيب مهم جداً لأن عكس الترتيب يعكس إشارة المتجه!",
+          "نكوّن المحددة بوضع $\\vec{r}$ في الصف الثاني و $\\vec{F}$ في الصف الثالث: $\\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 2 & 1 \\\\ 2 & 1 & -3 \\end{vmatrix}$.",
+          "نفك المحددة: $\\mathbf{i}[(2)(-3)-(1)(1)] - \\mathbf{j}[(1)(-3)-(1)(2)] + \\mathbf{k}[(1)(1)-(2)(2)]$.",
+          "نبسّط: $\\mathbf{i}(-7) - \\mathbf{j}(-5) + \\mathbf{k}(-3) = -7\\mathbf{i} + 5\\mathbf{j} - 3\\mathbf{k}\\text{ N}\\cdot\\text{m}$.",
+          "تحقق سريع بالتعامد: $\\vec{r}\\cdot\\vec{\\tau} = -7+10-3 = 0$ و $\\vec{F}\\cdot\\vec{\\tau} = -14+5+9 = 0$ ✓.",
+          "نحسب مقدار العزم: $\\|\\vec{\\tau}\\| = \\sqrt{(-7)^2 + 5^2 + (-3)^2} = \\sqrt{49+25+9} = \\sqrt{83} \\approx 9.11\\text{ N}\\cdot\\text{m}$."
+        ],
+        "result": "$\\vec{\\tau} = -7\\mathbf{i} + 5\\mathbf{j} - 3\\mathbf{k}\\text{ N}\\cdot\\text{m}, \\quad \\|\\vec{\\tau}\\| = \\sqrt{83} \\approx 9.11\\text{ N}\\cdot\\text{m}$",
+        "tip": "تذكّر دائماً: متجه الموضع $\\vec{r}$ يأتي أولاً قبل القوة $\\vec{F}$ في محددة عزم الدوران.",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 2.4 — اختبار وقوع أربع نقاط في مستوى واحد",
+        "problem": "تحقق مما إذا كانت النقاط $A(1,0,1)$ و $B(2,4,6)$ و $C(3,-1,2)$ و $D(4,3,7)$ تقع في مستوى واحد (متحدة المستوى).",
+        "steps": [
+          "تقع أربع نقاط في مستوى واحد إذا كان حجم متوازي السطوح المتكون من ثلاثة متجهات خارجة من نفس النقطة $A$ يساوي صفراً.",
+          "نكوّن المتجهات الثلاثة انطلاقاً من $A$: $\\overrightarrow{AB} = \\langle 1,4,5 \\rangle$ و $\\overrightarrow{AC} = \\langle 2,-1,1 \\rangle$ و $\\overrightarrow{AD} = \\langle 3,3,6 \\rangle$.",
+          "نحسب الضرب الثلاثي القياسي: $\\begin{vmatrix} 1 & 4 & 5 \\\\ 2 & -1 & 1 \\\\ 3 & 3 & 6 \\end{vmatrix}$.",
+          "نفك المحددة: $1[(-1)(6)-(1)(3)] - 4[(2)(6)-(1)(3)] + 5[(2)(3)-(-1)(3)]$.",
+          "نبسّط: $1(-9) - 4(9) + 5(9) = -9 - 36 + 45 = 0$.",
+          "بما أن المحددة تساوي صفراً تماماً، فالحجم معدوم والنقاط الأربع تقع فعلاً في مستوى واحد."
+        ],
+        "result": "نعم، النقاط الأربع تقع في مستوى واحد (الضرب الثلاثي القياسي $= 0$).",
+        "tip": "ملاحظة ذكية: هنا $\\overrightarrow{AD} = \\overrightarrow{AB} + \\overrightarrow{AC}$، وهذا يؤكد فوراً أن النقاط الأربع في مستوى واحد.",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 3.1 — المعادلات البارامترية والمتناظرة للمستقيم في الفضاء",
+        "problem": "أوجد المعادلات البارامترية والمتناظرة للمستقيم المار بالنقطة $P_0(3, -2, 4)$ والموازي للمتجه $\\vec{V} = 2\\mathbf{i} + 5\\mathbf{j} - 3\\mathbf{k}$.",
+        "steps": [
+          "نحدد نقطة البداية $(x_0, y_0, z_0) = (3, -2, 4)$ ومتجه الاتجاه $(a, b, c) = (2, 5, -3)$.",
+          "نعوض في الصيغة البارامترية $x = x_0 + at, y = y_0 + bt, z = z_0 + ct$.",
+          "نحصل على: $x = 3 + 2t$ و $y = -2 + 5t$ و $z = 4 - 3t$.",
+          "لإيجاد الصيغة المتناظرة نحل كل معادلة لإيجاد $t$: $t = \\frac{x-3}{2}$ و $t = \\frac{y+2}{5}$ و $t = \\frac{z-4}{-3}$.",
+          "نساوي القيم الثلاث: $\\frac{x-3}{2} = \\frac{y+2}{5} = \\frac{z-4}{-3}$.",
+          "تحقق سريع: عند $t = 0$ نحصل على النقطة $(3, -2, 4)$ والمقامات $(2, 5, -3)$ هي نفس مركبات $\\vec{V}$ ✓."
+        ],
+        "result": "البارامترية: $x = 3 + 2t,\\; y = -2 + 5t,\\; z = 4 - 3t$؛ المتناظرة: $\\frac{x-3}{2} = \\frac{y+2}{5} = \\frac{z-4}{-3}$",
+        "tip": "انتبه للإشارات في الصيغة المتناظرة: لأن $y_0 = -2$ يصبح البسط $y - (-2) = y + 2$.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.2 — نقطة تقاطع مستقيم مع مستوى",
+        "problem": "أوجد نقطة تقاطع المستقيم $L: x = 1 + t,\\; y = 3t,\\; z = 2 + t$ مع المستوى $2x + y + 2z = 12$.",
+        "steps": [
+          "نعوّض معادلات المستقيم في معادلة المستوى مباشرة: $2(1 + t) + 3t + 2(2 + t) = 12$.",
+          "نفك الأقواس: $2 + 2t + 3t + 4 + 2t = 12$.",
+          "نجمع حدود $t$ والثوابت: $7t + 6 = 12$.",
+          "نحل لإيجاد $t$: $7t = 6 \\implies t = \\frac{6}{7}$.",
+          "نعوّض $t = \\frac{6}{7}$ في معادلات المستقيم: $x = \\frac{13}{7}$ و $y = \\frac{18}{7}$ و $z = \\frac{20}{7}$.",
+          "تحقق سريع في معادلة المستوى: $\\frac{26}{7} + \\frac{18}{7} + \\frac{40}{7} = \\frac{84}{7} = 12$ ✓."
+        ],
+        "result": "$P\\left(\\frac{13}{7},\\; \\frac{18}{7},\\; \\frac{20}{7}\\right)$",
+        "tip": "عوّض النقطة الناتجة دائماً في معادلة المستوى؛ إذا طابق الناتج الطرف الأيمن ($12$) فحلّك مضمون.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.3 — البعد بين نقطة ومستقيم في الفضاء",
+        "problem": "أوجد أقصر مسافة من النقطة $S(1, 1, 5)$ إلى المستقيم $L: x = 2t,\\; y = 2 - t,\\; z = 1 + 2t$.",
+        "steps": [
+          "نأخذ نقطة على المستقيم (عند $t = 0$): $P_0(0, 2, 1)$ ومتجه الاتجاه $\\vec{V} = \\langle 2, -1, 2 \\rangle$.",
+          "نكوّن المتجه الواصل $\\overrightarrow{P_0S} = \\langle 1, -1, 4 \\rangle$.",
+          "نحسب الضرب الاتجاهي $\\overrightarrow{P_0S} \\times \\vec{V} = \\langle 2, 6, 1 \\rangle$.",
+          "نحسب الطولين: $\\|\\overrightarrow{P_0S} \\times \\vec{V}\\| = \\sqrt{4+36+1} = \\sqrt{41}$ و $\\|\\vec{V}\\| = \\sqrt{4+1+4} = 3$.",
+          "نطبق قانون البعد: $d = \\frac{\\|\\overrightarrow{P_0S} \\times \\vec{V}\\|}{\\|\\vec{V}\\|} = \\frac{\\sqrt{41}}{3} \\approx 2.134$."
+        ],
+        "result": "$d = \\frac{\\sqrt{41}}{3} \\approx 2.134$",
+        "tip": "المعنى الهندسي: مقدار الضرب الاتجاهي يساوي مساحة متوازي الأضلاع (القاعدة × الارتفاع)، وعند القسمة على القاعدة $\\|\\vec{V}\\|$ نحصل على الارتفاع العمودي $d$.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.4 — معادلة مستقيم يمر بنقطتين",
+        "problem": "أوجد المعادلات البارامترية للمستقيم المار بالنقطتين $A(2, 4, 1)$ و $B(5, 1, 7)$.",
+        "steps": [
+          "نحسب متجه الاتجاه من $A$ إلى $B$: $\\vec{V} = \\overrightarrow{AB} = \\langle 5-2, 1-4, 7-1 \\rangle = \\langle 3, -3, 6 \\rangle$.",
+          "نختار النقطة $A(2, 4, 1)$ كنقطة انطلاق.",
+          "نكتب المعادلات البارامترية: $x = 2 + 3t$ و $y = 4 - 3t$ و $z = 1 + 6t$.",
+          "تحقق عند $t = 0$: نحصل على $A(2, 4, 1)$ ✓، وعند $t = 1$: نحصل على $B(5, 1, 7)$ ✓."
+        ],
+        "result": "$x = 2 + 3t,\\quad y = 4 - 3t,\\quad z = 1 + 6t$",
+        "tip": "تجربة $t=0$ و $t=1$ ذهنياً تؤكد فوراً أن المستقيم يمر بكلتا النقطتين المطلوبتين.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 3.5 — المسافة بين مستقيمين متوازيين",
+        "problem": "أوجد المسافة بين المستقيمين المتوازيين $L_1: x = 1 + t,\\; y = 2 - t,\\; z = 3t$ و $L_2: x = 2 + t,\\; y = -t,\\; z = 1 + 3t$.",
+        "steps": [
+          "نلاحظ أن للمستقيمين نفس متجه الاتجاه $\\vec{V} = \\langle 1, -1, 3 \\rangle$، مما يؤكد أنهما متوازيان.",
+          "نختار نقطة من كل مستقيم (عند $t = 0$): $P_1(1, 2, 0)$ من $L_1$ و $S(2, 0, 1)$ من $L_2$.",
+          "نكوّن المتجه $\\overrightarrow{P_1S} = \\langle 1, -2, 1 \\rangle$.",
+          "نحسب الضرب الاتجاهي $\\overrightarrow{P_1S} \\times \\vec{V} = \\langle -5, -2, 1 \\rangle$.",
+          "نحسب الطولين: $\\sqrt{25+4+1} = \\sqrt{30}$ و $\\|\\vec{V}\\| = \\sqrt{1+1+9} = \\sqrt{11}$.",
+          "نقسم لإيجاد المسافة العمودية: $d = \\sqrt{\\frac{30}{11}} \\approx 1.651$."
+        ],
+        "result": "$d = \\sqrt{\\frac{30}{11}} \\approx 1.651$",
+        "tip": "المسافة بين مستقيمين متوازيين هي ببساطة المسافة من أي نقطة على أحدهما إلى المستقيم الآخر باستخدام نفس قانون النقطة والمستقيم.",
+        "reelIdx": 3
+      },
+      {
+        "title": "مثال 4.1 — معادلة مستوى يمر بثلاث نقاط",
+        "problem": "أوجد معادلة المستوى المار بالنقاط $P_1(1, 1, -1)$ و $P_2(2, 0, 2)$ و $P_3(0, -2, 1)$.",
+        "steps": [
+          "نكوّن متجهين داخل المستوى انطلاقاً من $P_1$: $\\vec{A} = \\langle 1, -1, 3 \\rangle$ و $\\vec{B} = \\langle -1, -3, 2 \\rangle$.",
+          "نحسب المتجه العمودي على المستوى بالضرب الاتجاهي: $\\vec{N} = \\vec{A} \\times \\vec{B} = \\langle 7, -5, -4 \\rangle$.",
+          "نعوّض المتجه العمودي والنقطة $P_1(1, 1, -1)$ في معادلة المستوى: $7(x - 1) - 5(y - 1) - 4(z + 1) = 0$.",
+          "نفك الأقواس ونبسّط: $7x - 5y - 4z = 6$.",
+          "تحقق سريع بتعويض النقاط الثلاث: $P_1$: $7-5+4=6$ ✓، و $P_2$: $14-0-8=6$ ✓، و $P_3$: $0+10-4=6$ ✓."
+        ],
+        "result": "$7x - 5y - 4z = 6$",
+        "tip": "تعويض النقاط الثلاث في المعادلة النهائية يستغرق ثوانٍ ويضمن عدم وجود أي خطأ في الإشارات.",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.2 — مستوى عمودي على خط تقاطع مستويين",
+        "problem": "أوجد معادلة المستوى المار بالنقطة $P(2, 1, -1)$ والعمودي على خط تقاطع المستويين $2x + y - z = 3$ و $x + 2y + z = 2$.",
+        "steps": [
+          "نستخرج المتجهين العموديين للمستويين المعطيين: $\\vec{N}_1 = \\langle 2, 1, -1 \\rangle$ و $\\vec{N}_2 = \\langle 1, 2, 1 \\rangle$.",
+          "متجه اتجاه خط التقاطع هو $\\vec{N}_1 \\times \\vec{N}_2$، وبما أن مستوانا عمودي عليه فهو نفسه المتجه العمودي للمستوى المطلوب!",
+          "نحسب الضرب الاتجاهي: $\\vec{N} = \\langle 3, -3, 3 \\rangle$.",
+          "نبسّط المتجه بالقسمة على $3$ (نفس الاتجاه): $\\vec{N} = \\langle 1, -1, 1 \\rangle$.",
+          "نكتب معادلة المستوى المار بالنقطة $(2, 1, -1)$: $1(x-2) - 1(y-1) + 1(z+1) = 0 \\implies x - y + z = 0$."
+        ],
+        "result": "$x - y + z = 0$",
+        "tip": "تبسيط المتجه العمودي بالقسمة على العامل المشترك ($3$) يجعل الحسابات أسهل وأوضح دون تغيير المستوى.",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.3 — الزاوية بين مستويين وبُعد نقطة عن مستوى",
+        "problem": "(1) أوجد الزاوية الحادة بين المستويين $x + y + z = 5$ و $x + 2y + z = 7$. (2) أوجد المسافة من النقطة $P(1, 1, 1)$ إلى المستوى $2x - 3y + 7z = 11$.",
+        "steps": [
+          "الجزء (1): المتجهان العموديان هما $\\vec{N}_1 = \\langle 1, 1, 1 \\rangle$ و $\\vec{N}_2 = \\langle 1, 2, 1 \\rangle$.",
+          "نحسب الضرب النقطي والطولين: $\\vec{N}_1 \\cdot \\vec{N}_2 = 4$ و $\\|\\vec{N}_1\\| = \\sqrt{3}$ و $\\|\\vec{N}_2\\| = \\sqrt{6}$.",
+          "إذن $\\cos\\theta = \\frac{4}{3\\sqrt{2}} \\approx 0.9428 \\implies \\theta \\approx 19.47^\\circ$.",
+          "الجزء (2): نعيد كتابة المعادلة بالشكل $2x - 3y + 7z - 11 = 0$.",
+          "نطبق قانون بُعد نقطة عن مستوى: $d = \\frac{|2(1) - 3(1) + 7(1) - 11|}{\\sqrt{4 + 9 + 49}} = \\frac{|-5|}{\\sqrt{62}} = \\frac{5}{\\sqrt{62}} \\approx 0.635$."
+        ],
+        "result": "(1) $\\theta \\approx 19.47^\\circ$؛ $\\quad$ (2) $d = \\frac{5}{\\sqrt{62}} \\approx 0.635$",
+        "tip": "لا تنسَ نقل الثابت ($11$) إلى الطرف الأيسر قبل أخذ القيمة المطلقة في قانون المسافة بين نقطة ومستوى.",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.4 — المسافة بين مستويين متوازيين",
+        "problem": "أوجد المسافة بين المستويين المتوازيين $2x - 2y + z = 5$ و $2x - 2y + z = 20$.",
+        "steps": [
+          "نتأكد من أن معاملات $(x, y, z)$ متطابقة في المعادلتين: $(2, -2, 1)$.",
+          "نحدد الثابتين: $d_1 = 5$ و $d_2 = 20$.",
+          "نحسب طول المتجه العمودي المشترك: $\\sqrt{2^2 + (-2)^2 + 1^2} = \\sqrt{9} = 3$.",
+          "نطبق القانون: $d = \\frac{|20 - 5|}{3} = \\frac{15}{3} = 5$."
+        ],
+        "result": "$d = 5$",
+        "tip": "قبل طرح الثابتين $|d_2 - d_1|$، تأكد دائماً أن معاملات $x$ و $y$ و $z$ متساوية تماماً في كلتا المعادلتين.",
+        "reelIdx": 4
+      },
+      {
+        "title": "مثال 4.5 — خط تقاطع مستويين",
+        "problem": "أوجد المعادلات البارامترية لخط تقاطع المستويين $x + y + z = 1$ و $x - 2y + 3z = 2$.",
+        "steps": [
+          "نستخرج المتجهين العموديين: $\\vec{N}_1 = \\langle 1, 1, 1 \\rangle$ و $\\vec{N}_2 = \\langle 1, -2, 3 \\rangle$.",
+          "نحسب متجه اتجاه خط التقاطع بالضرب الاتجاهي: $\\vec{V} = \\vec{N}_1 \\times \\vec{N}_2 = \\langle 5, -2, -3 \\rangle$.",
+          "نجد نقطة مشتركة بوضع $z = 0$: نحصل على النظام $x + y = 1$ و $x - 2y = 2$.",
+          "بطرح المعادلتين: $3y = -1 \\implies y = -\\frac{1}{3}$، ومنها $x = \\frac{4}{3}$. إذن النقطة هي $P_0\\left(\\frac{4}{3}, -\\frac{1}{3}, 0\\right)$.",
+          "نكتب المعادلات البارامترية: $x = \\frac{4}{3} + 5t$ و $y = -\\frac{1}{3} - 2t$ و $z = -3t$."
+        ],
+        "result": "$x = \\frac{4}{3} + 5t,\\quad y = -\\frac{1}{3} - 2t,\\quad z = -3t$",
+        "tip": "تحقق سريع: معاملات $t$ في كلا المستويين تُلغي بعضها ($5-2-3=0$ و $5+4-9=0$) مما يؤكد وقوع المستقيم بالكامل في كلا المستويين.",
+        "reelIdx": 4
       }
     ],
     "practice": [
@@ -4684,7 +5344,8 @@
           "<strong>أكبر فخ امتحاني:</strong> طبّع $\\vec{v}$ بقسمته على طوله $\\|\\vec{v}\\|$ دائماً قبل الضرب النقطي!"
         ],
         "result": "$$D_{\\hat{u}}f(1,0,0) = \\frac{2}{3}$$",
-        "tip": "نسيان قسمة $\\vec{v}$ على $\\|\\vec{v}\\| = 3$ هو الخطأ الأول في أسئلة المشتقات الاتجاهية!"
+        "tip": "نسيان قسمة $\\vec{v}$ على $\\|\\vec{v}\\| = 3$ هو الخطأ الأول في أسئلة المشتقات الاتجاهية!",
+        "reelIdx": 0
       },
       {
         "title": "مثال 1.2 — أقصى معدل تغير (دوال زائدية) (P105)",
@@ -4699,21 +5360,36 @@
           "<strong>متطابقة مهمة:</strong> تذكّر $\\sinh^2(u)+1=\\cosh^2(u)$ لتبسيط الجذر."
         ],
         "result": "$$\\|\\nabla f(1,1)\\| = \\sqrt{2}\\cosh(1) \\approx 2.182$$",
-        "tip": "استخدم المتطابقة الزائدية $\\sinh^2(u)+1=\\cosh^2(u)$ لتبسيط الجذر بأناقة!"
+        "tip": "استخدم المتطابقة الزائدية $\\sinh^2(u)+1=\\cosh^2(u)$ لتبسيط الجذر بأناقة!",
+        "reelIdx": 1
       },
       {
-        "title": "مثال 2.1 و 2.2 — المستوى المماس والخط العمودي (P107)",
-        "problem": "أوجد المستوى المماس والخط العمودي للسطح $x^3+2y^2+z^3+3xyz=7$ عند $(1,1,1)$.",
+        "title": "مثال 2.1 — المستوى المماس والعمود (سطح ضمني)",
+        "problem": "أوجد معادلتي المستوى المماس والمستقيم العمودي للسطح $x^3 + 2y^2 + z^3 + 3xyz = 7$ عند النقطة $P_0(1, 1, 1)$.",
         "steps": [
-          "<strong>لماذا التدرج يعطي المستوى المماس؟</strong> لأنه يكون عمودياً تماماً على السطح عند $P_0$، فهو المتجه العمودي $\\vec{N}$!",
-          "نكتب $F=x^3+2y^2+z^3+3xyz-7=0$ ونجد $F_x=3x^2+3yz$، $F_y=4y+3xz$، $F_z=3z^2+3xy$.",
-          "عند $(1,1,1)$: $\\vec{N} = \\langle 6, 7, 6\\rangle$.",
-          "المستوى المماس: $6(x-1)+7(y-1)+6(z-1)=0 \\implies 6x+7y+6z = 19$.",
-          "الخط العمودي: $\\frac{x-1}{6}=\\frac{y-1}{7}=\\frac{z-1}{6}$.",
-          "<strong>تحقق سريع:</strong> عوّض $(1,1,1)$ في $6x+7y+6z=19$: الناتج $19\\;\\checkmark$."
+          "نكتب السطح بصيغة دالة ضمنية: $F(x, y, z) = x^3 + 2y^2 + z^3 + 3xyz - 7 = 0$.",
+          "نحسب المشتقات الجزئية الثلاث: $F_x = 3x^2 + 3yz$، و $F_y = 4y + 3xz$، و $F_z = 3z^2 + 3xy$.",
+          "نعوّض النقطة $(1, 1, 1)$ لإيجاد متجه التدرج العمودي: $\\vec{N} = \\nabla F(1, 1, 1) = \\langle 6, 7, 6 \\rangle$.",
+          "نكتب معادلة المستوى المماس: $6(x - 1) + 7(y - 1) + 6(z - 1) = 0 \\implies 6x + 7y + 6z = 19$.",
+          "نكتب معادلة المستقيم العمودي: $\\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6}$."
         ],
-        "result": "$$6x+7y+6z=19, \\qquad \\frac{x-1}{6}=\\frac{y-1}{7}=\\frac{z-1}{6}$$",
-        "tip": "تحقق أن $P_0(1,1,1)$ تقع على المستوى: $6+7+6 = 19\\;\\checkmark$."
+        "result": "المستوى المماس: $6x + 7y + 6z = 19$؛ المستقيم العمودي: $\\frac{x-1}{6} = \\frac{y-1}{7} = \\frac{z-1}{6}$",
+        "tip": "متجه التدرج $\\nabla F(P_0)$ يُستخدم مرتين: معاملات لمعادلة المستوى المماس، ومقامات لمعادلة المستقيم العمودي.",
+        "reelIdx": 2
+      },
+      {
+        "title": "مثال 2.2 — المستوى المماس لسطح صريح $z = f(x, y)$",
+        "problem": "أوجد معادلة المستوى المماس للسطح $z = x\\sec(y) + y\\sinh(x)$ عند النقطة $P_0(0, 0, 0)$.",
+        "steps": [
+          "نتأكد من وقوع النقطة على السطح: $f(0, 0) = 0\\cdot 1 + 0\\cdot 0 = 0$ ✓.",
+          "نحسب المشتقة الجزئية بالنسبة إلى $x$: $f_x = \\sec(y) + y\\cosh(x)$.",
+          "نحسب المشتقة الجزئية بالنسبة إلى $y$: $f_y = x\\sec(y)\\tan(y) + \\sinh(x)$.",
+          "نعوّض $(0, 0)$ (تذكّر أن $\\sec 0 = 1$ و $\\tan 0 = 0$ و $\\sinh 0 = 0$ و $\\cosh 0 = 1$): $f_x(0,0) = 1$ و $f_y(0,0) = 0$.",
+          "نعوّض في قانون المستوى المماس $z - z_0 = f_x(x-x_0) + f_y(y-y_0)$: نحصل على $z = x$ (أو $x - z = 0$)."
+        ],
+        "result": "$z = x$ (أو $x - z = 0$)",
+        "tip": "عند نقطة الأصل يميل السطح بميل $1$ باتجاه $x$ ويكون أفقياً تماماً باتجاه $y$، لذلك معادلة المماس ببساطة $z = x$.",
+        "reelIdx": 2
       },
       {
         "title": "مثال 3.1 — حركة الحلزون الدائري (P109)",
@@ -4727,7 +5403,8 @@
           "<strong>الفرق بين الانطلاق والسرعة:</strong> السرعة متجه، والانطلاق هو مقدارها الموجب $\\|\\vec{v}(t)\\|$."
         ],
         "result": "$$v = 2\\sqrt{13}\\,\\text{m/s}, \\qquad \\mathbf{T}\\!\\left(\\frac{\\pi}{4}\\right) = \\left\\langle -\\frac{3}{\\sqrt{13}}, 0, \\frac{2}{\\sqrt{13}}\\right\\rangle$$",
-        "tip": "تحقق أن مقدار $\\vec{T}$ يساوي $1$: $\\sqrt{\\frac{9}{13}+\\frac{4}{13}} = 1\\;\\checkmark$."
+        "tip": "تحقق أن مقدار $\\vec{T}$ يساوي $1$: $\\sqrt{\\frac{9}{13}+\\frac{4}{13}} = 1\\;\\checkmark$.",
+        "reelIdx": 3
       },
       {
         "title": "مثال 3.2 — مسار مسبار فضائي (P110)",
@@ -4741,7 +5418,8 @@
           "<strong>تحقق عند $t=0$:</strong> تذكّر $\\sinh(0)=0$ و $\\cosh(0)=1$."
         ],
         "result": "$\\vec{v}(0)=\\langle 2,0,1\\rangle \\mid \\|\\vec{v}(0)\\|=\\sqrt{5}\\approx 2.236 \\mid \\vec{a}(0)=\\langle 0,4,0\\rangle$",
-        "tip": "مشتقة $(1+t^2)^{-1}$ في مركّبة $\\mathbf{k}$ هي $-\\frac{2t}{(1+t^2)^2}$ بقاعدة السلسلة."
+        "tip": "مشتقة $(1+t^2)^{-1}$ في مركّبة $\\mathbf{k}$ هي $-\\frac{2t}{(1+t^2)^2}$ بقاعدة السلسلة.",
+        "reelIdx": 4
       }
     ],
     "practice": [
