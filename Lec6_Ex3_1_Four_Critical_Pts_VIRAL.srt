@@ -1,35 +1,19 @@
 1
-00:00:00,000 --> 00:00:12,020
-Four critical points in one exam classic: f = x^3 + 3xy^2 - 15x - 12y.
+00:00:00,000 --> 00:00:22,860
+Ex 3.1: Find and classify all local minima, maxima, and saddle points of f(x,y) = x³ + 3xy² − 15x − 12y.
 
 2
-00:00:12,020 --> 00:00:21,035
-Set f_x = 0 and divide by 3 to get x^2 + y^2 = 5.
+00:00:22,860 --> 00:00:56,870
+Set f_x = 0 and f_y = 0, then divide by 3 and 6 to get x² + y² = 5 and xy = 2.
 
 3
-00:00:21,035 --> 00:00:30,050
-Set f_y = 0 and divide by 6 to get xy = 2.
+00:00:56,870 --> 00:01:46,320
+Substitute y = 2/x, solve x⁴ − 5x² + 4 = 0 → (x²−1)(x²−4)=0 → 4 critical points!
 
 4
-00:00:30,050 --> 00:00:43,002
-Isolate y = 2/x and plug into x^2 + y^2 = 5 to get x^2 + 4/x^2 = 5.
+00:01:46,320 --> 00:02:24,180
+Compute f_xx = 6x, f_yy = 6x, f_xy = 6y → D = 36(x² − y²). Quick check: at (1,2), D < 0!
 
 5
-00:00:43,002 --> 00:00:53,364
-Multiply by x^2 and factor: (x^2 - 1)(x^2 - 4) = 0.
-
-6
-00:00:53,364 --> 00:01:02,430
-Pair each x = ±1, ±2 with y = 2/x: (1,2), (-1,-2), (2,1), (-2,-1)!
-
-7
-00:01:02,430 --> 00:01:21,402
-Compute Hessian: D = 36(x^2 - y^2) using f_xx = f_yy = 6x, f_xy = 6y.
-
-8
-00:01:21,402 --> 00:01:36,580
-(1,2) and (-1,-2) have D = -108 < 0: Saddles with f = -26 and +26.
-
-9
-00:01:36,580 --> 00:01:49,860
-(2,1) has D = +108, f_xx = 12: Min (-28). (-2,-1) has f_xx = -12: Max (+28)!
+00:02:24,180 --> 00:03:10,630
+Saddles: (1,2,-26) & (-1,-2,26). Local Min: (2,1,-28). Local Max: (-2,-1,28)!
