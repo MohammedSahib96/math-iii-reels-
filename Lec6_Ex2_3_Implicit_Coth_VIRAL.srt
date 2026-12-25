@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:30,480
+Move 3 to the left: F = x·cosh(z) + y·sech(z) + coth⁻¹(xz) − 3 = 0.
+
+2
+00:00:30,480 --> 00:01:05,800
+Compute F_x, F_y = sech(z), and F_z holding the other two variables constant.
+
+3
+00:01:05,800 --> 00:01:31,000
+∂z/∂x = −F_x / F_z and ∂z/∂y = −F_y / F_z. Lecture 6 is now 8/8 1-to-1!
