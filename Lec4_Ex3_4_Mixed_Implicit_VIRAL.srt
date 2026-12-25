@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,290
+x = u sin²v and y = u cos²v.
+
+2
+00:00:12,290 --> 00:00:24,580
+So w_u = f_x sin²v + f_y cos²v.
+
+3
+00:00:24,580 --> 00:00:35,490
+Both trig derivatives share sin(2v).
+
+4
+00:00:35,490 --> 00:00:46,400
+Factor sin(2v) out for the exact mixed partial!
+
+5
+00:00:46,400 --> 00:01:00,220
+Ex 4.1 at (0,1,1): z_x = -2 and z_y = -1.
+
+6
+00:01:00,220 --> 00:01:14,040
+Ex 4.2: apply -F_x / F_z cleanly!

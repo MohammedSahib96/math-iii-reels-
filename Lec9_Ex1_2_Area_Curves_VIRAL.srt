@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:10,635
+Curves intersect at x = 0 and x = 2.
+
+2
+00:00:10,635 --> 00:00:21,270
+2x sits above x² on [0,2].
+
+3
+00:00:21,270 --> 00:00:31,830
+Inner integral of 1 dy gives top minus bottom: 2x - x².
+
+4
+00:00:31,830 --> 00:00:48,570
+4 - 8/3 = 4/3 square units!

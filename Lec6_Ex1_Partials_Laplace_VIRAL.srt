@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:12,340
+Differentiate all three terms w.r.t. x.
+
+2
+00:00:12,340 --> 00:00:24,680
+Watch the minus signs on cot⁻¹ and csch!
+
+3
+00:00:24,680 --> 00:00:31,275
+For y, the cot⁻¹ term flips positive!
+
+4
+00:00:31,275 --> 00:00:37,870
+Complete partial f_y!
+
+5
+00:00:37,870 --> 00:00:50,382
+Twice in x gives -4u.
+
+6
+00:00:50,382 --> 00:01:00,392
+Twice in y gives +4u.
+
+7
+00:01:00,392 --> 00:01:09,150
+Sum = 0. Laplace verified!

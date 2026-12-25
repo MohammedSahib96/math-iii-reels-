@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:14,055
+Ex 4.1: cross two edges for normal N.
+
+2
+00:00:14,055 --> 00:00:28,110
+Ex 4.2: cross the two plane normals!
+
+3
+00:00:28,110 --> 00:00:42,290
+Ex 4.3: angle ≈ 19.47°, point-plane dist = 5/√62.
+
+4
+00:00:42,290 --> 00:00:56,470
+Ex 4.4: parallel planes dist = 5 units!
+
+5
+00:00:56,470 --> 00:01:08,230
+Cross normals to get direction V = ⟨5,-2,-3⟩.
+
+6
+00:01:08,230 --> 00:01:19,990
+Set z=0 to get point (4/3, -1/3, 0)!

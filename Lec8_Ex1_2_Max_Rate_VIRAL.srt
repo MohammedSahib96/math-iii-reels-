@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,955
+Compute f_x and f_y using chain rule.
+
+2
+00:00:12,955 --> 00:00:25,910
+Opposite signs on the fraction!
+
+3
+00:00:25,910 --> 00:00:33,645
+At (1,1), the fraction becomes 1.
+
+4
+00:00:33,645 --> 00:00:41,380
+∇f(1,1) = ⟨sinh(1)-1, sinh(1)+1⟩.
+
+5
+00:00:41,380 --> 00:00:52,460
+Squaring cancels ±2sinh(1).
+
+6
+00:00:52,460 --> 00:01:03,540
+Use 1+sinh²=cosh² → √2 cosh(1) ≈ 2.182!

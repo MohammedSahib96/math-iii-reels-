@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,380
+Solve plane equation for z.
+
+2
+00:00:12,380 --> 00:00:24,760
+Minimize distance squared to avoid square roots.
+
+3
+00:00:24,760 --> 00:00:36,990
+Set f_x = 0 and f_y = 0 to get a 2×2 system.
+
+4
+00:00:36,990 --> 00:00:49,220
+Solution: x = 2, y = 3, and z = -1.
+
+5
+00:00:49,220 --> 00:01:01,870
+D = 56 > 0 and f_xx = 10 > 0 confirms a minimum.
+
+6
+00:01:01,870 --> 00:01:14,520
+d_min = √(4 + 9 + 1) = √14!

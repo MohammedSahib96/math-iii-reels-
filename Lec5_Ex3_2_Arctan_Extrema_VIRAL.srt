@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,960
+Set both first partials equal to zero.
+
+2
+00:00:10,960 --> 00:00:21,920
+Notice the symmetry between x and y.
+
+3
+00:00:21,920 --> 00:00:36,625
+Only real critical point is (0,0).
+
+4
+00:00:36,625 --> 00:00:51,330
+D = (-1)(-1) - 1² = 0 — inconclusive!
+
+5
+00:00:51,330 --> 00:01:03,660
+Use arctan(u) ≤ u and xy ≤ ½(x²+y²).
+
+6
+00:01:03,660 --> 00:01:15,990
+f(x,y) ≤ 0 everywhere → Local Max at (0,0,0)!
