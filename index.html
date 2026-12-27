@@ -2445,7 +2445,7 @@
     "id": "extra",
     "num": "EX",
     "title": "Extra Questions — Midterm Exams (2026–2027)",
-    "pdfPages": "Pages 120–124 (5 Scanned Midterm Exam Papers)",
+    "pdfPages": "Pages 120–124 + 5 Midterm 2 Sheets (31 Questions)",
     "accent": "yellow",
     "coverageNote": "Contains ALL 15 official midterm exam questions from the last 5 scanned pages of math_3.pdf: AI & Robotics Dept. (Morning P120, Evening-A P121, Evening-B P122) and Computer Eng. Dept. (Morning P123, Evening P124). Every single problem is solved clearly and step by step, clearly and step by step, without skipping any algebra!",
     "realLife": [
@@ -2691,6 +2691,236 @@
         "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\sinh(z) + \\frac{z}{1 + x^2z^2}}{x\\cosh(z) - y\\operatorname{csch}^2(z) + \\frac{x}{1 + x^2z^2}}$$",
         "tip": "The #1 mistake on this question is forgetting the minus sign in $-\\frac{f_x}{f_z}$ or writing $+y\\operatorname{csch}^2(z)$ instead of $-y\\operatorname{csch}^2(z)$!"
       }
+    ,
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-A1) — Q1: Clairaut's Theorem Check",
+      "problem": "AI & Robotics Dept. (EVE-A1, Midterm Exam 2 / 2026–2027): Verify whether the function $u = \\sqrt{x^2 + y^2} + y\\sec(x)$ satisfies Clairaut's theorem or not.",
+      "steps": [
+            "Recall what <strong>Clairaut's Theorem</strong> says: a function $u(x,y)$ satisfies Clairaut's theorem if its mixed second partial derivatives are equal, meaning $$u_{xy} = u_{yx}$$ (on the region where both are continuous, here $(x,y) \\neq (0,0)$ and $\\cos(x) \\neq 0$).",
+            "Rewrite the square root as a power so it is easier to differentiate: $$u(x,y) = (x^2 + y^2)^{1/2} + y\\sec(x)$$",
+            "<strong>Path 1 — Find $u_x$ first</strong> (treat $y$ as a constant). For $(x^2+y^2)^{1/2}$, apply the chain rule: bring down $\\frac{1}{2}$, subtract $1$ from the power to get $-\\frac{1}{2}$, and multiply by $\\frac{\\partial}{\\partial x}(x^2+y^2) = 2x$. Recall $\\frac{d}{dx}[\\sec(x)] = \\sec(x)\\tan(x)$: $$u_x = \\frac{1}{2}(x^2+y^2)^{-1/2}(2x) + y\\sec(x)\\tan(x) = x(x^2+y^2)^{-1/2} + y\\sec(x)\\tan(x)$$",
+            "<strong>Differentiate $u_x$ with respect to $y$</strong> to get $u_{xy}$ (now treat $x$ as a constant). Notice $x$ and $\\sec(x)\\tan(x)$ stay constant: $$u_{xy} = x \\cdot \\left(-\\frac{1}{2}\\right)(x^2+y^2)^{-3/2}(2y) + (1)\\sec(x)\\tan(x) = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x)$$",
+            "<strong>Path 2 — Find $u_y$ first</strong> (treat $x$ as a constant). For $y\\sec(x)$, $\\sec(x)$ is just a constant multiplier, so its derivative with respect to $y$ is simply $\\sec(x)$: $$u_y = \\frac{1}{2}(x^2+y^2)^{-1/2}(2y) + \\sec(x) = y(x^2+y^2)^{-1/2} + \\sec(x)$$",
+            "<strong>Differentiate $u_y$ with respect to $x$</strong> to get $u_{yx}$ (now treat $y$ as a constant): $$u_{yx} = y \\cdot \\left(-\\frac{1}{2}\\right)(x^2+y^2)^{-3/2}(2x) + \\sec(x)\\tan(x) = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x)$$",
+            "Compare the two results term by term: $$u_{xy} = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x) = u_{yx}$$ Both sides are completely identical! Also remember $\\sec(x)\\tan(x) = \\frac{\\sin(x)}{\\cos^2(x)}$."
+      ],
+      "result": "$$u_{xy} = u_{yx} = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x) \\quad \\Longrightarrow \\quad \\textbf{YES, satisfies Clairaut's theorem}$$",
+      "tip": "Domain note: both mixed partials are continuous everywhere except $(x,y)=(0,0)$ and where $\\cos(x)=0$ ($x = \\frac{\\pi}{2} + k\\pi$)."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-A1) — Q2: Vector Projection, Angle & Distance to Line",
+      "problem": "AI & Robotics Dept. (EVE-A1, Midterm Exam 2 / 2026–2027): Given the vectors $\\vec{n} = (1, 1, 0)$ and $\\vec{m} = (1, 0, 1)$, find $\\operatorname{proj}_{\\vec{n}}^{\\vec{m}}$ and the angle between them. Also find the distance between $P_1(2, 3, 1)$ and the line $x = 1 + t,\\; y = 1 - t,\\; z = 1$.",
+      "steps": [
+            "<strong>Part A — Dot product and magnitudes:</strong> First compute $\\vec{m} \\cdot \\vec{n}$ by multiplying matching components and adding: $$\\vec{m} \\cdot \\vec{n} = (1)(1) + (0)(1) + (1)(0) = 1 + 0 + 0 = 1$$",
+            "Find the squared lengths and lengths of both vectors: $$|\\vec{n}|^2 = 1^2 + 1^2 + 0^2 = 2 \\implies |\\vec{n}| = \\sqrt{2}$$ $$|\\vec{m}|^2 = 1^2 + 0^2 + 1^2 = 2 \\implies |\\vec{m}| = \\sqrt{2}$$",
+            "<strong>Part B — Projection of $\\vec{m}$ onto $\\vec{n}$:</strong> Remember the subscript vector ($\\vec{n}$) goes in the denominator and outside the fraction: $$\\operatorname{proj}_{\\vec{n}}^{\\vec{m}} = \\frac{\\vec{m}\\cdot\\vec{n}}{|\\vec{n}|^2}\\,\\vec{n} = \\frac{1}{2}(1, 1, 0) = \\left(\\frac{1}{2},\\, \\frac{1}{2},\\, 0\\right)$$",
+            "<strong>Part C — Angle $\\theta$ between $\\vec{m}$ and $\\vec{n}$:</strong> Use $\\cos\\theta = \\frac{\\vec{m}\\cdot\\vec{n}}{|\\vec{m}||\\vec{n}|}$: $$\\cos\\theta = \\frac{1}{\\sqrt{2}\\cdot\\sqrt{2}} = \\frac{1}{2} \\implies \\theta = \\cos^{-1}\\!\\left(\\frac{1}{2}\\right) = 60^\\circ = \\frac{\\pi}{3}\\text{ rad}$$",
+            "<strong>Part D — Distance from point $P_1(2,3,1)$ to line $L$:</strong> From $x=1+t,\\; y=1-t,\\; z=1$, read off a point on the line $P_0(1,1,1)$ (at $t=0$) and the direction vector $\\vec{v} = (1, -1, 0)$ (coefficients of $t$).",
+            "Form the vector $\\overrightarrow{P_0 P_1} = P_1 - P_0$: $$\\overrightarrow{P_0 P_1} = (2-1,\\; 3-1,\\; 1-1) = (1, 2, 0)$$",
+            "Compute the cross product $\\overrightarrow{P_0 P_1} \\times \\vec{v}$: $$\\overrightarrow{P_0 P_1} \\times \\vec{v} = \\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\1&2&0\\\\1&-1&0\\end{vmatrix} = \\mathbf{i}(0-0) - \\mathbf{j}(0-0) + \\mathbf{k}((1)(-1) - (2)(1)) = (0, 0, -3)$$",
+            "Apply the point-to-line distance formula $d = \\frac{|\\overrightarrow{P_0 P_1} \\times \\vec{v}|}{|\\vec{v}|}$: $$|\\overrightarrow{P_0 P_1} \\times \\vec{v}| = \\sqrt{0^2+0^2+(-3)^2} = 3, \\qquad |\\vec{v}| = \\sqrt{1^2+(-1)^2+0^2} = \\sqrt{2}$$ $$d = \\frac{3}{\\sqrt{2}} = \\frac{3\\sqrt{2}}{2} \\approx 2.121\\text{ units}$$"
+      ],
+      "result": "$$\\operatorname{proj}_{\\vec{n}}^{\\vec{m}} = \\left(\\frac{1}{2}, \\frac{1}{2}, 0\\right), \\quad \\theta = 60^\\circ, \\quad d = \\frac{3}{\\sqrt{2}} = \\frac{3\\sqrt{2}}{2} \\approx 2.121$$",
+      "tip": "Always double-check which vector is the base (subscript) of the projection — $\\operatorname{proj}_{\\vec{n}}^{\\vec{m}}$ points along $\\vec{n}$, NOT $\\vec{m}$."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-A1) — Q3: Implicit Partial Derivative ∂z/∂x",
+      "problem": "AI & Robotics Dept. (EVE-A1, Midterm Exam 2 / 2026–2027): Find $\\left(\\frac{\\partial z}{\\partial x}\\right)$ for the surface defined implicitly by: $y e^{xz} - 2yz^2 + \\sin^{-1}(xz) = 4$.",
+      "steps": [
+            "Move every term to the left side to define $F(x,y,z) = 0$: $$F(x,y,z) = y e^{xz} - 2yz^2 + \\sin^{-1}(xz) - 4 = 0$$",
+            "Recall the implicit partial derivative formula (never forget the minus sign!): $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$$",
+            "<strong>Step 1 — Compute $F_x$</strong> (treat $y$ and $z$ as constants). Differentiate each term with respect to $x$: <br>• $\\frac{\\partial}{\\partial x}(y e^{xz}) = y e^{xz} \\cdot \\frac{\\partial}{\\partial x}(xz) = yz e^{xz}$ <br>• $\\frac{\\partial}{\\partial x}(-2yz^2) = 0$ (no $x$!) <br>• $\\frac{\\partial}{\\partial x}[\\sin^{-1}(xz)] = \\frac{1}{\\sqrt{1-(xz)^2}} \\cdot \\frac{\\partial}{\\partial x}(xz) = \\frac{z}{\\sqrt{1-x^2z^2}}$ <br>• $\\frac{\\partial}{\\partial x}(-4) = 0$",
+            "Combine to get $F_x$: $$F_x = yz e^{xz} + \\frac{z}{\\sqrt{1 - x^2 z^2}}$$",
+            "<strong>Step 2 — Compute $F_z$</strong> (now treat $x$ and $y$ as constants). Differentiate each term with respect to $z$: <br>• $\\frac{\\partial}{\\partial z}(y e^{xz}) = y e^{xz} \\cdot x = xy e^{xz}$ <br>• $\\frac{\\partial}{\\partial z}(-2yz^2) = -4yz$ <br>• $\\frac{\\partial}{\\partial z}[\\sin^{-1}(xz)] = \\frac{x}{\\sqrt{1 - x^2 z^2}}$ <br>• $\\frac{\\partial}{\\partial z}(-4) = 0$",
+            "Combine to get $F_z$: $$F_z = xy e^{xz} - 4yz + \\frac{x}{\\sqrt{1 - x^2 z^2}}$$",
+            "<strong>Step 3 — Substitute into $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{yz e^{xz} + \\frac{z}{\\sqrt{1-x^2z^2}}}{xy e^{xz} - 4yz + \\frac{x}{\\sqrt{1-x^2z^2}}}$$"
+      ],
+      "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{yz e^{xz} + \\frac{z}{\\sqrt{1 - x^2 z^2}}}{xy e^{xz} - 4yz + \\frac{x}{\\sqrt{1 - x^2 z^2}}}$$",
+      "tip": "You can also multiply top and bottom by $\\sqrt{1-x^2z^2}$ to clear the nested fraction — both forms are 100% equivalent!"
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-A2) — Q1: Shortest Distance from Origin to Plane",
+      "problem": "AI & Robotics Dept. (EVE-A2, Midterm Exam 2 / 2026–2027): What would be the shortest distance from the origin point to the plane defined by $(x - 2y + z = 6)$?",
+      "steps": [
+            "Rewrite the plane equation in standard form $Ax + By + Cz + D = 0$: $$x - 2y + z - 6 = 0$$ So $A = 1$, $B = -2$, $C = 1$, and $D = -6$.",
+            "Identify the given point: the origin is $P_0(x_0, y_0, z_0) = (0, 0, 0)$.",
+            "Write the point-to-plane shortest distance formula: $$d = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$$",
+            "Substitute $(0, 0, 0)$ into the numerator and $(A, B, C) = (1, -2, 1)$ into the denominator: $$d = \\frac{|(1)(0) + (-2)(0) + (1)(0) - 6|}{\\sqrt{1^2 + (-2)^2 + 1^2}} = \\frac{|-6|}{\\sqrt{1 + 4 + 1}} = \\frac{6}{\\sqrt{6}}$$",
+            "Rationalize the denominator: $$d = \\frac{6}{\\sqrt{6}} \\cdot \\frac{\\sqrt{6}}{\\sqrt{6}} = \\frac{6\\sqrt{6}}{6} = \\sqrt{6} \\approx 2.449\\text{ units}$$"
+      ],
+      "result": "$$d = \\sqrt{6} \\approx 2.449\\text{ units}$$",
+      "tip": "Quick shortcut for distance from the origin to $Ax+By+Cz=c$: it is always just $\\frac{|c|}{\\sqrt{A^2+B^2+C^2}}$."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-A2) — Q2: Vector Projection, Angle & Distance to Plane",
+      "problem": "AI & Robotics Dept. (EVE-A2, Midterm Exam 2 / 2026–2027): Given the vectors $\\vec{r} = (1, 2, 2)$ and $\\vec{s} = (2, 2, 0)$, find $\\operatorname{proj}_{\\vec{s}}^{\\vec{r}}$ and the angle between them. Also find the distance between $P_1(2, -1, 4)$ and the plane $2x + 3y - 6z = -9$.",
+      "steps": [
+            "<strong>Part A — Dot product and magnitudes:</strong> $$\\vec{r} \\cdot \\vec{s} = (1)(2) + (2)(2) + (2)(0) = 2 + 4 + 0 = 6$$ $$|\\vec{r}| = \\sqrt{1^2+2^2+2^2} = \\sqrt{9} = 3, \\qquad |\\vec{s}|^2 = 2^2+2^2+0^2 = 8 \\implies |\\vec{s}| = 2\\sqrt{2}$$",
+            "<strong>Part B — Projection of $\\vec{r}$ onto $\\vec{s}$:</strong> $$\\operatorname{proj}_{\\vec{s}}^{\\vec{r}} = \\frac{\\vec{r}\\cdot\\vec{s}}{|\\vec{s}|^2}\\,\\vec{s} = \\frac{6}{8}(2, 2, 0) = \\frac{3}{4}(2, 2, 0) = \\left(\\frac{3}{2},\\, \\frac{3}{2},\\, 0\\right)$$",
+            "<strong>Part C — Angle $\\theta$ between $\\vec{r}$ and $\\vec{s}$:</strong> $$\\cos\\theta = \\frac{\\vec{r}\\cdot\\vec{s}}{|\\vec{r}||\\vec{s}|} = \\frac{6}{3\\cdot 2\\sqrt{2}} = \\frac{6}{6\\sqrt{2}} = \\frac{1}{\\sqrt{2}}$$ $$\\theta = \\cos^{-1}\\!\\left(\\frac{1}{\\sqrt{2}}\\right) = 45^\\circ = \\frac{\\pi}{4}\\text{ rad}$$",
+            "<strong>Part D — Distance from $P_1(2, -1, 4)$ to plane $2x + 3y - 6z = -9$:</strong> First move $-9$ to the left side to get standard form: $$2x + 3y - 6z + 9 = 0$$ So $A=2,\\; B=3,\\; C=-6,\\; D=+9$.",
+            "Plug $P_1(2, -1, 4)$ into the distance formula: $$d = \\frac{|2(2) + 3(-1) - 6(4) + 9|}{\\sqrt{2^2 + 3^2 + (-6)^2}} = \\frac{|4 - 3 - 24 + 9|}{\\sqrt{4 + 9 + 36}} = \\frac{|-14|}{\\sqrt{49}} = \\frac{14}{7} = 2\\text{ units}$$"
+      ],
+      "result": "$$\\operatorname{proj}_{\\vec{s}}^{\\vec{r}} = \\left(\\frac{3}{2}, \\frac{3}{2}, 0\\right), \\quad \\theta = 45^\\circ, \\quad d = 2\\text{ units}$$",
+      "tip": "Classic exam trap: rewriting $2x+3y-6z=-9$ as $2x+3y-6z+9=0$ — using $-9$ instead of $+9$ gives the wrong distance!"
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-A2) — Q3: Laplace's Equation Check",
+      "problem": "AI & Robotics Dept. (EVE-A2, Midterm Exam 2 / 2026–2027): Verify whether the function $u = \\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + x^3 - 3xy^2$ satisfies Laplacian's equation ($u_{xx} + u_{yy} = 0$) or not.",
+      "steps": [
+            "Recall <strong>Laplace's Equation</strong> in 2D: $$\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} = 0$$",
+            "Recall the inverse cotangent derivative: $\\frac{d}{dw}[\\cot^{-1}(w)] = -\\frac{1}{1+w^2}$. Here $w = \\frac{y}{x}$, so: $$\\frac{1}{1 + (y/x)^2} = \\frac{x^2}{x^2 + y^2}$$",
+            "<strong>Step 1 — Compute $u_x$:</strong> Since $\\frac{\\partial}{\\partial x}\\left(\\frac{y}{x}\\right) = -\\frac{y}{x^2}$: $$u_x = -\\frac{1}{1+(y/x)^2}\\left(-\\frac{y}{x^2}\\right) + 3x^2 - 3y^2 = \\frac{x^2}{x^2+y^2}\\cdot\\frac{y}{x^2} + 3x^2 - 3y^2 = \\frac{y}{x^2+y^2} + 3x^2 - 3y^2$$",
+            "<strong>Step 2 — Compute $u_{xx}$:</strong> Rewrite $\\frac{y}{x^2+y^2} = y(x^2+y^2)^{-1}$ and differentiate with respect to $x$: $$u_{xx} = y(-1)(x^2+y^2)^{-2}(2x) + 6x = -\\frac{2xy}{(x^2+y^2)^2} + 6x$$",
+            "<strong>Step 3 — Compute $u_y$:</strong> Since $\\frac{\\partial}{\\partial y}\\left(\\frac{y}{x}\\right) = \\frac{1}{x}$: $$u_y = -\\frac{1}{1+(y/x)^2}\\left(\\frac{1}{x}\\right) + 0 - 6xy = -\\frac{x^2}{x^2+y^2}\\cdot\\frac{1}{x} - 6xy = -\\frac{x}{x^2+y^2} - 6xy$$",
+            "<strong>Step 4 — Compute $u_{yy}$:</strong> Rewrite $-\\frac{x}{x^2+y^2} = -x(x^2+y^2)^{-1}$ and differentiate with respect to $y$: $$u_{yy} = -x(-1)(x^2+y^2)^{-2}(2y) - 6x = +\\frac{2xy}{(x^2+y^2)^2} - 6x$$",
+            "<strong>Step 5 — Add $u_{xx} + u_{yy}$:</strong> $$u_{xx} + u_{yy} = \\left(-\\frac{2xy}{(x^2+y^2)^2} + 6x\\right) + \\left(+\\frac{2xy}{(x^2+y^2)^2} - 6x\\right) = 0$$ Every term cancels completely!"
+      ],
+      "result": "$$u_{xx} + u_{yy} = 0 \\quad \\Longrightarrow \\quad \\textbf{YES, satisfies Laplace's equation (harmonic)}$$",
+      "tip": "Notice that $\\cot^{-1}(y/x)$ and $x^3 - 3xy^2 = \\operatorname{Re}(z^3)$ are each harmonic individually — the sum of two harmonic functions is always harmonic!"
+},
+{
+      "title": "Midterm 2 — AI & Robotics (Morning) — Q1: Gradient, Minimum Rate & Directional Derivative",
+      "problem": "AI & Robotics Dept. (Morning, Midterm Exam 2 / 2026–2027): Find the gradient $\\nabla F$ and minimum rate of change, then compute the directional derivative for $F(x,y,z) = x^2 e^{y-1} + \\sin(\\pi z) + y\\ln(x)$ at $p_0(1,1,0)$ in the direction of $\\vec{v} = 2\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}$.",
+      "steps": [
+            "<strong>Step 1 — Find the three first partial derivatives:</strong> <br>• $F_x = 2x e^{y-1} + 0 + \\frac{y}{x}$ <br>• $F_y = x^2 e^{y-1} + 0 + \\ln(x)$ <br>• $F_z = 0 + \\pi\\cos(\\pi z) + 0 = \\pi\\cos(\\pi z)$",
+            "<strong>Step 2 — Evaluate $\\nabla F$ at $p_0(1, 1, 0)$</strong> (remember $e^0 = 1$, $\\ln(1) = 0$, $\\cos(0) = 1$): <br>• $F_x(1,1,0) = 2(1)e^{0} + \\frac{1}{1} = 2 + 1 = 3$ <br>• $F_y(1,1,0) = (1)^2 e^{0} + \\ln(1) = 1 + 0 = 1$ <br>• $F_z(1,1,0) = \\pi\\cos(0) = \\pi$",
+            "So the gradient vector at $p_0$ is: $$\\nabla F(1,1,0) = 3\\mathbf{i} + 1\\mathbf{j} + \\pi\\mathbf{k} = \\langle 3, 1, \\pi \\rangle$$",
+            "<strong>Step 3 — Minimum rate of change:</strong> The maximum rate is $+|\\nabla F|$ and the <strong>minimum rate of change</strong> is $-|\\nabla F|$: $$|\\nabla F(1,1,0)| = \\sqrt{3^2 + 1^2 + \\pi^2} = \\sqrt{10 + \\pi^2} \\approx 4.458$$ $$\\text{Minimum rate} = -\\sqrt{10 + \\pi^2} \\approx -4.458$$ (occurring in the direction $-\\nabla F = \\langle -3, -1, -\\pi \\rangle$).",
+            "<strong>Step 4 — Normalize $\\vec{v} = \\langle 2, -3, 6 \\rangle$ into a unit vector $\\hat{\\mathbf{u}}$:</strong> $$|\\vec{v}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$$ $$\\hat{\\mathbf{u}} = \\frac{\\vec{v}}{|\\vec{v}|} = \\left\\langle \\frac{2}{7},\\, -\\frac{3}{7},\\, \\frac{6}{7} \\right\\rangle$$",
+            "<strong>Step 5 — Compute the directional derivative $D_{\\mathbf{u}}F = \\nabla F \\cdot \\hat{\\mathbf{u}}$:</strong> $$D_{\\mathbf{u}}F = (3)\\!\\left(\\frac{2}{7}\\right) + (1)\\!\\left(-\\frac{3}{7}\\right) + (\\pi)\\!\\left(\\frac{6}{7}\\right) = \\frac{6 - 3 + 6\\pi}{7} = \\frac{3 + 6\\pi}{7} \\approx 3.121$$"
+      ],
+      "result": "$$\\nabla F(1,1,0) = \\langle 3, 1, \\pi\\rangle, \\quad \\text{Min rate} = -\\sqrt{10+\\pi^2} \\approx -4.458, \\quad D_{\\mathbf{u}}F = \\frac{3+6\\pi}{7} \\approx 3.121$$",
+      "tip": "Always divide $\\vec{v}$ by $|\\vec{v}|$ before taking the dot product! Notice $2^2+(-3)^2+6^2=49$ is a clean perfect square ($|\\vec{v}|=7$)."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (Morning) — Q2: Clairaut's Theorem Check",
+      "problem": "AI & Robotics Dept. (Morning, Midterm Exam 2 / 2026–2027): Verify whether the function $F(x,y) = x^2\\tan(y) + 3xy^3 - 4y^2$ satisfies Clairaut's theorem or not.",
+      "steps": [
+            "We need to compute both mixed partial derivatives $F_{xy}$ and $F_{yx}$ and check if $F_{xy} = F_{yx}$.",
+            "<strong>Path 1 — Compute $F_x$ first</strong> (treat $y$ as constant): $$F_x = 2x\\tan(y) + 3y^3 - 0 = 2x\\tan(y) + 3y^3$$",
+            "<strong>Differentiate $F_x$ with respect to $y$</strong> (recall $\\frac{d}{dy}[\\tan(y)] = \\sec^2(y)$): $$F_{xy} = 2x\\sec^2(y) + 9y^2$$",
+            "<strong>Path 2 — Compute $F_y$ first</strong> (treat $x$ as constant): $$F_y = x^2\\sec^2(y) + 9xy^2 - 8y$$",
+            "<strong>Differentiate $F_y$ with respect to $x$</strong> (treat $y$ as constant; $-8y$ vanishes): $$F_{yx} = 2x\\sec^2(y) + 9y^2$$",
+            "Compare both mixed derivatives: $$F_{xy} = 2x\\sec^2(y) + 9y^2 = F_{yx}$$ They match identically wherever $\\cos(y) \\neq 0$!"
+      ],
+      "result": "$$F_{xy} = F_{yx} = 2x\\sec^2(y) + 9y^2 \\quad \\Longrightarrow \\quad \\textbf{YES, satisfies Clairaut's theorem}$$",
+      "tip": "Domain condition: $\\tan(y)$ and $\\sec^2(y)$ are continuous everywhere except $y = \\frac{\\pi}{2} + k\\pi$."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (Morning) — Q3: Right Circular Cone Volume Rate dV/dt",
+      "problem": "AI & Robotics Dept. (Morning, Midterm Exam 2 / 2026–2027): A right circular cone with base radius $r(t) = \\sqrt{3t+1} + t^2$ and height $h(t) = 6 + 4\\ln(t) - t$. Find $\\frac{dV}{dt}$ at $t = 1$.",
+      "steps": [
+            "Write the volume formula for a right circular cone: $$V = \\frac{1}{3}\\pi r^2 h$$",
+            "Apply the <strong>multivariable chain rule</strong>: $$\\frac{dV}{dt} = \\frac{\\partial V}{\\partial r}\\frac{dr}{dt} + \\frac{\\partial V}{\\partial h}\\frac{dh}{dt} = \\frac{2\\pi}{3}r h \\frac{dr}{dt} + \\frac{\\pi}{3}r^2 \\frac{dh}{dt}$$",
+            "<strong>Evaluate $r(1)$ and $r'(1)$:</strong> $$r(1) = \\sqrt{3(1)+1} + 1^2 = \\sqrt{4} + 1 = 2 + 1 = 3$$ $$r'(t) = \\frac{3}{2\\sqrt{3t+1}} + 2t \\implies r'(1) = \\frac{3}{2\\sqrt{4}} + 2(1) = \\frac{3}{4} + 2 = \\frac{11}{4} = 2.75$$",
+            "<strong>Evaluate $h(1)$ and $h'(1)$:</strong> $$h(1) = 6 + 4\\ln(1) - 1 = 6 + 0 - 1 = 5$$ $$h'(t) = \\frac{4}{t} - 1 \\implies h'(1) = \\frac{4}{1} - 1 = 3$$",
+            "<strong>Substitute all four values into $\\frac{dV}{dt}$:</strong> $$\\frac{dV}{dt}\\bigg|_{t=1} = \\frac{\\pi}{3}\\left[2(3)(5)\\!\\left(\\frac{11}{4}\\right) + (3)^2(3)\\right]$$",
+            "Calculate inside the brackets step by step: <br>• First term: $2 \\cdot 3 \\cdot 5 \\cdot \\frac{11}{4} = 30 \\cdot \\frac{11}{4} = \\frac{330}{4} = \\frac{165}{2} = 82.5$ <br>• Second term: $9 \\cdot 3 = 27$ <br>• Sum: $\\frac{165}{2} + \\frac{54}{2} = \\frac{219}{2} = 109.5$",
+            "Multiply by $\\frac{\\pi}{3}$: $$\\frac{dV}{dt}\\bigg|_{t=1} = \\frac{\\pi}{3} \\cdot \\frac{219}{2} = \\frac{73\\pi}{2} = 36.5\\pi \\approx 114.67\\text{ units}^3/\\text{s}$$"
+      ],
+      "result": "$$\\frac{dV}{dt}\\bigg|_{t=1} = \\frac{73\\pi}{2} = 36.5\\pi \\approx 114.67$$",
+      "tip": "Notice how clean $219 \\div 3 = 73$ simplifies! Always evaluate $r, h, r', h'$ at $t=1$ before multiplying out."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-B) — Q1: Open-Top Rectangular Tank (V = 4 m³)",
+      "problem": "AI & Robotics Dept. (EVE-B, Midterm Exam 2 / 2026–2027): An open-top rectangular storage tank has volume $V = 4\\text{ m}^3$. Find its three dimensions that minimize the total surface area ($S$) of the tank and the final minimum surface area.",
+      "steps": [
+            "Let length $= x$, width $= y$, and height $= z$ (all $> 0$). Because the tank is <strong>open at the top</strong>, it has 1 base ($xy$) + 2 sides ($2xz$) + 2 sides ($2yz$): $$S = xy + 2xz + 2yz$$",
+            "Use the volume constraint $xyz = 4$ to solve for $z$: $$z = \\frac{4}{xy}$$",
+            "Substitute $z = \\frac{4}{xy}$ into $S$ to get a 2-variable function $S(x,y)$: $$S(x,y) = xy + 2x\\!\\left(\\frac{4}{xy}\\right) + 2y\\!\\left(\\frac{4}{xy}\\right) = xy + \\frac{8}{y} + \\frac{8}{x}$$",
+            "<strong>Find critical points by setting $S_x = 0$ and $S_y = 0$:</strong> $$S_x = y - \\frac{8}{x^2} = 0 \\implies y = \\frac{8}{x^2}$$ $$S_y = x - \\frac{8}{y^2} = 0 \\implies x = \\frac{8}{y^2}$$",
+            "Cross-multiply both equations: $x^2 y = 8$ and $x y^2 = 8$. Divide the first by the second: $\\frac{x^2 y}{x y^2} = \\frac{8}{8} \\implies \\frac{x}{y} = 1 \\implies x = y$.",
+            "Plug $y = x$ into $x^2 y = 8$: $$x^3 = 8 \\implies x = 2\\text{ m}, \\qquad y = 2\\text{ m}$$ Then find $z$: $$z = \\frac{4}{xy} = \\frac{4}{(2)(2)} = 1\\text{ m}$$",
+            "<strong>Verify it is a minimum using the D-test:</strong> $$S_{xx} = \\frac{16}{x^3}, \\quad S_{yy} = \\frac{16}{y^3}, \\quad S_{xy} = 1$$ At $(2, 2)$: $S_{xx} = \\frac{16}{8} = 2 > 0$, $S_{yy} = 2$, so $$D = S_{xx}S_{yy} - (S_{xy})^2 = (2)(2) - (1)^2 = 3 > 0$$ Since $D > 0$ and $S_{xx} > 0$, $(2,2,1)$ is a confirmed <strong>local minimum</strong>!",
+            "<strong>Compute the minimum surface area $S$:</strong> $$S = (2)(2) + 2(2)(1) + 2(2)(1) = 4 + 4 + 4 = 12\\text{ m}^2$$"
+      ],
+      "result": "$$x = 2\\text{ m},\\; y = 2\\text{ m},\\; z = 1\\text{ m}, \\qquad S_{\\min} = 12\\text{ m}^2$$",
+      "tip": "Golden open-top tank pattern: the optimal shape ALWAYS has a square base ($x=y$) and height equal to HALF the base side ($z = x/2$)."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-B) — Q2: Vector Projection, Angle & Distance to Plane",
+      "problem": "AI & Robotics Dept. (EVE-B, Midterm Exam 2 / 2026–2027): Given $\\vec{r} = (2, 1, -2)$ and $\\vec{s} = (3, 0, 4)$, find $\\operatorname{proj}_{\\vec{r}}^{\\vec{s}}$ and the angle between them. Also find the distance between $P_1(1, -2, 3)$ and the plane $3x - 4y + 12z = 8$.",
+      "steps": [
+            "<strong>Part A — Dot product and magnitudes:</strong> $$\\vec{s}\\cdot\\vec{r} = (3)(2) + (0)(1) + (4)(-2) = 6 + 0 - 8 = -2$$ $$|\\vec{r}|^2 = 2^2 + 1^2 + (-2)^2 = 9 \\implies |\\vec{r}| = 3$$ $$|\\vec{s}|^2 = 3^2 + 0^2 + 4^2 = 25 \\implies |\\vec{s}| = 5$$",
+            "<strong>Part B — Projection of $\\vec{s}$ onto $\\vec{r}$:</strong> $$\\operatorname{proj}_{\\vec{r}}^{\\vec{s}} = \\frac{\\vec{s}\\cdot\\vec{r}}{|\\vec{r}|^2}\\,\\vec{r} = \\frac{-2}{9}(2, 1, -2) = \\left(-\\frac{4}{9},\\, -\\frac{2}{9},\\, \\frac{4}{9}\\right)$$",
+            "<strong>Part C — Angle $\\theta$ between $\\vec{r}$ and $\\vec{s}$:</strong> $$\\cos\\theta = \\frac{\\vec{r}\\cdot\\vec{s}}{|\\vec{r}||\\vec{s}|} = \\frac{-2}{(3)(5)} = -\\frac{2}{15} \\approx -0.1333$$ Because $\\cos\\theta < 0$, the angle is obtuse ($> 90^\\circ$): $$\\theta = \\cos^{-1}\\!\\left(-\\frac{2}{15}\\right) \\approx 97.66^\\circ \\approx 1.705\\text{ rad}$$",
+            "<strong>Part D — Distance from $P_1(1, -2, 3)$ to plane $3x - 4y + 12z = 8$:</strong> Rewrite in standard form: $$3x - 4y + 12z - 8 = 0$$ So $A=3,\\; B=-4,\\; C=12,\\; D=-8$.",
+            "Substitute $P_1(1, -2, 3)$: $$d = \\frac{|3(1) - 4(-2) + 12(3) - 8|}{\\sqrt{3^2 + (-4)^2 + 12^2}} = \\frac{|3 + 8 + 36 - 8|}{\\sqrt{9 + 16 + 144}} = \\frac{|39|}{\\sqrt{169}} = \\frac{39}{13} = 3\\text{ units}$$"
+      ],
+      "result": "$$\\operatorname{proj}_{\\vec{r}}^{\\vec{s}} = \\left(-\\frac{4}{9}, -\\frac{2}{9}, \\frac{4}{9}\\right), \\quad \\theta \\approx 97.66^\\circ, \\quad d = 3\\text{ units}$$",
+      "tip": "Negative dot product $\\implies$ projection points in the opposite direction of $\\vec{r}$, and the angle between the vectors is obtuse ($>90^\\circ$)."
+},
+{
+      "title": "Midterm 2 — AI & Robotics (EVE-B) — Q3: Laplace's Equation Check (Trap: NOT Harmonic!)",
+      "problem": "AI & Robotics Dept. (EVE-B, Midterm Exam 2 / 2026–2027): Verify whether the function $u = \\cot(x+y) + e^{2x} - e^{2y}$ satisfies Laplacian's equation ($u_{xx} + u_{yy} = 0$) or not.",
+      "steps": [
+            "We need to find $u_{xx}$ and $u_{yy}$ and test whether $u_{xx} + u_{yy} = 0$.",
+            "Recall $\\frac{d}{dw}[\\cot(w)] = -\\csc^2(w)$ and $\\frac{d}{dw}[-\\csc^2(w)] = -2\\csc(w)(-\\csc(w)\\cot(w)) = +2\\cot(w)\\csc^2(w)$.",
+            "<strong>Step 1 — First and second partials with respect to $x$:</strong> $$u_x = -\\csc^2(x+y) + 2e^{2x}$$ $$u_{xx} = 2\\cot(x+y)\\csc^2(x+y) + 4e^{2x}$$",
+            "<strong>Step 2 — First and second partials with respect to $y$:</strong> $$u_y = -\\csc^2(x+y) - 2e^{2y}$$ $$u_{yy} = 2\\cot(x+y)\\csc^2(x+y) - 4e^{2y}$$",
+            "<strong>Step 3 — Add $u_{xx} + u_{yy}$:</strong> $$u_{xx} + u_{yy} = 4\\cot(x+y)\\csc^2(x+y) + 4(e^{2x} - e^{2y}) \\neq 0$$",
+            "Neither the cotangent terms nor the exponential terms cancel (the two $2\\cot(x+y)\\csc^2(x+y)$ terms actually <strong>add up</strong> to $4\\cot(x+y)\\csc^2(x+y)$!)."
+      ],
+      "result": "$$u_{xx} + u_{yy} = 4\\cot(x+y)\\csc^2(x+y) + 4(e^{2x} - e^{2y}) \\neq 0 \\quad \\Longrightarrow \\quad \\textbf{NO, does NOT satisfy Laplace's equation}$$",
+      "tip": "Because $u = \\cot(x+y) + e^{2x} - e^{2y}$ uses $x+y$ with the same sign in both derivatives, $u_{xx}$ and $u_{yy}$ have the SAME sign on the cotangent term instead of canceling!"
+},
+{
+      "title": "Midterm 2 — Computer Eng. (Morning) — Q2: Local Extrema & Saddle Points",
+      "problem": "Computer Eng. Dept. (Morning, Midterm Exam 2 / 2026–2027): Locate and classify all local extrema and saddle points for the surface function $F(x,y) = x^4 - 8x^2 + 3y^2 - 12y$.",
+      "steps": [
+            "<strong>Step 1 — Compute first partial derivatives and set them to zero:</strong> $$F_x = 4x^3 - 16x = 4x(x^2 - 4) = 4x(x - 2)(x + 2) = 0 \\implies x = 0,\\; 2,\\; -2$$ $$F_y = 6y - 12 = 0 \\implies y = 2$$",
+            "Pair each $x$ with $y = 2$ to get <strong>3 critical points</strong>: $$(0, 2), \\qquad (2, 2), \\qquad (-2, 2)$$",
+            "<strong>Step 2 — Compute second partial derivatives and Hessian $D = F_{xx}F_{yy} - (F_{xy})^2$:</strong> $$F_{xx} = 12x^2 - 16, \\qquad F_{yy} = 6, \\qquad F_{xy} = 0$$ So $D(x,y) = (12x^2 - 16)(6) - 0 = 6(12x^2 - 16)$.",
+            "<strong>Step 3 — Classify $(0, 2)$:</strong> <br>• $F_{xx}(0,2) = -16$, $D = (-16)(6) = -96 < 0$ <br>• Since $D < 0$, $(0, 2)$ is a <strong>Saddle Point</strong>. <br>• Value: $F(0,2) = 0 - 0 + 3(4) - 12(2) = 12 - 24 = -12$.",
+            "<strong>Step 4 — Classify $(2, 2)$:</strong> <br>• $F_{xx}(2,2) = 12(4) - 16 = 32 > 0$, $D = (32)(6) = 192 > 0$ <br>• Since $D > 0$ and $F_{xx} > 0$, $(2, 2)$ is a <strong>Local Minimum</strong>. <br>• Value: $F(2,2) = 16 - 32 + 12 - 24 = -28$.",
+            "<strong>Step 5 — Classify $(-2, 2)$:</strong> <br>• $F_{xx}(-2,2) = 12(4) - 16 = 32 > 0$, $D = (32)(6) = 192 > 0$ <br>• Since $D > 0$ and $F_{xx} > 0$, $(-2, 2)$ is a <strong>Local Minimum</strong>. <br>• Value: $F(-2,2) = 16 - 32 + 12 - 24 = -28$."
+      ],
+      "result": "$$(0,2):\\text{ Saddle }(F=-12), \\quad (2,2)\\text{ & }(-2,2):\\text{ Local Min }(F=-28)$$",
+      "tip": "Notice $F(x,y)$ is symmetric in $x$ ($x^4 - 8x^2$ only has even powers), so $(2,2)$ and $(-2,2)$ must have the exact same $F$, $F_{xx}$, and $D$!"
+},
+{
+      "title": "Midterm 2 — Computer Eng. (Morning) — Q3: Gradient, Minimum Rate & Directional Derivative",
+      "problem": "Computer Eng. Dept. (Morning, Midterm Exam 2 / 2026–2027): Find the gradient $\\nabla F$ and minimum rate of change, then compute the directional derivative for $F(x,y,z) = y^3 e^{4x}\\cos(z) + x\\ln(y)$ at $p_0(0,1,0)$ in the direction of $\\vec{v} = 3\\mathbf{i} - 4\\mathbf{j} + 12\\mathbf{k}$.",
+      "steps": [
+            "Note: the exam sheet printed $F(x,y)$ as a shorthand typo, but the formula uses all three variables $x, y, z$.",
+            "<strong>Step 1 — Compute the three partial derivatives:</strong> <br>• $F_x = 4y^3 e^{4x}\\cos(z) + \\ln(y)$ <br>• $F_y = 3y^2 e^{4x}\\cos(z) + \\frac{x}{y}$ <br>• $F_z = -y^3 e^{4x}\\sin(z) + 0$",
+            "<strong>Step 2 — Evaluate $\\nabla F$ at $p_0(0, 1, 0)$</strong> ($e^0=1$, $\\cos 0=1$, $\\sin 0=0$, $\\ln 1=0$): <br>• $F_x(0,1,0) = 4(1)(1)(1) + 0 = 4$ <br>• $F_y(0,1,0) = 3(1)(1)(1) + \\frac{0}{1} = 3$ <br>• $F_z(0,1,0) = -(1)(1)(0) = 0$",
+            "So: $$\\nabla F(0,1,0) = 4\\mathbf{i} + 3\\mathbf{j} + 0\\mathbf{k} = \\langle 4, 3, 0 \\rangle$$",
+            "<strong>Step 3 — Minimum rate of change:</strong> $$|\\nabla F(0,1,0)| = \\sqrt{4^2 + 3^2 + 0^2} = \\sqrt{25} = 5 \\implies \\text{Min rate} = -5$$ (in direction $-\\nabla F = \\langle -4, -3, 0 \\rangle$).",
+            "<strong>Step 4 — Normalize $\\vec{v} = \\langle 3, -4, 12 \\rangle$:</strong> $$|\\vec{v}| = \\sqrt{3^2 + (-4)^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$$ $$\\hat{\\mathbf{u}} = \\left\\langle \\frac{3}{13},\\, -\\frac{4}{13},\\, \\frac{12}{13} \\right\\rangle$$",
+            "<strong>Step 5 — Directional derivative $D_{\\mathbf{u}}F = \\nabla F \\cdot \\hat{\\mathbf{u}}$:</strong> $$D_{\\mathbf{u}}F = (4)\\!\\left(\\frac{3}{13}\\right) + (3)\\!\\left(-\\frac{4}{13}\\right) + (0)\\!\\left(\\frac{12}{13}\\right) = \\frac{12 - 12 + 0}{13} = 0$$"
+      ],
+      "result": "$$\\nabla F(0,1,0) = \\langle 4, 3, 0\\rangle, \\quad \\text{Min rate} = -5, \\quad D_{\\mathbf{u}}F = 0$$",
+      "tip": "$D_{\\mathbf{u}}F = 0$ means moving in direction $\\vec{v}$ is tangent to the level surface $F(x,y,z) = 1$ (no instantaneous change)!"
+},
+{
+      "title": "Midterm 2 — Computer Eng. (Evening) — Q2: Right Circular Cylinder Volume Rate dV/dt",
+      "problem": "Computer Eng. Dept. (Evening, Midterm Exam 2 / 2026–2027): A right circular cylinder has radius $r(t) = 2 + t^2 - \\sin(t)$ and height $h(t) = 1 + e^{2t} + t^2$. Find $\\frac{dV}{dt}$ at $t = 0$.",
+      "steps": [
+            "Write the volume formula for a right circular cylinder: $$V = \\pi r^2 h$$",
+            "Apply the <strong>multivariable chain rule</strong>: $$\\frac{dV}{dt} = \\frac{\\partial V}{\\partial r}\\frac{dr}{dt} + \\frac{\\partial V}{\\partial h}\\frac{dh}{dt} = 2\\pi r h\\, r'(t) + \\pi r^2\\, h'(t)$$",
+            "<strong>Evaluate $r(0)$ and $r'(0)$:</strong> $$r(0) = 2 + 0 - \\sin(0) = 2$$ $$r'(t) = 2t - \\cos(t) \\implies r'(0) = 0 - \\cos(0) = -1$$",
+            "<strong>Evaluate $h(0)$ and $h'(0)$:</strong> $$h(0) = 1 + e^0 + 0 = 1 + 1 = 2$$ $$h'(t) = 2e^{2t} + 2t \\implies h'(0) = 2e^0 + 0 = 2$$",
+            "<strong>Substitute all four values into $\\frac{dV}{dt}$:</strong> $$\\frac{dV}{dt}\\bigg|_{t=0} = \\pi\\Big[2(2)(2)(-1) + (2)^2(2)\\Big] = \\pi\\big[-8 + 8\\big] = 0$$"
+      ],
+      "result": "$$\\frac{dV}{dt}\\bigg|_{t=0} = 0$$",
+      "tip": "At $t=0$, the shrinking radius ($r'=-1$) reduces volume at $-8\\pi$ while the growing height ($h'=+2$) increases it at $+8\\pi$ — they balance out to exactly $0$!"
+},
+{
+      "title": "Midterm 2 — Computer Eng. (Evening) — Q3: Tangent Plane & Normal Line",
+      "problem": "Computer Eng. Dept. (Evening, Midterm Exam 2 / 2026–2027): For the surface $f(x,y,z) = y^2 z + e^{yz} + x\\cos(y) - 3xz = -3$ at the point $P_0(2, 0, 1)$, find the equations of the Tangent Plane and the Normal Line.",
+      "steps": [
+            "Quick check that $P_0(2,0,1)$ lies on the surface: $(0)^2(1) + e^0 + 2\\cos(0) - 3(2)(1) = 0 + 1 + 2 - 6 = -3$. ✓",
+            "<strong>Step 1 — Compute the gradient $\\nabla f = \\langle f_x, f_y, f_z \\rangle$:</strong> <br>• $f_x = 0 + 0 + \\cos(y) - 3z$ <br>• $f_y = 2yz + z e^{yz} - x\\sin(y) + 0$ <br>• $f_z = y^2 + y e^{yz} + 0 - 3x$",
+            "<strong>Step 2 — Evaluate $\\nabla f$ at $P_0(2, 0, 1)$:</strong> <br>• $f_x(2,0,1) = \\cos(0) - 3(1) = 1 - 3 = -2$ <br>• $f_y(2,0,1) = 2(0)(1) + (1)e^0 - 2\\sin(0) = 0 + 1 - 0 = 1$ <br>• $f_z(2,0,1) = 0^2 + 0\\cdot e^0 - 3(2) = -6$",
+            "So the normal vector to the tangent plane is: $$\\vec{n} = \\nabla f(2,0,1) = \\langle -2,\\; 1,\\; -6 \\rangle$$",
+            "<strong>Step 3 — Tangent Plane equation:</strong> $f_x(x-x_0) + f_y(y-y_0) + f_z(z-z_0) = 0$: $$-2(x - 2) + 1(y - 0) - 6(z - 1) = 0$$ $$-2x + 4 + y - 6z + 6 = 0 \\implies -2x + y - 6z + 10 = 0$$ Multiply by $-1$ for a clean form: $$2x - y + 6z = 10$$",
+            "<strong>Step 4 — Normal Line equations (parametric & symmetric):</strong> Pass through $P_0(2,0,1)$ along $\\vec{n} = \\langle -2, 1, -6 \\rangle$: $$x = 2 - 2t, \\qquad y = t, \\qquad z = 1 - 6t \\qquad (t \\in \\mathbb{R})$$ Symmetric form: $$\\frac{x - 2}{-2} = \\frac{y}{1} = \\frac{z - 1}{-6}$$"
+      ],
+      "result": "$$\\text{Plane: } 2x - y + 6z = 10, \\qquad \\text{Normal Line: } x=2-2t,\\; y=t,\\; z=1-6t$$",
+      "tip": "Verify your tangent plane by plugging $P_0(2,0,1)$ back in: $2(2) - 0 + 6(1) = 4 + 6 = 10$. ✓"
+}
     ],
     "practice": [],
     "laws": [
@@ -5729,7 +5959,7 @@
   },
   "extra": {
     "title": "أسئلة إضافية — امتحانات نصف السنة (Midterm 2026–2027)",
-    "pdfPages": "الصفحات 120–124 (5 نماذج امتحانية مصوّرة)",
+    "pdfPages": "الصفحات 120–124 + 5 أوراق ميد 2 (31 سؤالاً)",
     "coverageNote": "تضم جميع أسئلة امتحانات نصف السنة الـ 15 من آخر 5 صفحات مصوّرة في ملف math_3.pdf: قسم الذكاء الاصطناعي والروبوتات (صباحي P120، مسائي-A P121، مسائي-B P122) وقسم هندسة الحاسوب (صباحي P123، مسائي P124). كل سؤال محلول بالتفصيل خطوة بخطوة بوضوح تام وبدون اختصار أي خطوة جبرية!",
     "realLife": [
       "تدريب حقيقي على أجواء الامتحان: جميع الأسئلة الـ 15 مأخوذة مباشرةً من أوراق امتحانات 2026–2027 الرسمية (ساعة ونصف، 3 أسئلة لكل نموذج).",
@@ -5944,6 +6174,208 @@
         "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\sinh(z) + \\frac{z}{1+x^2z^2}}{x\\cosh(z) - y\\operatorname{csch}^2(z) + \\frac{x}{1+x^2z^2}}$$",
         "tip": "أكثر خطأ شائع هو نسيان السالب أمام الكسر أو كتابة $+y\\operatorname{csch}^2(z)$ بدل السالب!"
       }
+    ,
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-A1) — س1: التحقق من نظرية كليرو",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-A1، امتحان نصف السنة 2 / 2026–2027): تحقق مما إذا كانت الدالة $u = \\sqrt{x^2 + y^2} + y\\sec(x)$ تحقق نظرية كليرو أم لا.",
+    "steps": [
+        "تذكّر نص <strong>نظرية كليرو (Clairaut's Theorem)</strong>: تتحقق النظرية إذا تساوت المشتقتان الجزئيتان المختلطتان من الرتبة الثانية، أي: $$u_{xy} = u_{yx}$$ (عندما تكونان مستمرتين، وهنا حيث $(x,y)\\neq(0,0)$ و$\\cos(x)\\neq 0$).",
+        "حوّل الجذر التربيعي إلى أس كسري لتسهيل الاشتقاق: $$u(x,y) = (x^2 + y^2)^{1/2} + y\\sec(x)$$",
+        "<strong>المسار الأول — احسب $u_x$ أولاً</strong> (نعتبر $y$ ثابتاً). مشتقة $\\sec(x)$ هي $\\sec(x)\\tan(x)$: $$u_x = \\frac{1}{2}(x^2+y^2)^{-1/2}(2x) + y\\sec(x)\\tan(x) = x(x^2+y^2)^{-1/2} + y\\sec(x)\\tan(x)$$",
+        "<strong>اشتق $u_x$ بالنسبة لـ $y$</strong> لإيجاد $u_{xy}$ (الآن $x$ ثابت): $$u_{xy} = x\\left(-\\frac{1}{2}\\right)(x^2+y^2)^{-3/2}(2y) + \\sec(x)\\tan(x) = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x)$$",
+        "<strong>المسار الثاني — احسب $u_y$ أولاً</strong> (نعتبر $x$ ثابتاً): $$u_y = \\frac{1}{2}(x^2+y^2)^{-1/2}(2y) + \\sec(x) = y(x^2+y^2)^{-1/2} + \\sec(x)$$",
+        "<strong>اشتق $u_y$ بالنسبة لـ $x$</strong> لإيجاد $u_{yx}$ (الآن $y$ ثابت): $$u_{yx} = y\\left(-\\frac{1}{2}\\right)(x^2+y^2)^{-3/2}(2x) + \\sec(x)\\tan(x) = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x)$$",
+        "قارن النتيجتين: $$u_{xy} = u_{yx} = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x)$$ النتيجتان متطابقتان تماماً!"
+    ],
+    "result": "$$u_{xy} = u_{yx} = -\\frac{xy}{(x^2+y^2)^{3/2}} + \\sec(x)\\tan(x) \\quad \\Longrightarrow \\quad \\textbf{نعم، تحقق نظرية كليرو}$$",
+    "tip": "ملاحظة المجال: المشتقتان مستمرتان في كل مكان عدا $(0,0)$ وعندما $\\cos(x)=0$."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-A1) — س2: الإسقاط المتجهي، الزاوية والمسافة عن مستقيم",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-A1، امتحان نصف السنة 2 / 2026–2027): ليكن $\\vec{n}=(1,1,0)$ و$\\vec{m}=(1,0,1)$، أوجد $\\operatorname{proj}_{\\vec{n}}^{\\vec{m}}$ والزاوية بينهما. وأوجد أيضاً المسافة بين النقطة $P_1(2,3,1)$ والمستقيم $x=1+t,\\; y=1-t,\\; z=1$.",
+    "steps": [
+        "<strong>أولاً — الضرب النقطي والطول:</strong> $$\\vec{m}\\cdot\\vec{n} = (1)(1)+(0)(1)+(1)(0) = 1$$ $$|\\vec{n}|^2 = 1^2+1^2+0^2 = 2 \\implies |\\vec{n}|=\\sqrt{2}, \\qquad |\\vec{m}|^2 = 1^2+0^2+1^2 = 2 \\implies |\\vec{m}|=\\sqrt{2}$$",
+        "<strong>ثانياً — إسقاط $\\vec{m}$ على $\\vec{n}$:</strong> المتجه الذي في الأسفل ($\\vec{n}$) يكون في المقام وخارج الكسر: $$\\operatorname{proj}_{\\vec{n}}^{\\vec{m}} = \\frac{\\vec{m}\\cdot\\vec{n}}{|\\vec{n}|^2}\\,\\vec{n} = \\frac{1}{2}(1,1,0) = \\left(\\frac{1}{2},\\frac{1}{2},0\\right)$$",
+        "<strong>ثالثاً — الزاوية بين المتجهين:</strong> $$\\cos\\theta = \\frac{\\vec{m}\\cdot\\vec{n}}{|\\vec{m}||\\vec{n}|} = \\frac{1}{\\sqrt{2}\\cdot\\sqrt{2}} = \\frac{1}{2} \\implies \\theta = 60^\\circ = \\frac{\\pi}{3}$$",
+        "<strong>رابعاً — المسافة بين $P_1(2,3,1)$ والمستقيم:</strong> من معادلات المستقيم نستخرج نقطة عليه $P_0(1,1,1)$ ومتجه الاتجاه $\\vec{v}=(1,-1,0)$.",
+        "نكوّن المتجه $\\overrightarrow{P_0P_1} = P_1 - P_0 = (2-1,\\; 3-1,\\; 1-1) = (1,2,0)$.",
+        "نحسب الضرب الاتجاهي: $$\\overrightarrow{P_0P_1}\\times\\vec{v} = \\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\1&2&0\\\\1&-1&0\\end{vmatrix} = (0,0,-3)$$",
+        "نطبق قانون المسافة: $$d = \\frac{|\\overrightarrow{P_0P_1}\\times\\vec{v}|}{|\\vec{v}|} = \\frac{\\sqrt{0+0+9}}{\\sqrt{1+1+0}} = \\frac{3}{\\sqrt{2}} = \\frac{3\\sqrt{2}}{2} \\approx 2.121$$"
+    ],
+    "result": "$$\\operatorname{proj}_{\\vec{n}}^{\\vec{m}} = \\left(\\frac{1}{2},\\frac{1}{2},0\\right), \\quad \\theta = 60^\\circ, \\quad d = \\frac{3}{\\sqrt{2}} \\approx 2.121$$",
+    "tip": "تأكد دائماً أي متجه يُسقَط على أي متجه — الإسقاط يكون دائماً باتجاه المتجه الموجود في الأسفل."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-A1) — س3: الاشتقاق الجزئي الضمني ∂z/∂x",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-A1، امتحان نصف السنة 2 / 2026–2027): أوجد $\\left(\\frac{\\partial z}{\\partial x}\\right)$ للسطح المعرّف ضمنياً بالمعادلة: $y e^{xz} - 2yz^2 + \\sin^{-1}(xz) = 4$.",
+    "steps": [
+        "انقل كل الحدود للطرف الأيسر لتعريف $F(x,y,z)=0$: $$F(x,y,z) = y e^{xz} - 2yz^2 + \\sin^{-1}(xz) - 4 = 0$$",
+        "نستخدم قانون الاشتقاق الضمني (لا تنسَ الإشارة السالبة!): $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$$",
+        "<strong>حساب $F_x$</strong> (نعتبر $y$ و$z$ ثابتين): $$F_x = yz e^{xz} - 0 + \\frac{z}{\\sqrt{1-x^2z^2}} - 0 = yz e^{xz} + \\frac{z}{\\sqrt{1-x^2z^2}}$$",
+        "<strong>حساب $F_z$</strong> (نعتبر $x$ و$y$ ثابتين): $$F_z = xy e^{xz} - 4yz + \\frac{x}{\\sqrt{1-x^2z^2}}$$",
+        "<strong>التعويض في القانون:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{yz e^{xz} + \\frac{z}{\\sqrt{1-x^2z^2}}}{xy e^{xz} - 4yz + \\frac{x}{\\sqrt{1-x^2z^2}}}$$"
+    ],
+    "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{yz e^{xz} + \\frac{z}{\\sqrt{1-x^2z^2}}}{xy e^{xz} - 4yz + \\frac{x}{\\sqrt{1-x^2z^2}}}$$",
+    "tip": "يمكنك ضرب البسط والمقام في $\\sqrt{1-x^2z^2}$ لتبسيط الكسر — الصيغتان متكافئتان."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-A2) — س1: أقصر مسافة من نقطة الأصل إلى مستوى",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-A2، امتحان نصف السنة 2 / 2026–2027): أوجد أقصر مسافة من نقطة الأصل إلى المستوى $(x - 2y + z = 6)$.",
+    "steps": [
+        "اكتب معادلة المستوى بالصيغة القياسية $Ax+By+Cz+D=0$: $$x - 2y + z - 6 = 0$$ أي $A=1,\\; B=-2,\\; C=1,\\; D=-6$.",
+        "نقطة الأصل هي $(0,0,0)$. طبّق قانون المسافة بين نقطة ومستوى: $$d = \\frac{|(1)(0)+(-2)(0)+(1)(0)-6|}{\\sqrt{1^2+(-2)^2+1^2}} = \\frac{6}{\\sqrt{6}}$$",
+        "بسّط المقام بالضرب في $\\frac{\\sqrt{6}}{\\sqrt{6}}$: $$d = \\sqrt{6} \\approx 2.449\\text{ وحدة}$$"
+    ],
+    "result": "$$d = \\sqrt{6} \\approx 2.449$$",
+    "tip": "اختصار سريع لنقطة الأصل فقط: $d = \\frac{|c|}{\\sqrt{A^2+B^2+C^2}}$."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-A2) — س2: الإسقاط، الزاوية والمسافة عن مستوى",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-A2، امتحان نصف السنة 2 / 2026–2027): ليكن $\\vec{r}=(1,2,2)$ و$\\vec{s}=(2,2,0)$، أوجد $\\operatorname{proj}_{\\vec{s}}^{\\vec{r}}$ والزاوية بينهما. وأوجد المسافة بين $P_1(2,-1,4)$ والمستوى $2x+3y-6z=-9$.",
+    "steps": [
+        "<strong>الضرب النقطي والطول:</strong> $$\\vec{r}\\cdot\\vec{s} = (1)(2)+(2)(2)+(2)(0) = 6$$ $$|\\vec{r}|=\\sqrt{1+4+4}=3, \\qquad |\\vec{s}|^2=4+4+0=8 \\implies |\\vec{s}|=2\\sqrt{2}$$",
+        "<strong>إسقاط $\\vec{r}$ على $\\vec{s}$:</strong> $$\\operatorname{proj}_{\\vec{s}}^{\\vec{r}} = \\frac{6}{8}(2,2,0) = \\frac{3}{4}(2,2,0) = \\left(\\frac{3}{2},\\frac{3}{2},0\\right)$$",
+        "<strong>الزاوية:</strong> $$\\cos\\theta = \\frac{6}{3\\cdot 2\\sqrt{2}} = \\frac{1}{\\sqrt{2}} \\implies \\theta = 45^\\circ = \\frac{\\pi}{4}$$",
+        "<strong>المسافة عن المستوى:</strong> انقل $-9$ للطرف الأيسر لتصبح $2x+3y-6z+9=0$: $$d = \\frac{|2(2)+3(-1)-6(4)+9|}{\\sqrt{2^2+3^2+(-6)^2}} = \\frac{|4-3-24+9|}{\\sqrt{49}} = \\frac{14}{7} = 2$$"
+    ],
+    "result": "$$\\operatorname{proj}_{\\vec{s}}^{\\vec{r}} = \\left(\\frac{3}{2},\\frac{3}{2},0\\right), \\quad \\theta = 45^\\circ, \\quad d = 2$$",
+    "tip": "فخ امتحاني شهير: انتبه لإشارة $+9$ بعد نقل $-9$ من الطرف الأيمن للأيسر!"
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-A2) — س3: التحقق من معادلة لابلاس",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-A2، امتحان نصف السنة 2 / 2026–2027): تحقق مما إذا كانت الدالة $u = \\cot^{-1}\\!\\left(\\frac{y}{x}\\right) + x^3 - 3xy^2$ تحقق معادلة لابلاس أم لا.",
+    "steps": [
+        "معادلة لابلاس هي: $$u_{xx} + u_{yy} = 0$$",
+        "ملاحظة: $\\frac{d}{dw}[\\cot^{-1}(w)] = -\\frac{1}{1+w^2}$ وعند $w=y/x$ يكون $\\frac{1}{1+(y/x)^2}=\\frac{x^2}{x^2+y^2}$.",
+        "<strong>المشتقة الأولى والثانية بالنسبة لـ $x$:</strong> $$u_x = -\\frac{x^2}{x^2+y^2}\\left(-\\frac{y}{x^2}\\right) + 3x^2 - 3y^2 = \\frac{y}{x^2+y^2} + 3x^2 - 3y^2$$ $$u_{xx} = -\\frac{2xy}{(x^2+y^2)^2} + 6x$$",
+        "<strong>المشتقة الأولى والثانية بالنسبة لـ $y$:</strong> $$u_y = -\\frac{x^2}{x^2+y^2}\\left(\\frac{1}{x}\\right) - 6xy = -\\frac{x}{x^2+y^2} - 6xy$$ $$u_{yy} = +\\frac{2xy}{(x^2+y^2)^2} - 6x$$",
+        "<strong>الجمع:</strong> $$u_{xx} + u_{yy} = \\left(-\\frac{2xy}{(x^2+y^2)^2} + 6x\\right) + \\left(+\\frac{2xy}{(x^2+y^2)^2} - 6x\\right) = 0$$"
+    ],
+    "result": "$$u_{xx} + u_{yy} = 0 \\quad \\Longrightarrow \\quad \\textbf{نعم، تحقق معادلة لابلاس}$$",
+    "tip": "كل حد في $u_{xx}$ يُلغى تماماً مع نظيره في $u_{yy}$ بإشارة معاكسة."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (صباحي) — س1: التدرج، أقل معدل تغيّر والمشتقة الاتجاهية",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (صباحي، امتحان نصف السنة 2 / 2026–2027): أوجد التدرج $\\nabla F$ وأقل معدل تغيّر، ثم احسب المشتقة الاتجاهية للدالة $F(x,y,z) = x^2 e^{y-1} + \\sin(\\pi z) + y\\ln(x)$ عند $p_0(1,1,0)$ باتجاه $\\vec{v} = 2\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}$.",
+    "steps": [
+        "<strong>المشتقات الجزئية الأولى:</strong> $F_x = 2xe^{y-1} + \\frac{y}{x}$، $F_y = x^2e^{y-1} + \\ln(x)$، $F_z = \\pi\\cos(\\pi z)$.",
+        "<strong>التعويض عند $p_0(1,1,0)$:</strong> <br>• $F_x(1,1,0) = 2(1)(1)+1 = 3$ <br>• $F_y(1,1,0) = 1+0 = 1$ <br>• $F_z(1,1,0) = \\pi\\cos(0) = \\pi$ $$\\nabla F(1,1,0) = \\langle 3, 1, \\pi \\rangle$$",
+        "<strong>أقل معدل تغيّر:</strong> هو $-|\\nabla F|$: $$\\text{Min rate} = -\\sqrt{3^2+1^2+\\pi^2} = -\\sqrt{10+\\pi^2} \\approx -4.458$$",
+        "<strong>متجه الوحدة باتجاه $\\vec{v}$:</strong> $$|\\vec{v}| = \\sqrt{4+9+36} = \\sqrt{49} = 7 \\implies \\hat{\\mathbf{u}} = \\left\\langle \\frac{2}{7}, -\\frac{3}{7}, \\frac{6}{7} \\right\\rangle$$",
+        "<strong>المشتقة الاتجاهية:</strong> $$D_{\\mathbf{u}}F = \\nabla F \\cdot \\hat{\\mathbf{u}} = \\frac{3(2)+1(-3)+\\pi(6)}{7} = \\frac{3+6\\pi}{7} \\approx 3.121$$"
+    ],
+    "result": "$$\\nabla F(1,1,0) = \\langle 3,1,\\pi\\rangle, \\quad \\text{أقل معدل} = -\\sqrt{10+\\pi^2}, \\quad D_{\\mathbf{u}}F = \\frac{3+6\\pi}{7} \\approx 3.121$$",
+    "tip": "لا تنسَ أبداً تقسيم $\\vec{v}$ على طوله ($7$) قبل الضرب النقطي!"
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (صباحي) — س2: التحقق من نظرية كليرو",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (صباحي، امتحان نصف السنة 2 / 2026–2027): تحقق مما إذا كانت الدالة $F(x,y) = x^2\\tan(y) + 3xy^3 - 4y^2$ تحقق نظرية كليرو أم لا.",
+    "steps": [
+        "<strong>المسار الأول:</strong> $F_x = 2x\\tan(y) + 3y^3 \\implies F_{xy} = 2x\\sec^2(y) + 9y^2$.",
+        "<strong>المسار الثاني:</strong> $F_y = x^2\\sec^2(y) + 9xy^2 - 8y \\implies F_{yx} = 2x\\sec^2(y) + 9y^2$.",
+        "بما أن $F_{xy} = F_{yx}$، فإن الدالة تحقق نظرية كليرو (حيث $\\cos(y)\\neq 0$)."
+    ],
+    "result": "$$F_{xy} = F_{yx} = 2x\\sec^2(y) + 9y^2 \\quad \\Longrightarrow \\quad \\textbf{نعم، تحقق نظرية كليرو}$$",
+    "tip": "تذكّر أن مشتقة $\\tan(y)$ هي $\\sec^2(y)$."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (صباحي) — س3: معدل تغيّر حجم المخروط dV/dt",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (صباحي، امتحان نصف السنة 2 / 2026–2027): مخروط دائري قائم نصف قطره $r(t)=\\sqrt{3t+1}+t^2$ وارتفاعه $h(t)=6+4\\ln(t)-t$. أوجد $\\frac{dV}{dt}$ عند $t=1$.",
+    "steps": [
+        "قانون حجم المخروط: $$V = \\frac{1}{3}\\pi r^2 h$$",
+        "قاعدة السلسلة: $$\\frac{dV}{dt} = \\frac{2\\pi}{3}r h r'(t) + \\frac{\\pi}{3}r^2 h'(t)$$",
+        "<strong>عند $t=1$:</strong> <br>• $r(1) = \\sqrt{4}+1 = 3$، و$r'(t) = \\frac{3}{2\\sqrt{3t+1}}+2t \\implies r'(1) = \\frac{3}{4}+2 = \\frac{11}{4}$ <br>• $h(1) = 6+0-1 = 5$، و$h'(t) = \\frac{4}{t}-1 \\implies h'(1) = 3$",
+        "<strong>التعويض:</strong> $$\\frac{dV}{dt}\\bigg|_{t=1} = \\frac{\\pi}{3}\\left[2(3)(5)\\left(\\frac{11}{4}\\right) + (9)(3)\\right] = \\frac{\\pi}{3}\\left[\\frac{165}{2}+27\\right] = \\frac{\\pi}{3}\\cdot\\frac{219}{2} = \\frac{73\\pi}{2} = 36.5\\pi \\approx 114.67$$"
+    ],
+    "result": "$$\\frac{dV}{dt}\\bigg|_{t=1} = \\frac{73\\pi}{2} = 36.5\\pi \\approx 114.67$$",
+    "tip": "اختصر $219 \\div 3 = 73$ لتحصل على أبسط صورة كسرية."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-B) — س1: خزان مستطيل مفتوح الأعلى (V = 4 m³)",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-B، امتحان نصف السنة 2 / 2026–2027): خزان مستطيل مفتوح من الأعلى حجمه $V = 4\\text{ m}^3$. أوجد أبعاده الثلاثة التي تقلل المساحة السطحية الكلية ($S$) لأقل ما يمكن وأوجد أقل مساحة.",
+    "steps": [
+        "المساحة السطحية لخزان مفتوح من الأعلى (قاعدة واحدة + 4 جدران): $S = xy + 2xz + 2yz$.",
+        "من الحجم $xyz = 4$ نجد $z = \\frac{4}{xy}$، وبالتعويض: $$S(x,y) = xy + \\frac{8}{y} + \\frac{8}{x}$$",
+        "نساوي المشتقتين الجزئيتين بالصفر: <br>• $S_x = y - \\frac{8}{x^2} = 0 \\implies x^2 y = 8$ <br>• $S_y = x - \\frac{8}{y^2} = 0 \\implies x y^2 = 8$",
+        "بقسمة المعادلتين نجد $x = y$، ثم $x^3 = 8 \\implies x = 2\\text{ m},\\; y = 2\\text{ m},\\; z = \\frac{4}{4} = 1\\text{ m}$.",
+        "التحقق باختبار المشتقة الثانية عند $(2,2)$: $S_{xx}=\\frac{16}{8}=2>0$، $S_{yy}=2$، $S_{xy}=1$، إذن $D = (2)(2)-1^2 = 3 > 0$ (نهاية صغرى مؤكدة!).",
+        "أقل مساحة سطحية: $$S_{\\min} = (2)(2) + 2(2)(1) + 2(2)(1) = 4 + 4 + 4 = 12\\text{ m}^2$$"
+    ],
+    "result": "$$x = 2\\text{ m},\\; y = 2\\text{ m},\\; z = 1\\text{ m}, \\qquad S_{\\min} = 12\\text{ m}^2$$",
+    "tip": "قاعدة سريعة للخزان المفتوح: دائماً القاعدة مربعة ($x=y$) والارتفاع نصف طول الضلع ($z=x/2$)."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-B) — س2: الإسقاط، الزاوية والمسافة عن مستوى",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-B، امتحان نصف السنة 2 / 2026–2027): ليكن $\\vec{r}=(2,1,-2)$ و$\\vec{s}=(3,0,4)$، أوجد $\\operatorname{proj}_{\\vec{r}}^{\\vec{s}}$ والزاوية بينهما. وأوجد المسافة بين $P_1(1,-2,3)$ والمستوى $3x-4y+12z=8$.",
+    "steps": [
+        "<strong>الضرب النقطي والطول:</strong> $\\vec{s}\\cdot\\vec{r} = 6+0-8 = -2$، $|\\vec{r}|=\\sqrt{4+1+4}=3$، $|\\vec{s}|=\\sqrt{9+0+16}=5$.",
+        "<strong>إسقاط $\\vec{s}$ على $\\vec{r}$:</strong> $$\\operatorname{proj}_{\\vec{r}}^{\\vec{s}} = \\frac{-2}{9}(2,1,-2) = \\left(-\\frac{4}{9},-\\frac{2}{9},\\frac{4}{9}\\right)$$",
+        "<strong>الزاوية:</strong> $$\\cos\\theta = \\frac{-2}{(3)(5)} = -\\frac{2}{15} \\implies \\theta \\approx 97.66^\\circ$$",
+        "<strong>المسافة عن المستوى $3x-4y+12z-8=0$:</strong> $$d = \\frac{|3(1)-4(-2)+12(3)-8|}{\\sqrt{3^2+(-4)^2+12^2}} = \\frac{|39|}{\\sqrt{169}} = \\frac{39}{13} = 3$$"
+    ],
+    "result": "$$\\operatorname{proj}_{\\vec{r}}^{\\vec{s}} = \\left(-\\frac{4}{9},-\\frac{2}{9},\\frac{4}{9}\\right), \\quad \\theta \\approx 97.66^\\circ, \\quad d = 3$$",
+    "tip": "بما أن الضرب النقطي سالب فالزاوية منفرجة ($>90^\\circ$)."
+},
+{
+    "title": "امتحان نصف السنة 2 — الذكاء الاصطناعي (EVE-B) — س3: فحص معادلة لابلاس (لا تتحقق!)",
+    "problem": "قسم الذكاء الاصطناعي والروبوتات (EVE-B، امتحان نصف السنة 2 / 2026–2027): تحقق مما إذا كانت الدالة $u = \\cot(x+y) + e^{2x} - e^{2y}$ تحقق معادلة لابلاس أم لا.",
+    "steps": [
+        "<strong>المشتقات بالنسبة لـ $x$:</strong> $u_x = -\\csc^2(x+y) + 2e^{2x}$، ثم $u_{xx} = 2\\cot(x+y)\\csc^2(x+y) + 4e^{2x}$.",
+        "<strong>المشتقات بالنسبة لـ $y$:</strong> $u_y = -\\csc^2(x+y) - 2e^{2y}$، ثم $u_{yy} = 2\\cot(x+y)\\csc^2(x+y) - 4e^{2y}$.",
+        "<strong>الجمع:</strong> $$u_{xx} + u_{yy} = 4\\cot(x+y)\\csc^2(x+y) + 4(e^{2x} - e^{2y}) \\neq 0$$"
+    ],
+    "result": "$$u_{xx} + u_{yy} = 4\\cot(x+y)\\csc^2(x+y) + 4(e^{2x}-e^{2y}) \\neq 0 \\quad \\Longrightarrow \\quad \\textbf{لا، لا تحقق معادلة لابلاس}$$",
+    "tip": "انتبه! حدا الـ $\\cot\\csc^2$ لهما نفس الإشارة فيُجمعان ولا يُلغيان بعضهما."
+},
+{
+    "title": "امتحان نصف السنة 2 — هندسة الحاسوب (صباحي) — س2: القيم القصوى المحلية ونقاط السرج",
+    "problem": "قسم هندسة الحاسوب (صباحي، امتحان نصف السنة 2 / 2026–2027): أوجد وصنّف جميع القيم القصوى المحلية ونقاط السرج للدالة $F(x,y) = x^4 - 8x^2 + 3y^2 - 12y$.",
+    "steps": [
+        "<strong>النقاط الحرجة:</strong> <br>• $F_x = 4x^3 - 16x = 4x(x-2)(x+2) = 0 \\implies x = 0,\\; 2,\\; -2$ <br>• $F_y = 6y - 12 = 0 \\implies y = 2$ <br>إذن لدينا 3 نقاط حرجة: $(0,2)$، $(2,2)$، $(-2,2)$.",
+        "<strong>المشتقات الثانية و$D$:</strong> $F_{xx}=12x^2-16$، $F_{yy}=6$، $F_{xy}=0$، إذن $D = 6(12x^2-16)$.",
+        "• عند $(0,2)$: $F_{xx}=-16$، $D=-96<0 \\implies$ <strong>نقطة سرج (Saddle)</strong>، $F=-12$.",
+        "• عند $(2,2)$ و$(-2,2)$: $F_{xx}=32>0$، $D=192>0 \\implies$ <strong>نهاية صغرى محلية (Local Min)</strong>، $F=-28$."
+    ],
+    "result": "$$(0,2):\\text{ سرج }(F=-12), \\quad (\\pm 2,2):\\text{ صغرى محلية }(F=-28)$$",
+    "tip": "بسبب التناظر الزوجي في $x$، تعطي النقطتان $(2,2)$ و$(-2,2)$ نفس القيمة والتصنيف تماماً."
+},
+{
+    "title": "امتحان نصف السنة 2 — هندسة الحاسوب (صباحي) — س3: التدرج، أقل معدل تغيّر والمشتقة الاتجاهية",
+    "problem": "قسم هندسة الحاسوب (صباحي، امتحان نصف السنة 2 / 2026–2027): أوجد التدرج $\\nabla F$ وأقل معدل تغيّر والمشتقة الاتجاهية للدالة $F(x,y,z) = y^3 e^{4x}\\cos(z) + x\\ln(y)$ عند $p_0(0,1,0)$ باتجاه $\\vec{v} = 3\\mathbf{i} - 4\\mathbf{j} + 12\\mathbf{k}$.",
+    "steps": [
+        "<strong>المشتقات الجزئية:</strong> $F_x = 4y^3e^{4x}\\cos(z)+\\ln(y)$، $F_y = 3y^2e^{4x}\\cos(z)+\\frac{x}{y}$، $F_z = -y^3e^{4x}\\sin(z)$.",
+        "<strong>عند $(0,1,0)$:</strong> $\\nabla F(0,1,0) = \\langle 4, 3, 0 \\rangle$.",
+        "<strong>أقل معدل تغيّر:</strong> $-|\\nabla F| = -\\sqrt{16+9+0} = -5$.",
+        "<strong>متجه الوحدة:</strong> $|\\vec{v}| = \\sqrt{9+16+144} = \\sqrt{169} = 13 \\implies \\hat{\\mathbf{u}} = \\left\\langle\\frac{3}{13}, -\\frac{4}{13}, \\frac{12}{13}\\right\\rangle$.",
+        "<strong>المشتقة الاتجاهية:</strong> $D_{\\mathbf{u}}F = \\frac{4(3)+3(-4)+0(12)}{13} = \\frac{12-12}{13} = 0$."
+    ],
+    "result": "$$\\nabla F(0,1,0) = \\langle 4,3,0\\rangle, \\quad \\text{أقل معدل} = -5, \\quad D_{\\mathbf{u}}F = 0$$",
+    "tip": "عندما تكون المشتقة الاتجاهية صفراً فهذا يعني أن الاتجاه مماسي لسطح المستوى الثابت."
+},
+{
+    "title": "امتحان نصف السنة 2 — هندسة الحاسوب (مسائي) — س2: معدل تغيّر حجم الأسطوانة dV/dt",
+    "problem": "قسم هندسة الحاسوب (مسائي، امتحان نصف السنة 2 / 2026–2027): أسطوانة دائرية قائمة نصف قطرها $r(t)=2+t^2-\\sin(t)$ وارتفاعها $h(t)=1+e^{2t}+t^2$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
+    "steps": [
+        "حجم الأسطوانة $V = \\pi r^2 h$، وباستخدام قاعدة السلسلة: $$\\frac{dV}{dt} = 2\\pi r h r'(t) + \\pi r^2 h'(t)$$",
+        "<strong>عند $t=0$:</strong> <br>• $r(0)=2$، و$r'(t)=2t-\\cos(t) \\implies r'(0)=-1$ <br>• $h(0)=1+1+0=2$، و$h'(t)=2e^{2t}+2t \\implies h'(0)=2$",
+        "<strong>التعويض:</strong> $$\\frac{dV}{dt}\\bigg|_{t=0} = \\pi\\big[2(2)(2)(-1) + (2)^2(2)\\big] = \\pi(-8+8) = 0$$"
+    ],
+    "result": "$$\\frac{dV}{dt}\\bigg|_{t=0} = 0$$",
+    "tip": "نقصان نصف القطر يقلل الحجم بمعدل $-8\\pi$ وزيادة الارتفاع تزيده بمعدل $+8\\pi$، فيلغيان بعضهما!"
+},
+{
+    "title": "امتحان نصف السنة 2 — هندسة الحاسوب (مسائي) — س3: المستوى المماسي والعمود على السطح",
+    "problem": "قسم هندسة الحاسوب (مسائي، امتحان نصف السنة 2 / 2026–2027): للسطح $f(x,y,z) = y^2 z + e^{yz} + x\\cos(y) - 3xz = -3$ عند النقطة $P_0(2,0,1)$، أوجد معادلتَي المستوى المماسي والمستقيم العمودي.",
+    "steps": [
+        "تحقق أن النقطة تقع على السطح: $0 + e^0 + 2(1) - 6 = -3$. ✓",
+        "<strong>حساب التدرج:</strong> <br>• $f_x = \\cos(y) - 3z \\implies f_x(2,0,1) = 1 - 3 = -2$ <br>• $f_y = 2yz + ze^{yz} - x\\sin(y) \\implies f_y(2,0,1) = 0 + 1 - 0 = 1$ <br>• $f_z = y^2 + ye^{yz} - 3x \\implies f_z(2,0,1) = 0 + 0 - 6 = -6$",
+        "<strong>المتجه العمودي:</strong> $\\vec{n} = \\langle -2, 1, -6 \\rangle$.",
+        "<strong>معادلة المستوى المماسي:</strong> $$-2(x-2) + 1(y-0) - 6(z-1) = 0 \\implies -2x + y - 6z + 10 = 0 \\implies 2x - y + 6z = 10$$",
+        "<strong>معادلات المستقيم العمودي:</strong> $$x = 2 - 2t, \\quad y = t, \\quad z = 1 - 6t \\qquad \\left(\\frac{x-2}{-2}=\\frac{y}{1}=\\frac{z-1}{-6}\\right)$$"
+    ],
+    "result": "$$\\text{المستوى: } 2x - y + 6z = 10, \\qquad \\text{العمودي: } x=2-2t,\\; y=t,\\; z=1-6t$$",
+    "tip": "تحقق بتعويض $P_0(2,0,1)$ في معادلة المستوى: $2(2)-0+6(1)=10$. ✓"
+}
     ],
     "practice": []
   }
