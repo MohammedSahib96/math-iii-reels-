@@ -1205,158 +1205,175 @@
     ],
     "examples": [
       {
-        "title": "Example 1.1 — Evaluate a 2-Variable Function (P36)",
-        "problem": "Evaluate $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ at (a) $\\left(\\frac{\\pi}{2}, 1\\right)$ and (b) $(1, e-1)$.",
-        "steps": [
-          "<strong>How multivariable plugging works:</strong> Simply replace every $x$ with the first coordinate and every $y$ with the second coordinate before simplifying any trig or logarithm.",
-          "Part (a) — Plug in $x = \\frac{\\pi}{2}$ and $y = 1$: $$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) + \\ln\\!\\left(\\frac{\\pi}{2} + 1\\right)$$",
-          "Simplify each piece using $\\cos\\!\\left(\\frac{\\pi}{2}\\right) = 0$ and common denominator $\\frac{\\pi}{2} + 1 = \\frac{\\pi+2}{2}$: $$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + 0 + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
-          "Part (b) — Plug in $x = 1$ and $y = e - 1$: $$f(1, e-1) = (1)^2(e-1) + \\cos(1\\cdot(e-1)) + \\ln(1 + e - 1)$$",
-          "Simplify using $\\ln(e) = 1$, so $(e - 1) + 1 = e$: $$f(1, e-1) = e + \\cos(e - 1)$$"
-        ],
-        "result": "$$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\qquad f(1, e-1) = e + \\cos(e - 1)$$",
-        "tip": "Always remember the exact values: $\\cos(\\frac{\\pi}{2}) = 0$, $\\sin(\\frac{\\pi}{2}) = 1$, and $\\ln(e) = 1$.",
-        "reelIdx": 0
+            "title": "Example 1.1 — Evaluate a 2-Variable Function (P36)",
+            "problem": "Evaluate $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ at (a) $\\left(\\frac{\\pi}{2}, 1\\right)$ and (b) $(1, e-1)$.",
+            "steps": [
+                  "<strong>What does 'evaluate' mean?</strong> Simply swap every $x$ for the first number and every $y$ for the second number — like filling blanks in a recipe!",
+                  "<strong>Part (a) — Plug in $x = \\frac{\\pi}{2}$ and $y = 1$:</strong> Write the formula with empty parentheses first: $$f(x,y) = (x)^2(y) + \\cos(xy) + \\ln(x+y)$$",
+                  "• <em>First piece ($x^2y$):</em> $\\left(\\frac{\\pi}{2}\\right)^2 (1) = \\frac{\\pi^2}{4} \\cdot 1 = \\frac{\\pi^2}{4}$",
+                  "• <em>Second piece ($\\cos(xy)$):</em> $\\cos\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) = \\cos\\!\\left(\\frac{\\pi}{2}\\right) = 0$ (remember $\\frac{\\pi}{2} = 90^\\circ$, and $\\cos 90^\\circ = 0$!)",
+                  "• <em>Third piece ($\\ln(x+y)$):</em> Combine $\\frac{\\pi}{2} + 1$ using common denominator $2$: $\\frac{\\pi}{2} + \\frac{2}{2} = \\frac{\\pi+2}{2}$, giving $\\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$",
+                  "<strong>Add all three pieces for Part (a):</strong> $$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + 0 + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
+                  "<strong>Part (b) — Plug in $x = 1$ and $y = e - 1$:</strong> <br>• First piece: $(1)^2(e-1) = e - 1$ <br>• Second piece: $\\cos(1\\cdot(e-1)) = \\cos(e-1)$ <br>• Third piece: $\\ln(1 + (e - 1)) = \\ln(e) = 1$ (because $\\ln$ and $e$ cancel each other out!)",
+                  "<strong>Add all three pieces for Part (b):</strong> Notice the $-1$ and $+1$ cancel right out! $$f(1, e-1) = (e - 1) + \\cos(e-1) + 1 = e + \\cos(e - 1)$$"
+            ],
+            "result": "$$f\\!\\left(\\frac{\\pi}{2}, 1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\qquad f(1, e-1) = e + \\cos(e - 1)$$",
+            "tip": "Always keep exact symbols like $\\pi$, $e$, and $\\ln$ unless the question asks for a decimal approximation!",
+            "reelIdx": 0
       },
       {
-        "title": "Example 1.2 — Evaluate a 3-Variable Function (P37)",
-        "problem": "Evaluate $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ at $\\left(1, \\frac{\\pi}{2}, 1\\right)$.",
-        "steps": [
-          "List the three substitutions clearly: $x = 1$, $y = \\frac{\\pi}{2}$, and $z = 1$.",
-          "Plug them into every term of $w$: $$w = (1)^2\\left(\\frac{\\pi}{2}\\right)(1) + e^{2(1)}\\sin\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) + \\sqrt{1 + \\frac{\\pi}{2} + 1}$$",
-          "Simplify each piece using $\\sin\\!\\left(\\frac{\\pi}{2}\\right) = 1$ and $1 + 1 = 2$: $$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2 + \\frac{\\pi}{2}}$$"
-        ],
-        "result": "$$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2 + \\frac{\\pi}{2}}$$",
-        "tip": "Substitute carefully inside the square root and trig function first, then simplify.",
-        "reelIdx": 0
+            "title": "Example 1.2 — Evaluate a 3-Variable Function (P37)",
+            "problem": "Evaluate $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ at $\\left(1, \\frac{\\pi}{2}, 1\\right)$.",
+            "steps": [
+                  "<strong>Three variables work the exact same way!</strong> Just plug $x = 1$, $y = \\frac{\\pi}{2}$, and $z = 1$ into each of the 3 pieces separately.",
+                  "• <em>Piece 1 ($x^2yz$):</em> $(1)^2 \\cdot \\frac{\\pi}{2} \\cdot (1) = \\frac{\\pi}{2}$",
+                  "• <em>Piece 2 ($e^{2x}\\sin(yz)$):</em> $e^{2(1)} \\cdot \\sin\\!\\left(\\frac{\\pi}{2}\\cdot 1\\right) = e^2 \\cdot \\sin\\!\\left(\\frac{\\pi}{2}\\right) = e^2 \\cdot 1 = e^2$ (because $\\sin 90^\\circ = 1$!)",
+                  "• <em>Piece 3 ($\\sqrt{x+y+z}$):</em> $\\sqrt{1 + \\frac{\\pi}{2} + 1} = \\sqrt{2 + \\frac{\\pi}{2}}$ (we added the two whole numbers $1+1=2$!)",
+                  "<strong>Add all three pieces together:</strong> $$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2 + \\frac{\\pi}{2}}$$"
+            ],
+            "result": "$$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2 + \\frac{\\pi}{2}}$$",
+            "tip": "Double-check $\\sin(\\pi/2) = 1$ vs. $\\cos(\\pi/2) = 0$ so you never mix them up under exam pressure.",
+            "reelIdx": 0
       },
       {
-        "title": "Example 2.1 — First-Order Partials of a Polynomial (P38)",
-        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = x^3y^2 + 4x^2y - 7y^3 + 5x$.",
-        "steps": [
-          "<strong>The golden rule:</strong> For $f_x$, treat $y$ like a plain constant number (like $5$). For $f_y$, treat $x$ like a plain constant number.",
-          "Compute $f_x$ term-by-term (notice $-7y^3$ has NO $x$, so its derivative is $0$): $$f_x = (3x^2)y^2 + (8x)y - 0 + 5 = 3x^2y^2 + 8xy + 5$$",
-          "Compute $f_y$ term-by-term (notice $5x$ has NO $y$, so its derivative is $0$): $$f_y = x^3(2y) + 4x^2(1) - 21y^2 + 0 = 2x^3y + 4x^2 - 21y^2$$"
-        ],
-        "result": "$$f_x = 3x^2y^2 + 8xy + 5, \\qquad f_y = 2x^3y + 4x^2 - 21y^2$$",
-        "tip": "Any term that does NOT contain the variable you are differentiating becomes $0$ instantly.",
-        "reelIdx": 1
+            "title": "Example 2.1 — First-Order Partials of a Polynomial (P38)",
+            "problem": "Find $f_x$ and $f_y$ for $f(x,y) = x^3y^2 + 4x^2y - 7y^3 + 5x$.",
+            "steps": [
+                  "<strong>Think of a partial derivative like a freeze button:</strong> for $f_x$, freeze $y$ and pretend it is a plain number (like $2$). For $f_y$, freeze $x$ instead.",
+                  "<strong>PART A — Find $f_x$ (freeze $y$):</strong> Go through all 4 terms one by one: <br>• $x^3 y^2$: keep frozen $y^2$, differentiate $x^3 \\to 3x^2$, giving $3x^2y^2$ <br>• $+4x^2 y$: keep frozen $4y$, differentiate $x^2 \\to 2x$, giving $+8xy$ <br>• $-7y^3$: no $x$ anywhere! Derivative of a frozen number is $0$ <br>• $+5x$: derivative is $+5$",
+                  "<strong>Combine for $f_x$:</strong> $$f_x = 3x^2y^2 + 8xy + 5$$",
+                  "<strong>PART B — Find $f_y$ (now freeze $x$):</strong> Go through all 4 terms one by one: <br>• $x^3 y^2$: keep frozen $x^3$, differentiate $y^2 \\to 2y$, giving $2x^3y$ <br>• $+4x^2 y$: keep frozen $4x^2$, differentiate $y \\to 1$, giving $+4x^2$ <br>• $-7y^3$: bring down $3$, giving $-21y^2$ <br>• $+5x$: no $y$ anywhere! Derivative is $0$",
+                  "<strong>Combine for $f_y$:</strong> $$f_y = 2x^3y + 4x^2 - 21y^2$$"
+            ],
+            "result": "$$f_x = 3x^2y^2 + 8xy + 5, \\qquad f_y = 2x^3y + 4x^2 - 21y^2$$",
+            "tip": "If a term does NOT contain the letter you are differentiating with respect to, it disappears to $0$ immediately!",
+            "reelIdx": 1
       },
       {
-        "title": "Example 2.2 — First-Order Partials with Product Rule (P38)",
-        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = e^{2x}\\sin(3x + 2y)$.",
-        "steps": [
-          "For $f_x$: notice $x$ appears in BOTH factors ($e^{2x}$ and $\\sin(3x+2y)$), so we MUST use the Product Rule $(uv)' = u'v + uv'$.",
-          "Apply the Product Rule in $x$: $$f_x = (2e^{2x})\\sin(3x+2y) + e^{2x}\\big(3\\cos(3x+2y)\\big) = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big]$$",
-          "For $f_y$: here $e^{2x}$ has NO $y$, so it is just a constant multiplier! Differentiate only $\\sin(3x+2y)$ w.r.t. $y$ (inner derivative is $2$): $$f_y = e^{2x}\\cdot 2\\cos(3x+2y) = 2e^{2x}\\cos(3x+2y)$$"
-        ],
-        "result": "$$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big], \\qquad f_y = 2e^{2x}\\cos(3x+2y)$$",
-        "tip": "Check if the differentiating variable appears in both factors before choosing constant-multiple vs. Product Rule.",
-        "reelIdx": 1
+            "title": "Example 2.2 — First-Order Partials with Product Rule (P38)",
+            "problem": "Find $f_x$ and $f_y$ for $f(x,y) = e^{2x}\\sin(3x + 2y)$.",
+            "steps": [
+                  "<strong>Spot the trap before you start!</strong> For $f_x$, $x$ appears in <em>BOTH</em> $e^{2x}$ and $\\sin(3x+2y)$ — so we MUST use the <strong>product rule</strong> $(AB)' = A'B + AB'$! For $f_y$, $y$ only appears inside $\\sin(3x+2y)$, so $e^{2x}$ is just a frozen constant!",
+                  "<strong>PART A — Find $f_x$ using the product rule:</strong> Set $A = e^{2x}$ and $B = \\sin(3x+2y)$. <br>• $A'_x = 2e^{2x}$ (chain rule brings down $2$!) <br>• $B'_x = \\cos(3x+2y)\\cdot 3 = 3\\cos(3x+2y)$ (chain rule brings down $3$!)",
+                  "Plug into $A'B + AB'$: $$f_x = 2e^{2x}\\sin(3x+2y) + 3e^{2x}\\cos(3x+2y)$$",
+                  "Factor out the shared $e^{2x}$ to keep it clean: $$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big]$$",
+                  "<strong>PART B — Find $f_y$ (freeze $x$):</strong> Keep $e^{2x}$ sitting in front untouched, and differentiate $\\sin(3x+2y)$ w.r.t. $y$ (inside derivative of $3x+2y$ w.r.t. $y$ is just $2$): $$f_y = e^{2x} \\cdot \\cos(3x+2y) \\cdot 2 = 2e^{2x}\\cos(3x+2y)$$"
+            ],
+            "result": "$$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big], \\qquad f_y = 2e^{2x}\\cos(3x+2y)$$",
+            "tip": "Before using the product rule, always ask: 'Does the variable appear in BOTH factors?' Here yes for $x$, no for $y$.",
+            "reelIdx": 1
       },
       {
-        "title": "Example 2.3 — Verify Clairaut’s Theorem (f_xy = f_yx) (P39)",
-        "problem": "Compute all second-order partial derivatives and verify $f_{xy} = f_{yx}$ for $f(x,y) = x^3y^2 + e^{2x}\\sin(y)$.",
-        "steps": [
-          "Compute both first partial derivatives: $$f_x = 3x^2y^2 + 2e^{2x}\\sin(y), \\qquad f_y = 2x^3y + e^{2x}\\cos(y)$$",
-          "Compute the pure second partial derivatives ($f_{xx}$ and $f_{yy}$): $$f_{xx} = 6xy^2 + 4e^{2x}\\sin(y), \\qquad f_{yy} = 2x^3 - e^{2x}\\sin(y)$$",
-          "Compute $f_{xy}$ by differentiating $f_x$ w.r.t. $y$: $$f_{xy} = 6x^2y + 2e^{2x}\\cos(y)$$",
-          "Compute $f_{yx}$ by differentiating $f_y$ w.r.t. $x$: $$f_{yx} = 6x^2y + 2e^{2x}\\cos(y)$$",
-          "Compare: $f_{xy}$ and $f_{yx}$ are 100% identical, so Clairaut’s theorem is verified!"
-        ],
-        "result": "$$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos(y) \\quad (\\text{Verified! }\\checkmark)$$",
-        "tip": "If $f_{xy} \\neq f_{yx}$ on a smooth function, re-check your algebra immediately!",
-        "reelIdx": 2
+            "title": "Example 2.3 — Verify Clairaut’s Theorem (f_xy = f_yx) (P39)",
+            "problem": "Compute all second-order partial derivatives and verify $f_{xy} = f_{yx}$ for $f(x,y) = x^3y^2 + e^{2x}\\sin(y)$.",
+            "steps": [
+                  "<strong>What is Clairaut's Theorem?</strong> If we differentiate in $x$ then $y$ ($f_{xy}$), we get the exact same answer as differentiating in $y$ then $x$ ($f_{yx}$).",
+                  "<strong>Step 1 — First partials:</strong> <br>• $f_x = 3x^2y^2 + 2e^{2x}\\sin(y)$ (freeze $y$) <br>• $f_y = 2x^3y + e^{2x}\\cos(y)$ (freeze $x$)",
+                  "<strong>Step 2 — Pure second partials ($f_{xx}$ and $f_{yy}$):</strong> <br>• $f_{xx} = \\frac{\\partial}{\\partial x}(f_x) = 6xy^2 + 4e^{2x}\\sin(y)$ <br>• $f_{yy} = \\frac{\\partial}{\\partial y}(f_y) = 2x^3 - e^{2x}\\sin(y)$ (note $(\\cos y)' = -\\sin y$!)",
+                  "<strong>Step 3 — Mixed partial $f_{xy}$ (differentiate $f_x$ w.r.t. $y$):</strong> $$f_{xy} = 3x^2(2y) + 2e^{2x}\\cos(y) = 6x^2y + 2e^{2x}\\cos(y)$$",
+                  "<strong>Step 4 — Mixed partial $f_{yx}$ (differentiate $f_y$ w.r.t. $x$):</strong> $$f_{yx} = 2(3x^2)y + 2e^{2x}\\cos(y) = 6x^2y + 2e^{2x}\\cos(y)$$",
+                  "<strong>Compare:</strong> $f_{xy}$ and $f_{yx}$ are 100% identical! Clairaut's theorem is verified! $\\checkmark$"
+            ],
+            "result": "$$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos(y) \\quad (\\text{Verified! }\\checkmark)$$",
+            "tip": "Notice $f_{xy}$ means 'do $x$ first, then $y$' — left to right in subscript notation!",
+            "reelIdx": 2
       },
       {
-        "title": "Example 2.4 — Verify Laplace’s Equation (P40)",
-        "problem": "Show that $u(x,y) = e^x\\cos(y)$ satisfies Laplace’s PDE: $u_{xx} + u_{yy} = 0$.",
-        "steps": [
-          "Differentiate $u$ twice with respect to $x$ (treat $\\cos y$ as constant): $$u_x = e^x\\cos(y) \\implies u_{xx} = e^x\\cos(y)$$",
-          "Differentiate $u$ twice with respect to $y$ (treat $e^x$ as constant): $$u_y = -e^x\\sin(y) \\implies u_{yy} = -e^x\\cos(y)$$",
-          "Add $u_{xx} + u_{yy}$ together: $$u_{xx} + u_{yy} = e^x\\cos(y) - e^x\\cos(y) = 0\\;\\checkmark$$"
-        ],
-        "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{Laplace Verified! }\\checkmark)$$",
-        "tip": "Curving up in $x$ ($+e^x\\cos y$) exactly cancels curving down in $y$ ($-e^x\\cos y$).",
-        "reelIdx": 2
+            "title": "Example 2.4 — Verify Laplace’s Equation (P40)",
+            "problem": "Show that $u(x,y) = e^x\\cos(y)$ satisfies Laplace’s PDE: $u_{xx} + u_{yy} = 0$.",
+            "steps": [
+                  "<strong>Goal:</strong> Compute $u_{xx}$ and $u_{yy}$, add them together, and verify that they cancel out to $0$.",
+                  "<strong>Step 1 — Differentiate twice in $x$ (freeze $y$):</strong> Because $(e^x)' = e^x$, $\\cos(y)$ just rides along untouched: $$u_x = e^x\\cos(y) \\implies u_{xx} = e^x\\cos(y)$$",
+                  "<strong>Step 2 — Differentiate twice in $y$ (freeze $x$):</strong> Watch the sign cycle: $\\cos \\to -\\sin \\to -\\cos$! $$u_y = -e^x\\sin(y) \\implies u_{yy} = -e^x\\cos(y)$$",
+                  "<strong>Step 3 — Add $u_{xx} + u_{yy}$:</strong> $$u_{xx} + u_{yy} = e^x\\cos(y) - e^x\\cos(y) = 0\\;\\checkmark$$ Exact cancellation! Laplace's equation is verified."
+            ],
+            "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{Laplace Verified! }\\checkmark)$$",
+            "tip": "Any time you see $e^{kx}\\cos(ky)$ or $e^{kx}\\sin(ky)$ with the SAME number $k$, it is automatically harmonic (satisfies Laplace's equation)!",
+            "reelIdx": 2
       },
       {
-        "title": "Example 3.1 — Single-Parameter Chain Rule dz/dt (P41)",
-        "problem": "Let $z = x^2y + 3xy^4$, where $x = \\sin(2t)$ and $y = \\cos(t)$. Find $\\frac{dz}{dt}$ at $t = 0$.",
-        "steps": [
-          "<strong>Road map:</strong> To go from $z$ to $t$, travel through $x$ and through $y$: $\\frac{dz}{dt} = z_x\\frac{dx}{dt} + z_y\\frac{dy}{dt}$.",
-          "Compute partials of $z$: $$z_x = 2xy + 3y^4, \\qquad z_y = x^2 + 12xy^3$$",
-          "Differentiate $x(t)$ and $y(t)$ w.r.t. $t$: $$\\frac{dx}{dt} = 2\\cos(2t), \\qquad \\frac{dy}{dt} = -\\sin(t)$$",
-          "Evaluate everything right at $t = 0$: $x = \\sin(0) = 0$, $y = \\cos(0) = 1$, $\\frac{dx}{dt} = 2$, $\\frac{dy}{dt} = 0$, $z_x = 0 + 3 = 3$, $z_y = 0$.",
-          "Plug all numbers into the Chain Rule formula: $$\\frac{dz}{dt} = (3)(2) + (0)(0) = 6$$"
-        ],
-        "result": "$$\\left.\\frac{dz}{dt}\\right|_{t=0} = 6$$",
-        "tip": "Plug in $t = 0$ immediately for numerical questions so you only multiply small integers.",
-        "reelIdx": 3
+            "title": "Example 3.1 — Single-Parameter Chain Rule dz/dt (P41)",
+            "problem": "Let $z = x^2y + 3xy^4$, where $x = \\sin(2t)$ and $y = \\cos(t)$. Find $\\frac{dz}{dt}$ at $t = 0$.",
+            "steps": [
+                  "<strong>Big idea:</strong> $z$ depends on $x$ and $y$, and both $x$ and $y$ depend on time $t$. So we use the chain rule: $$\\frac{dz}{dt} = \\frac{\\partial z}{\\partial x}\\frac{dx}{dt} + \\frac{\\partial z}{\\partial y}\\frac{dy}{dt}$$",
+                  "<strong>Step 1 — Find the values of $x$ and $y$ at $t = 0$:</strong> <br>• $x(0) = \\sin(2\\cdot 0) = \\sin(0) = 0$ <br>• $y(0) = \\cos(0) = 1$",
+                  "<strong>Step 2 — Find $\\frac{dx}{dt}$ and $\\frac{dy}{dt}$ at $t = 0$:</strong> <br>• $\\frac{dx}{dt} = 2\\cos(2t) \\implies$ at $t=0$: $2\\cos(0) = 2(1) = 2$ <br>• $\\frac{dy}{dt} = -\\sin(t) \\implies$ at $t=0$: $-\\sin(0) = 0$",
+                  "<strong>Step 3 — Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$:</strong> <br>• $\\frac{\\partial z}{\\partial x} = 2xy + 3y^4$ <br>• $\\frac{\\partial z}{\\partial y} = x^2 + 12xy^3$",
+                  "<strong>Step 4 — Plug $(x, y) = (0, 1)$ into both partials:</strong> <br>• $\\frac{\\partial z}{\\partial x} = 2(0)(1) + 3(1)^4 = 0 + 3 = 3$ <br>• $\\frac{\\partial z}{\\partial y} = 0^2 + 12(0)(1)^3 = 0$",
+                  "<strong>Step 5 — Multiply and add in the chain rule formula:</strong> $$\\left.\\frac{dz}{dt}\\right|_{t=0} = (3)(2) + (0)(0) = 6 + 0 = 6$$"
+            ],
+            "result": "$$\\left.\\frac{dz}{dt}\\right|_{t=0} = 6$$",
+            "tip": "Plugging $t = 0$ in right away turns messy trig expressions into super simple numbers ($0, 1, 2, 3$).",
+            "reelIdx": 3
       },
       {
-        "title": "Example 3.2 — Two-Parameter Chain Rule z_u and z_v (P42)",
-        "problem": "Let $z = e^x\\cos(y)$, where $x = u^2 - v^2$ and $y = 2uv$. Find $\\frac{\\partial z}{\\partial u}$ and $\\frac{\\partial z}{\\partial v}$.",
-        "steps": [
-          "Compute partials of $z$ w.r.t. $x$ and $y$: $$z_x = e^x\\cos(y), \\qquad z_y = -e^x\\sin(y)$$",
-          "Compute partials of $x$ and $y$ w.r.t. $u$ and $v$: $$x_u = 2u, \\quad x_v = -2v, \\qquad y_u = 2v, \\quad y_v = 2u$$",
-          "Apply the Chain Rule for $z_u$: $$z_u = z_x x_u + z_y y_u = (e^x\\cos y)(2u) + (-e^x\\sin y)(2v) = 2e^x(u\\cos y - v\\sin y)$$",
-          "Apply the Chain Rule for $z_v$: $$z_v = z_x x_v + z_y y_v = (e^x\\cos y)(-2v) + (-e^x\\sin y)(2u) = -2e^x(v\\cos y + u\\sin y)$$"
-        ],
-        "result": "$$z_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = -2e^x(v\\cos y + u\\sin y)$$",
-        "tip": "Factor out $2e^x$ (and $-2e^x$) at the end to keep your answer clean.",
-        "reelIdx": 3
+            "title": "Example 3.2 — Two-Parameter Chain Rule z_u and z_v (P42)",
+            "problem": "Let $z = e^x\\cos(y)$, where $x = u^2 - v^2$ and $y = 2uv$. Find $\\frac{\\partial z}{\\partial u}$ and $\\frac{\\partial z}{\\partial v}$.",
+            "steps": [
+                  "<strong>Chain rule with two parameters ($u, v$):</strong> Each derivative sums the path through $x$ plus the path through $y$: $$z_u = z_x x_u + z_y y_u, \\qquad z_v = z_x x_v + z_y y_v$$",
+                  "<strong>Step 1 — Find $z_x$ and $z_y$ for $z = e^x\\cos(y)$:</strong> <br>• $z_x = e^x\\cos(y)$ (freeze $y$) <br>• $z_y = -e^x\\sin(y)$ (freeze $x$; remember $(\\cos y)' = -\\sin y$!)",
+                  "<strong>Step 2 — Find the 4 inner partials of $x = u^2 - v^2$ and $y = 2uv$:</strong> <br>• $x_u = 2u$, &nbsp; $x_v = -2v$ <br>• $y_u = 2v$, &nbsp; $y_v = 2u$",
+                  "<strong>Step 3 — Combine for $z_u$:</strong> $$z_u = \\big(e^x\\cos y\\big)(2u) + \\big(-e^x\\sin y\\big)(2v) = 2e^x(u\\cos y - v\\sin y)$$",
+                  "<strong>Step 4 — Combine for $z_v$:</strong> $$z_v = \\big(e^x\\cos y\\big)(-2v) + \\big(-e^x\\sin y\\big)(2u) = -2e^x(v\\cos y + u\\sin y)$$"
+            ],
+            "result": "$$z_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = -2e^x(v\\cos y + u\\sin y)$$",
+            "tip": "Keep your answer in terms of $x, y, u, v$ unless asked to substitute $x=u^2-v^2$ and $y=2uv$ back in — factoring out $2e^x$ keeps it crisp!",
+            "reelIdx": 3
       },
       {
-        "title": "Example 3.3 — Polar Chain Rule ∂z/∂θ (P43)",
-        "problem": "If $z = f(x,y)$ with $x = r\\cos\\theta$ and $y = r\\sin\\theta$, find $\\frac{\\partial z}{\\partial\\theta}$.",
-        "steps": [
-          "Compute the derivatives of $x$ and $y$ with respect to $\\theta$ (hold $r$ constant!): $$\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta, \\qquad \\frac{\\partial y}{\\partial\\theta} = r\\cos\\theta$$",
-          "Substitute into the Chain Rule $\\frac{\\partial z}{\\partial\\theta} = f_x\\frac{\\partial x}{\\partial\\theta} + f_y\\frac{\\partial y}{\\partial\\theta}$: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta)$$",
-          "Factor out $r$ to write the standard textbook form: $$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$"
-        ],
-        "result": "$$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
-        "tip": "Remember: $\\frac{d}{d\\theta}(\\cos\\theta) = -\\sin\\theta$ gives the minus sign on the $f_x$ term.",
-        "reelIdx": 3
+            "title": "Example 3.3 — Polar Chain Rule ∂z/∂θ (P43)",
+            "problem": "If $z = f(x,y)$ with $x = r\\cos\\theta$ and $y = r\\sin\\theta$, find $\\frac{\\partial z}{\\partial\\theta}$.",
+            "steps": [
+                  "<strong>Think of polar coordinates $(r, \\theta)$ like turning a dial:</strong> holding radius $r$ fixed and changing angle $\\theta$ moves you around a circle!",
+                  "<strong>Step 1 — Write the chain rule for $\\frac{\\partial z}{\\partial\\theta}$:</strong> $$\\frac{\\partial z}{\\partial\\theta} = f_x\\frac{\\partial x}{\\partial\\theta} + f_y\\frac{\\partial y}{\\partial\\theta}$$",
+                  "<strong>Step 2 — Differentiate $x = r\\cos\\theta$ and $y = r\\sin\\theta$ with respect to $\\theta$ (freeze $r$):</strong> <br>• $\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta$ <br>• $\\frac{\\partial y}{\\partial\\theta} = +r\\cos\\theta$",
+                  "<strong>Step 3 — Plug in and factor out $r$:</strong> $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta) = r(f_y\\cos\\theta - f_x\\sin\\theta)$$"
+            ],
+            "result": "$$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
+            "tip": "Remember: $\\frac{\\partial z}{\\partial\\theta} = -y f_x + x f_y$ too! Just substitute $y=r\\sin\\theta$ and $x=r\\cos\\theta$.",
+            "reelIdx": 3
       },
       {
-        "title": "Example 4.1 — Implicit Differentiation dy/dx (P43–P44)",
-        "problem": "Find $\\frac{dy}{dx}$ for $x^3 + y^3 - 6xy = 0$.",
-        "steps": [
-          "Define $F(x,y) = x^3 + y^3 - 6xy = 0$.",
-          "Compute the two partial derivatives: $$F_x = 3x^2 - 6y, \\qquad F_y = 3y^2 - 6x$$",
-          "Apply $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ (keep the minus sign!), factor out $3$, and cancel: $$\\frac{dy}{dx} = -\\frac{3x^2 - 6y}{3y^2 - 6x} = -\\frac{x^2 - 2y}{y^2 - 2x} = \\frac{2y - x^2}{y^2 - 2x}$$"
-        ],
-        "result": "$$\\frac{dy}{dx} = \\frac{2y - x^2}{y^2 - 2x}$$",
-        "tip": "Moving the minus sign into the numerator flips $(x^2 - 2y)$ into $(2y - x^2)$.",
-        "reelIdx": 4
+            "title": "Example 4.1 — Implicit Differentiation dy/dx (P43–P44)",
+            "problem": "Find $\\frac{dy}{dx}$ for $x^3 + y^3 - 6xy = 0$.",
+            "steps": [
+                  "<strong>When $y$ is tangled inside an equation ($x^3 + y^3 - 6xy = 0$), use the implicit shortcut!</strong> Let $F(x,y) = x^3 + y^3 - 6xy = 0$.",
+                  "<strong>Formula (always with a minus sign in front!):</strong> $$\\frac{dy}{dx} = -\\frac{F_x}{F_y}$$",
+                  "<strong>Step 1 — Find $F_x$ (freeze $y$):</strong> $$F_x = 3x^2 + 0 - 6y = 3x^2 - 6y$$",
+                  "<strong>Step 2 — Find $F_y$ (freeze $x$):</strong> $$F_y = 0 + 3y^2 - 6x = 3y^2 - 6x$$",
+                  "<strong>Step 3 — Substitute, pull out $3$, and push the minus sign into the numerator:</strong> $$\\frac{dy}{dx} = -\\frac{3x^2 - 6y}{3y^2 - 6x} = -\\frac{3(x^2 - 2y)}{3(y^2 - 2x)} = \\frac{2y - x^2}{y^2 - 2x}$$"
+            ],
+            "result": "$$\\frac{dy}{dx} = \\frac{2y - x^2}{y^2 - 2x}$$",
+            "tip": "Pushing the minus sign into the top flips $-(x^2 - 2y)$ into $+2y - x^2$ cleanly!",
+            "reelIdx": 4
       },
       {
-        "title": "Example 4.2 — Implicit Differentiation ∂z/∂x and ∂z/∂y (P44)",
-        "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x^3 + y^3 + z^3 + 6xyz = 1$.",
-        "steps": [
-          "Rewrite as $F(x,y,z) = x^3 + y^3 + z^3 + 6xyz - 1 = 0$.",
-          "Compute all three partial derivatives: $$F_x = 3x^2 + 6yz, \\qquad F_y = 3y^2 + 6xz, \\qquad F_z = 3z^2 + 6xy$$",
-          "Apply $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$ and $\\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$, dividing numerator and denominator by $3$: $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2 + 2yz}{z^2 + 2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2 + 2xz}{z^2 + 2xy}$$"
-        ],
-        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{x^2 + 2yz}{z^2 + 2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2 + 2xz}{z^2 + 2xy}$$",
-        "tip": "Always double-check the minus sign in front of both fractions!",
-        "reelIdx": 4
+            "title": "Example 4.2 — Implicit Differentiation ∂z/∂x and ∂z/∂y (P44)",
+            "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x^3 + y^3 + z^3 + 6xyz = 1$.",
+            "steps": [
+                  "<strong>Move the $1$ to the left side to define $F(x,y,z) = 0$:</strong> $$F(x,y,z) = x^3 + y^3 + z^3 + 6xyz - 1 = 0$$",
+                  "<strong>Write the two implicit formulas:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
+                  "<strong>Step 1 — Find all three partials (freeze the other two letters each time):</strong> <br>• $F_x = 3x^2 + 6yz = 3(x^2 + 2yz)$ <br>• $F_y = 3y^2 + 6xz = 3(y^2 + 2xz)$ <br>• $F_z = 3z^2 + 6xy = 3(z^2 + 2xy)$",
+                  "<strong>Step 2 — Divide and cancel the factor of $3$ from top and bottom:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{3(x^2+2yz)}{3(z^2+2xy)} = -\\frac{x^2 + 2yz}{z^2 + 2xy}$$ $$\\frac{\\partial z}{\\partial y} = -\\frac{3(y^2+2xz)}{3(z^2+2xy)} = -\\frac{y^2 + 2xz}{z^2 + 2xy}$$"
+            ],
+            "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{x^2 + 2yz}{z^2 + 2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2 + 2xz}{z^2 + 2xy}$$",
+            "tip": "Look how symmetric the problem is: swapping $x \\leftrightarrow y$ turns $\\partial z/\\partial x$ right into $\\partial z/\\partial y$!",
+            "reelIdx": 4
       },
       {
-        "title": "Example 4.3 — Implicit Derivative at a Point (P45)",
-        "problem": "Find $\\frac{\\partial z}{\\partial x}$ for $e^{xz} + yz^2 - xyz = 5$ at $(0, 1, 2)$.",
-        "steps": [
-          "Write $F(x,y,z) = e^{xz} + yz^2 - xyz - 5 = 0$.",
-          "Compute $F_x$ and $F_z$: $$F_x = ze^{xz} - yz, \\qquad F_z = xe^{xz} + 2yz - xy$$",
-          "Evaluate both at $(x, y, z) = (0, 1, 2)$ (remember $e^0 = 1$): $$F_x(0,1,2) = 2(1) - (1)(2) = 0, \\qquad F_z(0,1,2) = 0 + 2(1)(2) - 0 = 4$$",
-          "Apply the implicit derivative formula: $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z} = -\\frac{0}{4} = 0$$"
-        ],
-        "result": "$$\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0,1,2)} = 0$$",
-        "tip": "Substituting $(0,1,2)$ before dividing makes the final arithmetic effortless.",
-        "reelIdx": 4
+            "title": "Example 4.3 — Implicit Derivative at a Point (P45)",
+            "problem": "Find $\\frac{\\partial z}{\\partial x}$ for $e^{xz} + yz^2 - xyz = 5$ at $(0, 1, 2)$.",
+            "steps": [
+                  "<strong>Step 1 — Move $5$ to the left side:</strong> $$F(x,y,z) = e^{xz} + yz^2 - xyz - 5 = 0$$",
+                  "<strong>Step 2 — Find $F_x$ and $F_z$:</strong> <br>• $F_x = z e^{xz} + 0 - yz = z e^{xz} - yz$ <br>• $F_z = x e^{xz} + 2yz - xy$",
+                  "<strong>Step 3 — Plug in $(x, y, z) = (0, 1, 2)$ right away:</strong> <br>• $F_x(0,1,2) = (2)e^{0} - (1)(2) = 2(1) - 2 = 0$ <br>• $F_z(0,1,2) = (0)e^{0} + 2(1)(2) - (0)(1) = 0 + 4 - 0 = 4$",
+                  "<strong>Step 4 — Substitute into $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$:</strong> $$\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0,1,2)} = -\\frac{0}{4} = 0$$"
+            ],
+            "result": "$$\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0,1,2)} = 0$$",
+            "tip": "Always double-check that the denominator $F_z \\neq 0$ (here $F_z = 4 \\neq 0$), so the derivative is cleanly defined and equals $0$.",
+            "reelIdx": 4
       }
-    ],
+],
     "practice": [
       {
         "problem": "Lec 3 P45 Exercise 4: Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x^2 + 2y^2 + 3z^2 + 4xyz = 10$ at $(1, 1, 1)$.",
@@ -1775,120 +1792,127 @@
     ],
     "examples": [
       {
-        "title": "Example 1.1 — Secant, Inverse Cot & Csch Partials (P69–P70)",
-        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$.",
-        "steps": [
-          "Recall: $(\\sec u)' = \\sec u\\tan u$, $(\\cot^{-1} u)' = -\\frac{1}{1+u^2}$, and $(\\operatorname{csch} u)' = -\\operatorname{csch} u\\coth u$.",
-          "Compute $f_x$ (treat $y$ constant): $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
-          "Compute $f_y$ (treat $x$ constant; minus times minus on $\\cot^{-1}$ gives $+$): $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$"
-        ],
-        "result": "Exact $f_x$ and $f_y$ verified above against P69–P70.",
-        "tip": "Break big functions into 3 small terms and differentiate one at a time.",
-        "reelIdx": 0
+            "title": "Example 1.1 — Secant, Inverse Cot & Csch Partials (P69–P70)",
+            "problem": "Find $f_x$ and $f_y$ for $f(x,y) = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$.",
+            "steps": [
+                  "<strong>Break $f(x,y)$ into 3 mini-problems:</strong> $$f(x,y) = \\underbrace{\\sec(x^2y)}_{\\text{Piece 1}} + \\underbrace{\\cot^{-1}(x/y)}_{\\text{Piece 2}} + \\underbrace{\\operatorname{csch}(xy)}_{\\text{Piece 3}}$$",
+                  "<strong>Quick reminder of the 3 rules:</strong> <br>• $(\\sec w)' = +\\sec(w)\\tan(w)\\cdot w'$ <br>• $(\\cot^{-1} w)' = -\\frac{w'}{1+w^2}$ <br>• $(\\operatorname{csch} w)' = -\\operatorname{csch}(w)\\coth(w)\\cdot w'$",
+                  "<strong>PART A — Find $f_x$ (freeze $y$):</strong> <br>• Piece 1: $w'_x = 2xy \\implies 2xy\\sec(x^2y)\\tan(x^2y)$ <br>• Piece 2: $w'_x = \\frac{1}{y} \\implies -\\frac{1/y}{1+x^2/y^2} = -\\frac{y}{x^2+y^2}$ <br>• Piece 3: $w'_x = y \\implies -y\\operatorname{csch}(xy)\\coth(xy)$",
+                  "<strong>Combine for $f_x$:</strong> $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
+                  "<strong>PART B — Find $f_y$ (freeze $x$):</strong> <br>• Piece 1: $w'_y = x^2 \\implies x^2\\sec(x^2y)\\tan(x^2y)$ <br>• Piece 2: $w'_y = -\\frac{x}{y^2} \\implies -\\frac{-x/y^2}{1+x^2/y^2} = +\\frac{x}{x^2+y^2}$ (two minus signs make a PLUS!) <br>• Piece 3: $w'_y = x \\implies -x\\operatorname{csch}(xy)\\coth(xy)$",
+                  "<strong>Combine for $f_y$:</strong> $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$"
+            ],
+            "result": "Exact $f_x$ and $f_y$ verified above against P69–P70.",
+            "tip": "Watch the double minus sign in Piece 2 of $f_y$: $(-)(-)=+\\frac{x}{x^2+y^2}$!",
+            "reelIdx": 0
       },
       {
-        "title": "Example 1.2 — Verify Laplace PDE (P70–P71)",
-        "problem": "Verify that $u(x,y) = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$ satisfies $u_{xx} + u_{yy} = 0$.",
-        "steps": [
-          "Differentiate twice in $x$: $$u_{xx} = -4e^{-2y}\\cos(2x) - 4e^{2y}\\sin(2x) = -4u$$",
-          "Differentiate twice in $y$: $$u_{yy} = +4e^{-2y}\\cos(2x) + 4e^{2y}\\sin(2x) = +4u$$",
-          "Add them: $u_{xx} + u_{yy} = -4u + 4u = 0\\;\\checkmark$!"
-        ],
-        "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{Laplace Verified! }\\checkmark)$$",
-        "tip": "Whenever $u = e^{\\pm ky}\\cos(kx)$, expect $u_{xx}=-k^2u$ and $u_{yy}=+k^2u$!",
-        "reelIdx": 6
+            "title": "Example 1.2 — Verify Laplace PDE (P70–P71)",
+            "problem": "Verify that $u(x,y) = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$ satisfies $u_{xx} + u_{yy} = 0$.",
+            "steps": [
+                  "<strong>Goal:</strong> Compute $u_{xx}$ and $u_{yy}$ for $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$, add them, and prove they cancel to $0$.",
+                  "<strong>Step 1 — Differentiate twice in $x$ (freeze $y$):</strong> Every time we differentiate $\\cos(2x)$ or $\\sin(2x)$ in $x$, a $2$ pops out; doing it TWICE pulls out $2^2 = 4$ and flips the sign to $-4$! <br>• $u_x = -2e^{-2y}\\sin(2x) + 2e^{2y}\\cos(2x)$ <br>• $u_{xx} = -4e^{-2y}\\cos(2x) - 4e^{2y}\\sin(2x) = -4u$",
+                  "<strong>Step 2 — Differentiate twice in $y$ (freeze $x$):</strong> Every time we differentiate $e^{\\pm 2y}$ in $y$, $\\pm 2$ pops out; doing it TWICE gives $(\\pm 2)^2 = +4$ (always positive!) <br>• $u_y = -2e^{-2y}\\cos(2x) + 2e^{2y}\\sin(2x)$ <br>• $u_{yy} = +4e^{-2y}\\cos(2x) + 4e^{2y}\\sin(2x) = +4u$",
+                  "<strong>Step 3 — Add them together:</strong> $$u_{xx} + u_{yy} = -4u + 4u = 0\\;\\checkmark$$"
+            ],
+            "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{Laplace Verified! }\\checkmark)$$",
+            "tip": "Super fast sanity check: trig gives $-k^2$ on the second derivative, exponential gives $+k^2$ — so $-k^2 + k^2 = 0$ always!",
+            "reelIdx": 6
       },
       {
-        "title": "Example 2.1 — Circular Cone Volume Rate (P71–P72)",
-        "problem": "$V = \\frac{1}{3}\\pi r^2 h$ with $r = 2\\cosh(t)+\\sin(t)$, $h = 4e^{2t}+\\cos(t)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
-        "steps": [
-          "<strong>Cone vs. Cylinder reminder:</strong> A cone is always $\\frac{1}{3}$ the volume of a cylinder ($V = \\frac{1}{3}\\pi r^2 h$). Don't forget that $\\frac{1}{3}$!",
-          "Evaluate dimensions at $t=0$: $r(0) = 2\\cosh(0)+\\sin(0) = 2(1)+0 = 2\\text{ cm}$, and $h(0) = 4e^0+\\cos(0) = 4+1 = 5\\text{ cm}$.",
-          "Differentiate $r(t)$ and $h(t)$ and evaluate at $t=0$: $$\\dot{r}(t) = 2\\sinh(t)+\\cos(t) \\implies \\dot{r}(0) = 0+1 = 1\\text{ cm/s}$$ $$\\dot{h}(t) = 8e^{2t}-\\sin(t) \\implies \\dot{h}(0) = 8-0 = 8\\text{ cm/s}$$",
-          "Compute partial derivatives of $V = \\frac{1}{3}\\pi r^2 h$: $$V_r = \\frac{2}{3}\\pi r h = \\frac{2}{3}\\pi(2)(5) = \\frac{20\\pi}{3}, \\qquad V_h = \\frac{1}{3}\\pi r^2 = \\frac{1}{3}\\pi(2)^2 = \\frac{4\\pi}{3}$$",
-          "Substitute into the Chain Rule: $$\\frac{dV}{dt} = V_r\\dot{r} + V_h\\dot{h} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{20\\pi+32\\pi}{3} = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$",
-          "<strong>List your 4 numbers at $t=0$:</strong> $r=2, h=5, \\dot{r}=1, \\dot{h}=8$. Having them neatly listed prevents every arithmetic slip."
-        ],
-        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{52\\pi}{3}\\,\\text{cm}^3/\\text{s} \\approx 54.45\\,\\text{cm}^3/\\text{s}$$",
-        "tip": "Write V_r and V_h cleanly BEFORE substituting numbers to avoid fraction mistakes.",
-        "reelIdx": 1
+            "title": "Example 2.1 — Circular Cone Volume Rate (P71–P72)",
+            "problem": "$V = \\frac{1}{3}\\pi r^2 h$ with $r = 2\\cosh(t)+\\sin(t)$, $h = 4e^{2t}+\\cos(t)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
+            "steps": [
+                  "<strong>Cone vs. Cylinder reminder:</strong> A cone is always $\\frac{1}{3}$ the volume of a cylinder ($V = \\frac{1}{3}\\pi r^2 h$). Don't forget that $\\frac{1}{3}$!",
+                  "Evaluate dimensions at $t=0$: $r(0) = 2\\cosh(0)+\\sin(0) = 2(1)+0 = 2\\text{ cm}$, and $h(0) = 4e^0+\\cos(0) = 4+1 = 5\\text{ cm}$.",
+                  "Differentiate $r(t)$ and $h(t)$ and evaluate at $t=0$: $$\\dot{r}(t) = 2\\sinh(t)+\\cos(t) \\implies \\dot{r}(0) = 0+1 = 1\\text{ cm/s}$$ $$\\dot{h}(t) = 8e^{2t}-\\sin(t) \\implies \\dot{h}(0) = 8-0 = 8\\text{ cm/s}$$",
+                  "Compute partial derivatives of $V = \\frac{1}{3}\\pi r^2 h$: $$V_r = \\frac{2}{3}\\pi r h = \\frac{2}{3}\\pi(2)(5) = \\frac{20\\pi}{3}, \\qquad V_h = \\frac{1}{3}\\pi r^2 = \\frac{1}{3}\\pi(2)^2 = \\frac{4\\pi}{3}$$",
+                  "Substitute into the Chain Rule: $$\\frac{dV}{dt} = V_r\\dot{r} + V_h\\dot{h} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{20\\pi+32\\pi}{3} = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$",
+                  "<strong>List your 4 numbers at $t=0$:</strong> $r=2, h=5, \\dot{r}=1, \\dot{h}=8$. Having them neatly listed prevents every arithmetic slip."
+            ],
+            "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{52\\pi}{3}\\,\\text{cm}^3/\\text{s} \\approx 54.45\\,\\text{cm}^3/\\text{s}$$",
+            "tip": "Write V_r and V_h cleanly BEFORE substituting numbers to avoid fraction mistakes.",
+            "reelIdx": 1
       },
       {
-        "title": "Example 2.2 — Chain Rule with sec⁻¹ and tanh (P72–P73)",
-        "problem": "Let $w = f(x,y)$ where $x = \\sec^{-1}(u+v)$ and $y = \\tanh(u-v)$. Find $w_u$ and $w_v$.",
-        "steps": [
-          "Compute partials of $x$ and $y$: $$x_u = x_v = \\frac{1}{|u+v|\\sqrt{(u+v)^2 - 1}}, \\qquad y_u = \\operatorname{sech}^2(u-v), \\qquad y_v = -\\operatorname{sech}^2(u-v)$$",
-          "Apply the Chain Rule for $w_u = f_x x_u + f_y y_u$: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2 - 1}} + f_y\\operatorname{sech}^2(u-v)$$",
-          "Apply the Chain Rule for $w_v = f_x x_v + f_y y_v$ (watch the minus sign!): $$w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2 - 1}} - f_y\\operatorname{sech}^2(u-v)$$"
-        ],
-        "result": "Verified $w_u$ and $w_v$ above against P72–P73.",
-        "tip": "The minus sign in $y = \\tanh(u-v)$ flips the second term of $w_v$.",
-        "reelIdx": 2
+            "title": "Example 2.2 — Chain Rule with sec⁻¹ and tanh (P72–P73)",
+            "problem": "Let $w = f(x,y)$ where $x = \\sec^{-1}(u+v)$ and $y = \\tanh(u-v)$. Find $w_u$ and $w_v$.",
+            "steps": [
+                  "<strong>Dependency map:</strong> $w = f(x,y)$ depends on $x = \\sec^{-1}(u+v)$ and $y = \\tanh(u-v)$. So: $$w_u = f_x x_u + f_y y_u, \\qquad w_v = f_x x_v + f_y y_v$$",
+                  "<strong>Step 1 — Recall the two derivative rules:</strong> <br>• $\\frac{d}{ds}[\\sec^{-1}(s)] = \\frac{1}{|s|\\sqrt{s^2 - 1}}$ <br>• $\\frac{d}{ds}[\\tanh(s)] = \\operatorname{sech}^2(s)$",
+                  "<strong>Step 2 — Find the 4 inner partials:</strong> Notice $\\frac{\\partial(u+v)}{\\partial u} = 1$, $\\frac{\\partial(u+v)}{\\partial v} = 1$, $\\frac{\\partial(u-v)}{\\partial u} = 1$, and $\\frac{\\partial(u-v)}{\\partial v} = -1$! <br>• $x_u = x_v = \\frac{1}{|u+v|\\sqrt{(u+v)^2 - 1}}$ <br>• $y_u = +\\operatorname{sech}^2(u-v)$, &nbsp;&nbsp; $y_v = -\\operatorname{sech}^2(u-v)$",
+                  "<strong>Step 3 — Plug into $w_u$:</strong> $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2 - 1}} + f_y\\operatorname{sech}^2(u-v)$$",
+                  "<strong>Step 4 — Plug into $w_v$ (only the middle sign flips!):</strong> $$w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2 - 1}} - f_y\\operatorname{sech}^2(u-v)$$"
+            ],
+            "result": "Verified $w_u$ and $w_v$ above against P72–P73.",
+            "tip": "The ONLY difference between $w_u$ and $w_v$ is the sign in front of $f_y\\operatorname{sech}^2(u-v)$ — because $(u-v)'_v = -1$!",
+            "reelIdx": 2
       },
       {
-        "title": "Example 2.3 — Implicit Surface with coth⁻¹ (P73–P74)",
-        "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x\\cosh(z) + y\\operatorname{sech}(z) + \\coth^{-1}(xz) = 3$.",
-        "steps": [
-          "Write $F = x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) - 3 = 0$.",
-          "Compute the three partials (recall $(\\coth^{-1}u)' = \\frac{1}{1-u^2}$): $$F_x = \\cosh z + \\frac{z}{1-x^2z^2}, \\qquad F_y = \\operatorname{sech} z, \\qquad F_z = x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$$",
-          "Apply $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$ and $\\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$."
-        ],
-        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
-        "tip": "Never forget the minus sign in front of both implicit partial derivatives!",
-        "reelIdx": 7
+            "title": "Example 2.3 — Implicit Surface with coth⁻¹ (P73–P74)",
+            "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x\\cosh(z) + y\\operatorname{sech}(z) + \\coth^{-1}(xz) = 3$.",
+            "steps": [
+                  "<strong>Step 1 — Move $3$ to the left side to define $F(x,y,z) = 0$:</strong> $$F(x,y,z) = x\\cosh(z) + y\\operatorname{sech}(z) + \\coth^{-1}(xz) - 3 = 0$$",
+                  "<strong>Step 2 — Recall the implicit formulas:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
+                  "<strong>Step 3 — Compute $F_x, F_y, F_z$</strong> (remember $\\frac{d}{dw}[\\coth^{-1}(w)] = \\frac{1}{1-w^2}$ and $(\\operatorname{sech} z)' = -\\operatorname{sech} z\\tanh z$): <br>• $F_x = \\cosh(z) + 0 + \\frac{z}{1 - x^2z^2} = \\cosh(z) + \\frac{z}{1 - x^2z^2}$ <br>• $F_y = 0 + \\operatorname{sech}(z) + 0 = \\operatorname{sech}(z)$ <br>• $F_z = x\\sinh(z) - y\\operatorname{sech}(z)\\tanh(z) + \\frac{x}{1 - x^2z^2}$",
+                  "<strong>Step 4 — Plug into both formulas (keep the minus sign in front!):</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z + \\frac{z}{1-x^2z^2}}{x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}}$$ $$\\frac{\\partial z}{\\partial y} = -\\frac{\\operatorname{sech} z}{x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}}$$"
+            ],
+            "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
+            "tip": "Notice $F_y$ is super short (just $\\operatorname{sech} z$) because $y$ only appears in the middle term!",
+            "reelIdx": 7
       },
       {
-        "title": "Example 3.1 — Four Critical Points $f = x^3+3xy^2-15x-12y$ (P74–P75)",
-        "problem": "Find and classify all extrema and saddle points.",
-        "steps": [
-          "<strong>Clean up the equations first:</strong> Always divide out common factors ($3$ from $f_x=0$ and $6$ from $f_y=0$) BEFORE substituting — the algebra becomes 10 times smaller!",
-          "Take first partials, set to zero, and simplify by dividing out constants: $$f_x = 3x^2+3y^2-15 = 0 \\implies x^2+y^2 = 5, \\qquad f_y = 6xy-12 = 0 \\implies xy = 2$$",
-          "Isolate $y = \\frac{2}{x}$ from the second equation and substitute into the first: $$x^2 + \\left(\\frac{2}{x}\\right)^2 = 5 \\implies x^2 + \\frac{4}{x^2} = 5 \\xrightarrow{\\times x^2} x^4 - 5x^2 + 4 = 0$$",
-          "Factor the quadratic in $x^2$: $$(x^2 - 1)(x^2 - 4) = 0 \\implies x = \\pm 1,\\; \\pm 2$$",
-          "Pair each $x$ with its matching $y = \\frac{2}{x}$ to get the four critical points: $(1,2)$, $(-1,-2)$, $(2,1)$, and $(-2,-1)$.",
-          "Compute second partials and Hessian discriminant: $$f_{xx} = 6x, \\quad f_{yy} = 6x, \\quad f_{xy} = 6y \\implies D(x,y) = (6x)(6x) - (6y)^2 = 36(x^2 - y^2)$$",
-          "Classify $(1,2)$ and $(-1,-2)$: $D = 36(1 - 4) = -108 < 0 \\implies$ Saddle Points with $f(1,2) = -26$ and $f(-1,-2) = +26$.",
-          "Classify $(2,1)$: $D = 36(4-1) = 108 > 0$ and $f_{xx}(2,1) = 12 > 0 \\implies$ Local Minimum $f(2,1) = 8+6-30-12 = -28$.",
-          "Classify $(-2,-1)$: $D = 108 > 0$ and $f_{xx}(-2,-1) = -12 < 0 \\implies$ Local Maximum $f(-2,-1) = -8-6+30+12 = +28$.",
-          "<strong>Notice the symmetry:</strong> Opposite pairs $(2,1)$ and $(-2,-1)$ give opposite values ($-28$ and $+28$)."
-        ],
-        "result": "Saddles: (1,2,−26), (−1,−2,26) | Min: (2,1,−28) | Max: (−2,−1,28)",
-        "tip": "Classic exam favorite — symmetric pairs give opposite values $\\pm 28$ and $\\pm 26$!",
-        "reelIdx": 3
+            "title": "Example 3.1 — Four Critical Points $f = x^3+3xy^2-15x-12y$ (P74–P75)",
+            "problem": "Find and classify all extrema and saddle points.",
+            "steps": [
+                  "<strong>Clean up the equations first:</strong> Always divide out common factors ($3$ from $f_x=0$ and $6$ from $f_y=0$) BEFORE substituting — the algebra becomes 10 times smaller!",
+                  "Take first partials, set to zero, and simplify by dividing out constants: $$f_x = 3x^2+3y^2-15 = 0 \\implies x^2+y^2 = 5, \\qquad f_y = 6xy-12 = 0 \\implies xy = 2$$",
+                  "Isolate $y = \\frac{2}{x}$ from the second equation and substitute into the first: $$x^2 + \\left(\\frac{2}{x}\\right)^2 = 5 \\implies x^2 + \\frac{4}{x^2} = 5 \\xrightarrow{\\times x^2} x^4 - 5x^2 + 4 = 0$$",
+                  "Factor the quadratic in $x^2$: $$(x^2 - 1)(x^2 - 4) = 0 \\implies x = \\pm 1,\\; \\pm 2$$",
+                  "Pair each $x$ with its matching $y = \\frac{2}{x}$ to get the four critical points: $(1,2)$, $(-1,-2)$, $(2,1)$, and $(-2,-1)$.",
+                  "Compute second partials and Hessian discriminant: $$f_{xx} = 6x, \\quad f_{yy} = 6x, \\quad f_{xy} = 6y \\implies D(x,y) = (6x)(6x) - (6y)^2 = 36(x^2 - y^2)$$",
+                  "Classify $(1,2)$ and $(-1,-2)$: $D = 36(1 - 4) = -108 < 0 \\implies$ Saddle Points with $f(1,2) = -26$ and $f(-1,-2) = +26$.",
+                  "Classify $(2,1)$: $D = 36(4-1) = 108 > 0$ and $f_{xx}(2,1) = 12 > 0 \\implies$ Local Minimum $f(2,1) = 8+6-30-12 = -28$.",
+                  "Classify $(-2,-1)$: $D = 108 > 0$ and $f_{xx}(-2,-1) = -12 < 0 \\implies$ Local Maximum $f(-2,-1) = -8-6+30+12 = +28$.",
+                  "<strong>Notice the symmetry:</strong> Opposite pairs $(2,1)$ and $(-2,-1)$ give opposite values ($-28$ and $+28$)."
+            ],
+            "result": "Saddles: (1,2,−26), (−1,−2,26) | Min: (2,1,−28) | Max: (−2,−1,28)",
+            "tip": "Classic exam favorite — symmetric pairs give opposite values $\\pm 28$ and $\\pm 26$!",
+            "reelIdx": 3
       },
       {
-        "title": "Example 3.2 — Max Cone Volume (Fixed Slant Height) (P75–P76)",
-        "problem": "Find $r$ and $h$ maximizing volume of a right circular cone with slant height $L = 3\\sqrt{3}\\ \\text{cm}$.",
-        "steps": [
-          "<strong>Draw a right triangle inside the cone:</strong> Radius $r$ is the base, height $h$ is the vertical side, and slant height $L = 3\\sqrt{3}$ is the hypotenuse. By Pythagoras, $r^2 + h^2 = L^2 = 27$.",
-          "Relate radius, height, and fixed slant height $L = 3\\sqrt{3}$ by Pythagoras: $$r^2 + h^2 = (3\\sqrt{3})^2 = 27 \\implies r^2 = 27 - h^2$$",
-          "Substitute $r^2$ into the cone volume formula $V = \\frac{1}{3}\\pi r^2 h$: $$V(h) = \\frac{\\pi}{3}(27 - h^2)h = \\frac{\\pi}{3}(27h - h^3)$$",
-          "Differentiate w.r.t. $h$ and set to zero (taking positive height $h>0$): $$V'(h) = \\frac{\\pi}{3}(27 - 3h^2) = \\pi(9 - h^2) = 0 \\implies h = 3\\text{ cm}$$",
-          "Find radius $r$ and verify maximum via the Second Derivative Test: $r = \\sqrt{27 - 9} = \\sqrt{18} = 3\\sqrt{2}\\text{ cm}$; $V''(h) = -2\\pi h \\implies V''(3) = -6\\pi < 0$ (Maximum!).",
-          "Compute maximum volume: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$",
-          "<strong>Quick check:</strong> Verify $r^2 + h^2 = (3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27$."
-        ],
-        "result": "$$h = 3\\,\\text{cm}, \\quad r = 3\\sqrt{2}\\,\\text{cm}, \\qquad V_{\\max} = 18\\pi\\,\\text{cm}^3 \\approx 56.55\\,\\text{cm}^3$$",
-        "tip": "Verify Pythagorean check: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$.",
-        "reelIdx": 4
+            "title": "Example 3.2 — Max Cone Volume (Fixed Slant Height) (P75–P76)",
+            "problem": "Find $r$ and $h$ maximizing volume of a right circular cone with slant height $L = 3\\sqrt{3}\\ \\text{cm}$.",
+            "steps": [
+                  "<strong>Draw a right triangle inside the cone:</strong> Radius $r$ is the base, height $h$ is the vertical side, and slant height $L = 3\\sqrt{3}$ is the hypotenuse. By Pythagoras, $r^2 + h^2 = L^2 = 27$.",
+                  "Relate radius, height, and fixed slant height $L = 3\\sqrt{3}$ by Pythagoras: $$r^2 + h^2 = (3\\sqrt{3})^2 = 27 \\implies r^2 = 27 - h^2$$",
+                  "Substitute $r^2$ into the cone volume formula $V = \\frac{1}{3}\\pi r^2 h$: $$V(h) = \\frac{\\pi}{3}(27 - h^2)h = \\frac{\\pi}{3}(27h - h^3)$$",
+                  "Differentiate w.r.t. $h$ and set to zero (taking positive height $h>0$): $$V'(h) = \\frac{\\pi}{3}(27 - 3h^2) = \\pi(9 - h^2) = 0 \\implies h = 3\\text{ cm}$$",
+                  "Find radius $r$ and verify maximum via the Second Derivative Test: $r = \\sqrt{27 - 9} = \\sqrt{18} = 3\\sqrt{2}\\text{ cm}$; $V''(h) = -2\\pi h \\implies V''(3) = -6\\pi < 0$ (Maximum!).",
+                  "Compute maximum volume: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$",
+                  "<strong>Quick check:</strong> Verify $r^2 + h^2 = (3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27$."
+            ],
+            "result": "$$h = 3\\,\\text{cm}, \\quad r = 3\\sqrt{2}\\,\\text{cm}, \\qquad V_{\\max} = 18\\pi\\,\\text{cm}^3 \\approx 56.55\\,\\text{cm}^3$$",
+            "tip": "Verify Pythagorean check: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$.",
+            "reelIdx": 4
       },
       {
-        "title": "Example 3.3 — Closed 6-Face Tank Min Surface Area (P76–P77)",
-        "problem": "Closed tank (6 faces) holds $V = 216\\ \\text{m}^3$. Find $x, y, z$ minimizing $S = 2xy + 2xz + 2yz$.",
-        "steps": [
-          "<strong>Closed vs. Open tank:</strong> A <em>CLOSED</em> tank has a lid, so count all <strong>6 faces</strong> ($2xy + 2xz + 2yz$). Compare with Lecture 5's open-top tank (only 5 faces)!",
-          "Use the volume constraint $xyz = 216$ to write $z = \\frac{216}{xy}$.",
-          "Substitute into the CLOSED tank surface area (all 6 faces, top AND bottom!): $$S(x,y) = 2xy + 2x\\!\\left(\\frac{216}{xy}\\right) + 2y\\!\\left(\\frac{216}{xy}\\right) = 2xy + \\frac{432}{y} + \\frac{432}{x}$$",
-          "Set first partials to zero: $$S_x = 2y - \\frac{432}{x^2} = 0 \\implies x^2y = 216, \\qquad S_y = 2x - \\frac{432}{y^2} = 0 \\implies xy^2 = 216$$",
-          "For $x,y>0$, $x^2y = xy^2 \\implies x = y$. Substitute into $x^3 = 216 \\implies x = y = 6\\text{ m}$, and $z = \\frac{216}{36} = 6\\text{ m}$ (a cube!).",
-          "Verify minimum via Hessian: $S_{xx} = \\frac{864}{x^3} = 4$, $S_{yy} = \\frac{864}{y^3} = 4$, $S_{xy} = 2 \\implies D = (4)(4) - 2^2 = 12 > 0$ and $S_{xx}=4>0$ (Minimum!). $S_{\\min} = 6(36) = 216\\text{ m}^2$.",
-          "<strong>Golden check:</strong> A closed tank with minimum surface area is ALWAYS a perfect cube: $x = y = z = \\sqrt[3]{V} = \\sqrt[3]{216} = 6$."
-        ],
-        "result": "Cube: $6\\ \\text{m} \\times 6\\ \\text{m} \\times 6\\ \\text{m} \\mid S_{\\min} = 216\\ \\text{m}^2$",
-        "tip": "Closed tank minimum is ALWAYS a cube (x = y = z = ∛V). Compare with Lec 5 open-top tank!",
-        "reelIdx": 5
+            "title": "Example 3.3 — Closed 6-Face Tank Min Surface Area (P76–P77)",
+            "problem": "Closed tank (6 faces) holds $V = 216\\ \\text{m}^3$. Find $x, y, z$ minimizing $S = 2xy + 2xz + 2yz$.",
+            "steps": [
+                  "<strong>Closed vs. Open tank:</strong> A <em>CLOSED</em> tank has a lid, so count all <strong>6 faces</strong> ($2xy + 2xz + 2yz$). Compare with Lecture 5's open-top tank (only 5 faces)!",
+                  "Use the volume constraint $xyz = 216$ to write $z = \\frac{216}{xy}$.",
+                  "Substitute into the CLOSED tank surface area (all 6 faces, top AND bottom!): $$S(x,y) = 2xy + 2x\\!\\left(\\frac{216}{xy}\\right) + 2y\\!\\left(\\frac{216}{xy}\\right) = 2xy + \\frac{432}{y} + \\frac{432}{x}$$",
+                  "Set first partials to zero: $$S_x = 2y - \\frac{432}{x^2} = 0 \\implies x^2y = 216, \\qquad S_y = 2x - \\frac{432}{y^2} = 0 \\implies xy^2 = 216$$",
+                  "For $x,y>0$, $x^2y = xy^2 \\implies x = y$. Substitute into $x^3 = 216 \\implies x = y = 6\\text{ m}$, and $z = \\frac{216}{36} = 6\\text{ m}$ (a cube!).",
+                  "Verify minimum via Hessian: $S_{xx} = \\frac{864}{x^3} = 4$, $S_{yy} = \\frac{864}{y^3} = 4$, $S_{xy} = 2 \\implies D = (4)(4) - 2^2 = 12 > 0$ and $S_{xx}=4>0$ (Minimum!). $S_{\\min} = 6(36) = 216\\text{ m}^2$.",
+                  "<strong>Golden check:</strong> A closed tank with minimum surface area is ALWAYS a perfect cube: $x = y = z = \\sqrt[3]{V} = \\sqrt[3]{216} = 6$."
+            ],
+            "result": "Cube: $6\\ \\text{m} \\times 6\\ \\text{m} \\times 6\\ \\text{m} \\mid S_{\\min} = 216\\ \\text{m}^2$",
+            "tip": "Closed tank minimum is ALWAYS a cube (x = y = z = ∛V). Compare with Lec 5 open-top tank!",
+            "reelIdx": 5
       }
-    ],
+],
     "practice": [
       {
         "problem": "Similar Problem 1: Closed 6-face tank holds $V = 1000\\ \\text{m}^3$. Find dimensions & min surface area.",
@@ -4906,159 +4930,162 @@
       "الصفحة P45 فيها 4 تمارين رسمية — تأكد من حلها جميعاً!"
     ],
     "examples": [
-      {
+    {
         "title": "مثال 1.1 — تعويض دالة بمتغيرين (P36)",
         "problem": "احسب قيمة $f(x,y) = x^2y + \\cos(xy) + \\ln(x+y)$ عند (a) $(\\frac{\\pi}{2}, 1)$ و (b) $(1, e-1)$.",
         "steps": [
-          "عوّض كل حرف بقيمته المعطاة أولاً قبل تبسيط أي دالة مثلثية أو لوغاريتم.",
-          "الفرع (a) عند $(\\frac{\\pi}{2},1)$: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\left(\\frac{\\pi}{2}\\right)^2(1) + \\cos\\!\\left(\\frac{\\pi}{2}\\right) + \\ln\\!\\left(\\frac{\\pi}{2}+1\\right)$$",
-          "نبسّط باستخدام $\\cos(\\frac{\\pi}{2})=0$ وتوحيد المقامات: $$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right)$$",
-          "الفرع (b) عند $(1,e-1)$: $$f(1,e-1) = (e-1) + \\cos(e-1) + \\ln(e)$$",
-          "بما أن $\\ln(e)=1$، يختصر $+1$ مع $-1$: $$f(1,e-1) = e + \\cos(e-1)$$"
+            "<strong>معنى التعويض:</strong> بدّل كل $x$ بالرقم الأول وكل $y$ بالرقم الثاني.",
+            "<strong>الفرع (a) عند $\\left(\\frac{\\pi}{2}, 1\\right)$:</strong> <br>• $x^2y = \\left(\\frac{\\pi}{2}\\right)^2(1) = \\frac{\\pi^2}{4}$ <br>• $\\cos(xy) = \\cos\\left(\\frac{\\pi}{2}\\right) = 0$ <br>• $\\ln(x+y) = \\ln\\left(\\frac{\\pi}{2}+1\\right) = \\ln\\left(\\frac{\\pi+2}{2}\\right)$",
+            "<strong>الجمع:</strong> $$f\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + \\ln\\left(\\frac{\\pi+2}{2}\\right)$$",
+            "<strong>الفرع (b) عند $(1, e-1)$:</strong> <br>• $x^2y = e-1$ <br>• $\\cos(xy) = \\cos(e-1)$ <br>• $\\ln(1+e-1) = \\ln(e) = 1$",
+            "<strong>الجمع (يُلغى $-1$ مع $+1$):</strong> $$f(1, e-1) = e + \\cos(e-1)$$"
         ],
         "result": "$$f\\!\\left(\\frac{\\pi}{2},1\\right) = \\frac{\\pi^2}{4} + \\ln\\!\\left(\\frac{\\pi+2}{2}\\right), \\qquad f(1,e-1) = e + \\cos(e-1)$$",
-        "tip": "تذكّر القيم الأساسية: $\\cos(\\frac{\\pi}{2})=0$، $\\sin(\\frac{\\pi}{2})=1$، و $\\ln(e)=1$.",
+        "tip": "اترك $\\pi$ و$e$ و$\\ln$ بصورتها الدقيقة إلا إذا طلب السؤال تقريباً عشرياً.",
         "reelIdx": 0
-      },
-      {
+    },
+    {
         "title": "مثال 1.2 — تعويض دالة بثلاثة متغيرات (P37)",
         "problem": "احسب $w = x^2yz + e^{2x}\\sin(yz) + \\sqrt{x+y+z}$ عند $(1, \\frac{\\pi}{2}, 1)$.",
         "steps": [
-          "نحدد القيم: $x=1$، $y=\\frac{\\pi}{2}$، $z=1$.",
-          "نعوّض في كل حد: $$w = (1)^2\\left(\\frac{\\pi}{2}\\right)(1) + e^2\\sin\\!\\left(\\frac{\\pi}{2}\\right) + \\sqrt{1+\\frac{\\pi}{2}+1}$$",
-          "نبسّط باستخدام $\\sin(\\frac{\\pi}{2})=1$: $$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$"
+            "<strong>عوّض $x=1,\\; y=\\frac{\\pi}{2},\\; z=1$ في كل حد:</strong>",
+            "• $x^2yz = (1)^2\\cdot\\frac{\\pi}{2}\\cdot(1) = \\frac{\\pi}{2}$",
+            "• $e^{2x}\\sin(yz) = e^2\\sin\\left(\\frac{\\pi}{2}\\right) = e^2\\cdot 1 = e^2$",
+            "• $\\sqrt{x+y+z} = \\sqrt{1+\\frac{\\pi}{2}+1} = \\sqrt{2+\\frac{\\pi}{2}}$",
+            "<strong>الجمع النهائي:</strong> $$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$"
         ],
         "result": "$$w = \\frac{\\pi}{2} + e^2 + \\sqrt{2+\\frac{\\pi}{2}}$$",
-        "tip": "عوّض داخل الجذر والدالة المثلثية أولاً ثم بسّط.",
+        "tip": "تذكّر: $\\sin(\\pi/2)=1$ و$\\cos(\\pi/2)=0$.",
         "reelIdx": 0
-      },
-      {
+    },
+    {
         "title": "مثال 2.1 — المشتقات الجزئية الأولى لكثيرة حدود (P38)",
         "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = x^3y^2 + 4x^2y - 7y^3 + 5x$.",
         "steps": [
-          "القاعدة الذهبية: عند حساب $f_x$ اعتبر $y$ ثابتاً، وعند حساب $f_y$ اعتبر $x$ ثابتاً.",
-          "حساب $f_x$ (مشتقة $-7y^3$ تساوي صفراً): $$f_x = 3x^2y^2 + 8xy + 5$$",
-          "حساب $f_y$ (مشتقة $5x$ تساوي صفراً): $$f_y = 2x^3y + 4x^2 - 21y^2$$"
+            "<strong>المشتقة الجزئية = زر التجميد:</strong> عند حساب $f_x$ نجمّد $y$ كأنه رقم ثابت، وعند حساب $f_y$ نجمّد $x$.",
+            "<strong>حساب $f_x$:</strong> $3x^2y^2 + 8xy - 0 + 5 = 3x^2y^2 + 8xy + 5$.",
+            "<strong>حساب $f_y$:</strong> $2x^3y + 4x^2 - 21y^2 + 0 = 2x^3y + 4x^2 - 21y^2$."
         ],
         "result": "$$f_x = 3x^2y^2 + 8xy + 5, \\qquad f_y = 2x^3y + 4x^2 - 21y^2$$",
-        "tip": "أي حد لا يحتوي على المتغير الذي تشتق بالنسبة له تصبح مشتقته صفراً فوراً.",
+        "tip": "أي حد لا يحتوي المتغير الذي تشتق بالنسبة له يساوي صفراً فوراً!",
         "reelIdx": 1
-      },
-      {
+    },
+    {
         "title": "مثال 2.2 — المشتقات الجزئية مع قاعدة الضرب (P38)",
         "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = e^{2x}\\sin(3x + 2y)$.",
         "steps": [
-          "لحساب $f_x$: المتغير $x$ موجود في العاملين معاً، فنستخدم قاعدة الضرب $(uv)' = u'v + uv'$.",
-          "تطبيق قاعدة الضرب: $$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big]$$",
-          "لحساب $f_y$: الحد $e^{2x}$ ثابت، فنشتق الجيب فقط بالنسبة لـ $y$: $$f_y = 2e^{2x}\\cos(3x+2y)$$"
+            "<strong>انتبه!</strong> عند إيجاد $f_x$ يظهر $x$ في العاملين معاً لذا نستخدم <strong>قاعدة الضرب</strong>؛ أما في $f_y$ فـ $e^{2x}$ ثابت!",
+            "<strong>حساب $f_x$:</strong> $2e^{2x}\\sin(3x+2y) + 3e^{2x}\\cos(3x+2y) = e^{2x}[2\\sin(3x+2y)+3\\cos(3x+2y)]$.",
+            "<strong>حساب $f_y$:</strong> $2e^{2x}\\cos(3x+2y)$."
         ],
         "result": "$$f_x = e^{2x}\\big[2\\sin(3x+2y) + 3\\cos(3x+2y)\\big], \\qquad f_y = 2e^{2x}\\cos(3x+2y)$$",
-        "tip": "تأكد دائماً هل المتغير يظهر في العاملين قبل اختيار قاعدة الضرب.",
+        "tip": "اسأل نفسك دائماً: هل المتغير موجود في العاملين معاً قبل تطبيق قاعدة الضرب؟",
         "reelIdx": 1
-      },
-      {
+    },
+    {
         "title": "مثال 2.3 — التحقق من نظرية كليرو (P39)",
         "problem": "تحقّق أن $f_{xy} = f_{yx}$ للدالة $f(x,y) = x^3y^2 + e^{2x}\\sin(y)$.",
         "steps": [
-          "المشتقات الأولى: $f_x = 3x^2y^2 + 2e^{2x}\\sin y$ و $f_y = 2x^3y + e^{2x}\\cos y$.",
-          "المشتقات الثانية النقية: $f_{xx} = 6xy^2 + 4e^{2x}\\sin y$ و $f_{yy} = 2x^3 - e^{2x}\\sin y$.",
-          "نشتق $f_x$ بالنسبة لـ $y$: $$f_{xy} = 6x^2y + 2e^{2x}\\cos y$$",
-          "نشتق $f_y$ بالنسبة لـ $x$: $$f_{yx} = 6x^2y + 2e^{2x}\\cos y$$",
-          "الناتجان متطابقان تماماً، إذن نظرية كليرو متحققة!"
+            "<strong>نظرية كليرو:</strong> تحقق أن $f_{xy} = f_{yx}$.",
+            "<strong>المشتقات الأولى:</strong> $f_x = 3x^2y^2 + 2e^{2x}\\sin(y)$، و$f_y = 2x^3y + e^{2x}\\cos(y)$.",
+            "<strong>المشتقات الثانية الصافية:</strong> $f_{xx} = 6xy^2 + 4e^{2x}\\sin(y)$، و$f_{yy} = 2x^3 - e^{2x}\\sin(y)$.",
+            "<strong>المشتقات المختلطة:</strong> <br>• $f_{xy} = 6x^2y + 2e^{2x}\\cos(y)$ <br>• $f_{yx} = 6x^2y + 2e^{2x}\\cos(y)$",
+            "<strong>النتيجة:</strong> متطابقتان تماماً! $\\checkmark$"
         ],
         "result": "$$f_{xy} = f_{yx} = 6x^2y + 2e^{2x}\\cos y \\quad (\\text{متحققة! }\\checkmark)$$",
-        "tip": "إذا لم تتساوَ المشتقتان المختلطتان لدالة ملساء، راجع حساباتك فوراً!",
+        "tip": "الرمز $f_{xy}$ يعني اشتق بالنسبة لـ $x$ أولاً ثم بالنسبة لـ $y$.",
         "reelIdx": 2
-      },
-      {
+    },
+    {
         "title": "مثال 2.4 — التحقق من معادلة لابلاس (P40)",
         "problem": "أثبت أن $u(x,y) = e^x\\cos(y)$ تحقق معادلة لابلاس $u_{xx} + u_{yy} = 0$.",
         "steps": [
-          "نشتق مرتين بالنسبة لـ $x$: $u_x = e^x\\cos y \\implies u_{xx} = e^x\\cos y$.",
-          "نشتق مرتين بالنسبة لـ $y$: $u_y = -e^x\\sin y \\implies u_{yy} = -e^x\\cos y$.",
-          "نجمع الناتجين: $$u_{xx} + u_{yy} = e^x\\cos y - e^x\\cos y = 0\\;\\checkmark$$"
+            "<strong>الهدف:</strong> نثبت أن $u_{xx} + u_{yy} = 0$.",
+            "<strong>بالنسبة لـ $x$:</strong> $u_x = e^x\\cos(y) \\implies u_{xx} = e^x\\cos(y)$.",
+            "<strong>بالنسبة لـ $y$:</strong> $u_y = -e^x\\sin(y) \\implies u_{yy} = -e^x\\cos(y)$.",
+            "<strong>الجمع:</strong> $u_{xx}+u_{yy} = e^x\\cos(y)-e^x\\cos(y) = 0\\;\\checkmark$"
         ],
         "result": "$$u_{xx} + u_{yy} = 0 \\quad (\\text{متحققة! }\\checkmark)$$",
-        "tip": "التقوس الموجب في $x$ يلغي التقوس السالب في $y$ بالضبط.",
+        "tip": "كل دالة من الشكل $e^{kx}\\cos(ky)$ أو $e^{kx}\\sin(ky)$ تحقق معادلة لابلاس تلقائياً!",
         "reelIdx": 2
-      },
-      {
+    },
+    {
         "title": "مثال 3.1 — قاعدة السلسلة لمتغير وسيطي واحد (P41)",
         "problem": "لتكن $z = x^2y + 3xy^4$ حيث $x=\\sin(2t)$ و $y=\\cos(t)$. أوجد $\\frac{dz}{dt}$ عند $t=0$.",
         "steps": [
-          "الطريقان من $z$ إلى $t$: عبر $x$ وعبر $y$، إذن $\\frac{dz}{dt} = z_x\\frac{dx}{dt} + z_y\\frac{dy}{dt}$.",
-          "مشتقات $z$: $z_x = 2xy + 3y^4$ و $z_y = x^2 + 12xy^3$.",
-          "مشتقات $x$ و $y$: $\\frac{dx}{dt} = 2\\cos(2t)$ و $\\frac{dy}{dt} = -\\sin(t)$.",
-          "نعوّض عند $t=0$: $x=0$، $y=1$، $\\dot{x}=2$، $\\dot{y}=0$، $z_x=3$، $z_y=0$.",
-          "النتيجة: $$\\frac{dz}{dt} = (3)(2) + (0)(0) = 6$$"
+            "<strong>قاعدة السلسلة:</strong> $\\frac{dz}{dt} = z_x\\frac{dx}{dt} + z_y\\frac{dy}{dt}$.",
+            "<strong>عند $t=0$:</strong> $x(0)=\\sin(0)=0$، $y(0)=\\cos(0)=1$.",
+            "<strong>المشتقات الزمنية عند $t=0$:</strong> $x'(0)=2\\cos(0)=2$، $y'(0)=-\\sin(0)=0$.",
+            "<strong>المشتقات الجزئية عند $(0,1)$:</strong> $z_x=2xy+3y^4=3$، $z_y=x^2+12xy^3=0$.",
+            "<strong>التعويض:</strong> $(3)(2)+(0)(0) = 6$."
         ],
         "result": "$$\\left.\\frac{dz}{dt}\\right|_{t=0} = 6$$",
-        "tip": "عوّض $t=0$ مبكراً لتحويل الدوال إلى أرقام بسيطة.",
+        "tip": "عوّض $t=0$ مبكراً لتتحول الدوال المثلثية إلى أرقام بسيطة جداً.",
         "reelIdx": 3
-      },
-      {
+    },
+    {
         "title": "مثال 3.2 — قاعدة السلسلة بمتغيرين (P42)",
         "problem": "لتكن $z = e^x\\cos y$ حيث $x=u^2-v^2$ و $y=2uv$. أوجد $z_u$ و $z_v$.",
         "steps": [
-          "مشتقات $z$: $z_x = e^x\\cos y$ و $z_y = -e^x\\sin y$.",
-          "مشتقات $x$ و $y$: $x_u=2u$، $x_v=-2v$، $y_u=2v$، $y_v=2u$.",
-          "نحسب $z_u$: $$z_u = z_x x_u + z_y y_u = 2e^x(u\\cos y - v\\sin y)$$",
-          "نحسب $z_v$: $$z_v = z_x x_v + z_y y_v = -2e^x(v\\cos y + u\\sin y)$$"
+            "<strong>قاعدة السلسلة لمتغيرين:</strong> $z_u = z_x x_u + z_y y_u$ و$z_v = z_x x_v + z_y y_v$.",
+            "<strong>مشتقات $z$:</strong> $z_x = e^x\\cos y$، $z_y = -e^x\\sin y$.",
+            "<strong>مشتقات $x, y$:</strong> $x_u=2u,\\; x_v=-2v,\\; y_u=2v,\\; y_v=2u$.",
+            "<strong>النتيجة:</strong> <br>• $z_u = 2e^x(u\\cos y - v\\sin y)$ <br>• $z_v = -2e^x(v\\cos y + u\\sin y)$"
         ],
         "result": "$$z_u = 2e^x(u\\cos y - v\\sin y), \\qquad z_v = -2e^x(v\\cos y + u\\sin y)$$",
-        "tip": "أخرج $2e^x$ كعامل مشترك لتبسيط الجواب.",
+        "tip": "إخراج $2e^x$ كعامل مشترك يجعل الناتج أنيقاً وواضحاً.",
         "reelIdx": 3
-      },
-      {
+    },
+    {
         "title": "مثال 3.3 — قاعدة السلسلة في الإحداثيات القطبية (P43)",
         "problem": "إذا كانت $z=f(x,y)$ حيث $x=r\\cos\\theta$ و $y=r\\sin\\theta$، فأوجد $\\frac{\\partial z}{\\partial\\theta}$.",
         "steps": [
-          "نشتق $x$ و $y$ بالنسبة لـ $\\theta$ (مع تثبيت $r$): $\\frac{\\partial x}{\\partial\\theta}=-r\\sin\\theta$ و $\\frac{\\partial y}{\\partial\\theta}=r\\cos\\theta$.",
-          "نعوّض في قاعدة السلسلة: $$\\frac{\\partial z}{\\partial\\theta} = f_x(-r\\sin\\theta) + f_y(r\\cos\\theta)$$",
-          "نخرج $r$ كعامل مشترك: $$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$"
+            "<strong>قاعدة السلسلة:</strong> $\\frac{\\partial z}{\\partial\\theta} = f_x x_\\theta + f_y y_\\theta$.",
+            "<strong>نجمّد $r$ ونشتق في $\\theta$:</strong> $x_\\theta = -r\\sin\\theta$، $y_\\theta = r\\cos\\theta$.",
+            "<strong>التعويض:</strong> $\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$."
         ],
         "result": "$$\\frac{\\partial z}{\\partial\\theta} = r(f_y\\cos\\theta - f_x\\sin\\theta)$$",
-        "tip": "مشتقة $\\cos\\theta$ هي $-\\sin\\theta$ وهي مصدر إشارة السالب.",
+        "tip": "يمكنك كتابتها أيضاً $-yf_x + xf_y$.",
         "reelIdx": 3
-      },
-      {
+    },
+    {
         "title": "مثال 4.1 — الاشتقاق الضمني dy/dx (P43–P44)",
         "problem": "أوجد $\\frac{dy}{dx}$ للمعادلة $x^3 + y^3 - 6xy = 0$.",
         "steps": [
-          "نعرّف $F(x,y) = x^3+y^3-6xy=0$.",
-          "نحسب المشتقتين: $F_x = 3x^2-6y$ و $F_y = 3y^2-6x$.",
-          "نطبق $\\frac{dy}{dx}=-\\frac{F_x}{F_y}$ ونختصر $3$: $$\\frac{dy}{dx} = -\\frac{x^2-2y}{y^2-2x} = \\frac{2y-x^2}{y^2-2x}$$"
+            "<strong>القانون الضمني:</strong> $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ لـ $F = x^3+y^3-6xy=0$.",
+            "<strong>المشتقات:</strong> $F_x = 3x^2-6y$، $F_y = 3y^2-6x$.",
+            "<strong>التعويض والاختصار على 3:</strong> $$\\frac{dy}{dx} = -\\frac{3(x^2-2y)}{3(y^2-2x)} = \\frac{2y-x^2}{y^2-2x}$$"
         ],
         "result": "$$\\frac{dy}{dx} = \\frac{2y-x^2}{y^2-2x}$$",
-        "tip": "إدخال السالب للبسط يحوّل $(x^2-2y)$ إلى $(2y-x^2)$.",
+        "tip": "إدخال السالب على البسط يحوّل $-(x^2-2y)$ إلى $2y-x^2$.",
         "reelIdx": 4
-      },
-      {
+    },
+    {
         "title": "مثال 4.2 — الاشتقاق الضمني لـ ∂z/∂x و ∂z/∂y (P44)",
         "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ و $\\frac{\\partial z}{\\partial y}$ للمعادلة $x^3+y^3+z^3+6xyz=1$.",
         "steps": [
-          "ننقل الثابت لليسار: $F = x^3+y^3+z^3+6xyz-1=0$.",
-          "نحسب المشتقات: $F_x=3x^2+6yz$، $F_y=3y^2+6xz$، $F_z=3z^2+6xy$.",
-          "نقسم على $3$ ونضع السالب أمام الكسر: $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$"
+            "<strong>عرّف $F(x,y,z)=x^3+y^3+z^3+6xyz-1=0$.</strong>",
+            "<strong>المشتقات الثلاث:</strong> $F_x=3(x^2+2yz)$، $F_y=3(y^2+2xz)$، $F_z=3(z^2+2xy)$.",
+            "<strong>الاختصار على 3:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$"
         ],
         "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{x^2+2yz}{z^2+2xy}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{y^2+2xz}{z^2+2xy}$$",
-        "tip": "لا تنسَ إشارة السالب أمام كلا الكسرين!",
+        "tip": "بسبب التناظر، تبديل $x\\leftrightarrow y$ يحوّل المشتقة الأولى للثانية فوراً!",
         "reelIdx": 4
-      },
-      {
+    },
+    {
         "title": "مثال 4.3 — الاشتقاق الضمني عند نقطة (P45)",
         "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ للمعادلة $e^{xz}+yz^2-xyz=5$ عند $(0,1,2)$.",
         "steps": [
-          "نعرّف $F = e^{xz}+yz^2-xyz-5=0$.",
-          "نحسب $F_x = ze^{xz}-yz$ و $F_z = xe^{xz}+2yz-xy$.",
-          "نعوّض $(0,1,2)$: $F_x = 2-2 = 0$ و $F_z = 0+4-0 = 4$.",
-          "إذن: $$\\frac{\\partial z}{\\partial x} = -\\frac{0}{4} = 0$$"
+            "<strong>عرّف $F=e^{xz}+yz^2-xyz-5=0$.</strong>",
+            "<strong>المشتقات:</strong> $F_x = ze^{xz}-yz$، $F_z = xe^{xz}+2yz-xy$.",
+            "<strong>عند $(0,1,2)$:</strong> $F_x = 2(1)-2 = 0$، $F_z = 0+4-0 = 4$.",
+            "<strong>النتيجة:</strong> $\\frac{\\partial z}{\\partial x} = -\\frac{0}{4} = 0$."
         ],
         "result": "$$\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0,1,2)} = 0$$",
-        "tip": "تعويض النقطة قبل القسمة يسهّل الحساب كثيراً.",
+        "tip": "تأكد دائماً أن المقام $F_z \\neq 0$ قبل القسمة.",
         "reelIdx": 4
-      }
-    ],
+    }
+],
     "practice": [
       {
         "problem": "تمرين P45 (4): أوجد $\\frac{\\partial z}{\\partial x}$ و $\\frac{\\partial z}{\\partial y}$ للمعادلة $x^2 + 2y^2 + 3z^2 + 4xyz = 10$ عند $(1,1,1)$.",
@@ -5403,121 +5430,120 @@
       "الصفحات 78–86 في ملف math 3.pdf هي نسخة مكررة تماماً من الصفحات 69–77 — جميع المحتوى الفريد مغطى هنا بالكامل."
     ],
     "examples": [
-      {
+    {
         "title": "مثال 1.1 — مشتقات sec و cot⁻¹ و csch (P69–P70)",
         "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = \\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$.",
         "steps": [
-          "القواعد: $(\\sec u)'=\\sec u\\tan u$، $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\operatorname{csch} u)'=-\\operatorname{csch} u\\coth u$.",
-          "المشتقة بالنسبة لـ $x$: $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
-          "المشتقة بالنسبة لـ $y$: $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$"
+            "<strong>قسّم الدالة إلى 3 حدود مستقلة:</strong> $\\sec(x^2y) + \\cot^{-1}(x/y) + \\operatorname{csch}(xy)$.",
+            "<strong>$f_x$ (جمّد $y$):</strong> $$f_x = 2xy\\sec(x^2y)\\tan(x^2y) - \\frac{y}{x^2+y^2} - y\\operatorname{csch}(xy)\\coth(xy)$$",
+            "<strong>$f_y$ (جمّد $x$، انتبه للسالبين في $\\cot^{-1}$!):</strong> $$f_y = x^2\\sec(x^2y)\\tan(x^2y) + \\frac{x}{x^2+y^2} - x\\operatorname{csch}(xy)\\coth(xy)$$"
         ],
         "result": "مطابقة تماماً للصفحتين P69–P70.",
-        "tip": "قسّم الدالة إلى 3 حدود واشتق كل حد على حدة.",
+        "tip": "سالب من $\\cot^{-1}$ وسالب من مشتقة $1/y$ يعطيان موجباً $+\\frac{x}{x^2+y^2}$.",
         "reelIdx": 0
-      },
-      {
+    },
+    {
         "title": "مثال 1.2 — التحقق من معادلة لابلاس (P70–P71)",
         "problem": "تحقّق أن $u = e^{-2y}\\cos(2x) + e^{2y}\\sin(2x)$ تحقق $u_{xx}+u_{yy}=0$.",
         "steps": [
-          "المشتقة الثانية بالنسبة لـ $x$: $u_{xx} = -4u$.",
-          "المشتقة الثانية بالنسبة لـ $y$: $u_{yy} = +4u$.",
-          "الجمع: $u_{xx}+u_{yy} = -4u + 4u = 0\\;\\checkmark$."
+            "<strong>المشتقة الثانية في $x$:</strong> الدوال المثلثية تعطي $-4$: $u_{xx} = -4e^{-2y}\\cos(2x)-4e^{2y}\\sin(2x) = -4u$.",
+            "<strong>المشتقة الثانية في $y$:</strong> الدوال الأسية تعطي $+4$: $u_{yy} = +4e^{-2y}\\cos(2x)+4e^{2y}\\sin(2x) = +4u$.",
+            "<strong>الجمع:</strong> $u_{xx}+u_{yy} = -4u + 4u = 0\\;\\checkmark$"
         ],
         "result": "$$u_{xx}+u_{yy}=0 \\quad (\\text{متحققة! }\\checkmark)$$",
-        "tip": "دوال $e^{\\pm ky}\\cos(kx)$ تحقق لابلاس دائماً!",
+        "tip": "الدوال المثلثية تعطي $-k^2$ والأسية تعطي $+k^2$ فيُلغي أحدهما الآخر!",
         "reelIdx": 6
-      },
-      {
+    },
+    {
         "title": "مثال 2.1 — معدل تغير حجم المخروط الدائري (P71–P72)",
         "problem": "$V = \\frac{1}{3}\\pi r^2 h$ حيث $r = 2\\cosh(t)+\\sin(t)$ و $h = 4e^{2t}+\\cos(t)$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
         "steps": [
-          "<strong>الفرق بين المخروط والأسطوانة:</strong> حجم المخروط دائماً $\\frac{1}{3}$ حجم الأسطوانة ($V=\\frac{1}{3}\\pi r^2 h$).",
-          "نحسب الأبعاد عند $t=0$: $r(0)=2\\text{ cm}$ و $h(0)=4+1=5\\text{ cm}$.",
-          "نحسب المشتقات الزمنية عند $t=0$: $\\dot{r}(0)=1\\text{ cm/s}$ و $\\dot{h}(0)=8\\text{ cm/s}$.",
-          "نحسب المشتقات الجزئية للحجم: $V_r = \\frac{2}{3}\\pi rh = \\frac{20\\pi}{3}$ و $V_h = \\frac{1}{3}\\pi r^2 = \\frac{4\\pi}{3}$.",
-          "نطبق قاعدة السلسلة: $$\\frac{dV}{dt} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$",
-          "<strong>نظّم أرقامك عند $t=0$:</strong> كتابة $r, h, \\dot{r}, \\dot{h}$ أولاً تمنع أخطاء الحساب."
+            "<strong>الفرق بين المخروط والأسطوانة:</strong> حجم المخروط دائماً $\\frac{1}{3}$ حجم الأسطوانة ($V=\\frac{1}{3}\\pi r^2 h$).",
+            "نحسب الأبعاد عند $t=0$: $r(0)=2\\text{ cm}$ و $h(0)=4+1=5\\text{ cm}$.",
+            "نحسب المشتقات الزمنية عند $t=0$: $\\dot{r}(0)=1\\text{ cm/s}$ و $\\dot{h}(0)=8\\text{ cm/s}$.",
+            "نحسب المشتقات الجزئية للحجم: $V_r = \\frac{2}{3}\\pi rh = \\frac{20\\pi}{3}$ و $V_h = \\frac{1}{3}\\pi r^2 = \\frac{4\\pi}{3}$.",
+            "نطبق قاعدة السلسلة: $$\\frac{dV}{dt} = \\left(\\frac{20\\pi}{3}\\right)(1) + \\left(\\frac{4\\pi}{3}\\right)(8) = \\frac{52\\pi}{3} \\approx 54.45\\ \\text{cm}^3/\\text{s}$$",
+            "<strong>نظّم أرقامك عند $t=0$:</strong> كتابة $r, h, \\dot{r}, \\dot{h}$ أولاً تمنع أخطاء الحساب."
         ],
         "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = \\frac{52\\pi}{3}\\,\\text{cm}^3/\\text{s} \\approx 54.45\\,\\text{cm}^3/\\text{s}$$",
         "tip": "اكتب $V_r$ و $V_h$ برموزهما أولاً قبل تعويض الأرقام لتفادي أخطاء الكسور.",
         "reelIdx": 1
-      },
-      {
+    },
+    {
         "title": "مثال 2.2 — قاعدة السلسلة لـ sec⁻¹ و tanh (P72–P73)",
         "problem": "لتكن $w=f(x,y)$ حيث $x=\\sec^{-1}(u+v)$ و $y=\\tanh(u-v)$. أوجد $w_u$ و $w_v$.",
         "steps": [
-          "مشتقات التحويل: $x_u=x_v=\\frac{1}{|u+v|\\sqrt{(u+v)^2-1}}$، $y_u=\\operatorname{sech}^2(u-v)$، $y_v=-\\operatorname{sech}^2(u-v)$.",
-          "حساب $w_u$: $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} + f_y\\operatorname{sech}^2(u-v)$$",
-          "حساب $w_v$: $$w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} - f_y\\operatorname{sech}^2(u-v)$$"
+            "<strong>مشتقات $x=\\sec^{-1}(u+v)$ و$y=\\tanh(u-v)$:</strong> <br>• $x_u = x_v = \\frac{1}{|u+v|\\sqrt{(u+v)^2-1}}$ <br>• $y_u = +\\operatorname{sech}^2(u-v)$، $y_v = -\\operatorname{sech}^2(u-v)$",
+            "<strong>التعويض في $w_u$ و$w_v$:</strong> $$w_u = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} + f_y\\operatorname{sech}^2(u-v)$$ $$w_v = \\frac{f_x}{|u+v|\\sqrt{(u+v)^2-1}} - f_y\\operatorname{sech}^2(u-v)$$"
         ],
         "result": "مطابقة تماماً للصفحتين P72–P73.",
-        "tip": "انتبه لإشارة السالب في $y_v$ بسبب $(u-v)$.",
+        "tip": "الفرق الوحيد بين $w_u$ و$w_v$ هو الإشارة أمام الحد الثاني بسبب مشتقة $(u-v)$ بالنسبة لـ $v$.",
         "reelIdx": 2
-      },
-      {
+    },
+    {
         "title": "مثال 2.3 — السطح الضمني مع coth⁻¹ (P73–P74)",
         "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ و $\\frac{\\partial z}{\\partial y}$ للمعادلة $x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) = 3$.",
         "steps": [
-          "نكتب $F = x\\cosh z + y\\operatorname{sech} z + \\coth^{-1}(xz) - 3 = 0$.",
-          "المشتقات الجزئية: $F_x=\\cosh z + \\frac{z}{1-x^2z^2}$، $F_y=\\operatorname{sech} z$، $F_z=x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$.",
-          "نطبق $\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}$ و $\\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$."
+            "<strong>عرّف $F(x,y,z) = x\\cosh(z)+y\\operatorname{sech}(z)+\\coth^{-1}(xz)-3=0$.</strong>",
+            "<strong>المشتقات الجزئية:</strong> <br>• $F_x = \\cosh z + \\frac{z}{1-x^2z^2}$ <br>• $F_y = \\operatorname{sech} z$ <br>• $F_z = x\\sinh z - y\\operatorname{sech} z\\tanh z + \\frac{x}{1-x^2z^2}$",
+            "<strong>التعويض في القوانين:</strong> $\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}$ و$\\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$."
         ],
         "result": "$$\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$$",
-        "tip": "لا تنسَ إشارة السالب أمام الكسرين!",
+        "tip": "مشتقة $F_y$ قصيرة جداً لأن $y$ موجود في الحد الأوسط فقط.",
         "reelIdx": 7
-      },
-      {
+    },
+    {
         "title": "مثال 3.1 — أربع نقاط حرجة $f = x^3 + 3xy^2 - 15x - 12y$ (P74–P75)",
         "problem": "أوجد وصنّف جميع القيم القصوى ونقاط السرج.",
         "steps": [
-          "<strong>بسّط المعادلات أولاً:</strong> اقسم $f_x=0$ على $3$ و $f_y=0$ على $6$ قبل التعويض لتصبح الأرقام أسهل بكثير.",
-          "نساوي المشتقات الأولى بالصفر ونبسط: $x^2+y^2 = 5$ و $xy = 2$.",
-          "نعوّض $y = \\frac{2}{x}$ في المعادلة الأولى: $$x^2 + \\frac{4}{x^2} = 5 \\implies x^4 - 5x^2 + 4 = 0$$",
-          "نحلل المعادلة: $(x^2-1)(x^2-4)=0 \\implies x = \\pm 1,\\; \\pm 2$.",
-          "النقاط الحرجة الأربع: $(1,2)$، $(-1,-2)$، $(2,1)$، $(-2,-1)$.",
-          "مميز هسيان: $D(x,y) = (6x)(6x)-(6y)^2 = 36(x^2-y^2)$.",
-          "تصنيف $(1,2)$ و $(-1,-2)$: $D = -108 < 0 \\implies$ نقطتا سرج، قيمتاهما $f(1,2)=-26$ و $f(-1,-2)=+26$.",
-          "تصنيف $(2,1)$: $D=+108>0$ و $f_{xx}=+12>0 \\implies$ صغرى محلية $f(2,1)=-28$.",
-          "تصنيف $(-2,-1)$: $D=+108>0$ و $f_{xx}=-12<0 \\implies$ عظمى محلية $f(-2,-1)=+28$.",
-          "<strong>تناظر جميل:</strong> النقطتان المتعاكستان $(2,1)$ و $(-2,-1)$ تعطيان قيمتين متعاكستين $-28$ و $+28$."
+            "<strong>بسّط المعادلات أولاً:</strong> اقسم $f_x=0$ على $3$ و $f_y=0$ على $6$ قبل التعويض لتصبح الأرقام أسهل بكثير.",
+            "نساوي المشتقات الأولى بالصفر ونبسط: $x^2+y^2 = 5$ و $xy = 2$.",
+            "نعوّض $y = \\frac{2}{x}$ في المعادلة الأولى: $$x^2 + \\frac{4}{x^2} = 5 \\implies x^4 - 5x^2 + 4 = 0$$",
+            "نحلل المعادلة: $(x^2-1)(x^2-4)=0 \\implies x = \\pm 1,\\; \\pm 2$.",
+            "النقاط الحرجة الأربع: $(1,2)$، $(-1,-2)$، $(2,1)$، $(-2,-1)$.",
+            "مميز هسيان: $D(x,y) = (6x)(6x)-(6y)^2 = 36(x^2-y^2)$.",
+            "تصنيف $(1,2)$ و $(-1,-2)$: $D = -108 < 0 \\implies$ نقطتا سرج، قيمتاهما $f(1,2)=-26$ و $f(-1,-2)=+26$.",
+            "تصنيف $(2,1)$: $D=+108>0$ و $f_{xx}=+12>0 \\implies$ صغرى محلية $f(2,1)=-28$.",
+            "تصنيف $(-2,-1)$: $D=+108>0$ و $f_{xx}=-12<0 \\implies$ عظمى محلية $f(-2,-1)=+28$.",
+            "<strong>تناظر جميل:</strong> النقطتان المتعاكستان $(2,1)$ و $(-2,-1)$ تعطيان قيمتين متعاكستين $-28$ و $+28$."
         ],
         "result": "سرج: $(1,2,-26)$ و $(-1,-2,26)$ | صغرى: $(2,1,-28)$ | عظمى: $(-2,-1,28)$",
         "tip": "سؤال امتحاني كلاسيكي — الأزواج المتناظرة تعطي قيماً متعاكسة $\\pm 28$ و $\\pm 26$!",
         "reelIdx": 3
-      },
-      {
+    },
+    {
         "title": "مثال 3.2 — أكبر حجم للمخروط (راسم ثابت) (P75–P76)",
         "problem": "أوجد $r$ و $h$ التي تعظّم حجم مخروط دائري قائم طول راسمه $L = 3\\sqrt{3}\\text{ cm}$.",
         "steps": [
-          "<strong>ارسم مثلثاً قائماً داخل المخروط:</strong> نصف القطر $r$ والارتفاع $h$ هما الضلعان القائمان، والراسم $L$ هو الوتر: $r^2+h^2=27$.",
-          "من فيثاغورس: $r^2 + h^2 = (3\\sqrt{3})^2 = 27 \\implies r^2 = 27 - h^2$.",
-          "نعوّض في الحجم: $$V(h) = \\frac{\\pi}{3}(27h - h^3)$$",
-          "نشتق ونساوي بالصفر: $V'(h) = \\pi(9 - h^2) = 0 \\implies h = 3\\text{ cm}$.",
-          "نجد $r = \\sqrt{18} = 3\\sqrt{2}\\text{ cm}$ ونتحقق من المشتقة الثانية: $V''(3) = -6\\pi < 0$ (عظمى!).",
-          "نحسب الحجم الأعظم: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$",
-          "<strong>تحقق:</strong> $(3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27\\;\\checkmark$."
+            "<strong>ارسم مثلثاً قائماً داخل المخروط:</strong> نصف القطر $r$ والارتفاع $h$ هما الضلعان القائمان، والراسم $L$ هو الوتر: $r^2+h^2=27$.",
+            "من فيثاغورس: $r^2 + h^2 = (3\\sqrt{3})^2 = 27 \\implies r^2 = 27 - h^2$.",
+            "نعوّض في الحجم: $$V(h) = \\frac{\\pi}{3}(27h - h^3)$$",
+            "نشتق ونساوي بالصفر: $V'(h) = \\pi(9 - h^2) = 0 \\implies h = 3\\text{ cm}$.",
+            "نجد $r = \\sqrt{18} = 3\\sqrt{2}\\text{ cm}$ ونتحقق من المشتقة الثانية: $V''(3) = -6\\pi < 0$ (عظمى!).",
+            "نحسب الحجم الأعظم: $$V_{\\max} = \\frac{1}{3}\\pi(18)(3) = 18\\pi \\approx 56.55\\ \\text{cm}^3$$",
+            "<strong>تحقق:</strong> $(3\\sqrt{2})^2 + 3^2 = 18 + 9 = 27\\;\\checkmark$."
         ],
         "result": "$$h = 3\\,\\text{cm}, \\quad r = 3\\sqrt{2}\\,\\text{cm}, \\qquad V_{\\max} = 18\\pi\\,\\text{cm}^3 \\approx 56.55\\,\\text{cm}^3$$",
         "tip": "تحقق بفيثاغورس: $r^2 + h^2 = 18 + 9 = 27 = (3\\sqrt{3})^2$.",
         "reelIdx": 4
-      },
-      {
+    },
+    {
         "title": "مثال 3.3 — أقل مساحة سطحية لخزان مغلق (6 أوجه) (P76–P77)",
         "problem": "خزان مغلق (6 أوجه) حجمه $V = 216\\text{ m}^3$. أوجد $x, y, z$ التي تصغّر المساحة $S = 2xy + 2xz + 2yz$.",
         "steps": [
-          "<strong>مغلق أم مفتوح؟</strong> الخزان <em>المغلق</em> له غطاء = <strong>6 أوجه</strong> كاملة ($2xy+2xz+2yz$).",
-          "من قيد الحجم: $z = \\frac{216}{xy}$.",
-          "نعوّض في المساحة الكلية (جميع الأوجه الستة): $$S(x,y) = 2xy + \\frac{432}{y} + \\frac{432}{x}$$",
-          "نساوي المشتقات الأولى بالصفر: $x^2y = 216$ و $xy^2 = 216$.",
-          "نستنتج $x=y$ ثم $x^3=216 \\Rightarrow x=y=z=6\\text{ m}$ (مكعب!).",
-          "التحقق بهسيان: $S_{xx}=4,\\; S_{yy}=4,\\; S_{xy}=2 \\Rightarrow D=12>0$ (صغرى!)، و $S_{\\min}=216\\text{ m}^2$.",
-          "<strong>تحقق ذهبي:</strong> أقل مساحة لخزان مغلق تكون دائماً مكعباً: $x=y=z=\\sqrt[3]{V}=6$."
+            "<strong>مغلق أم مفتوح؟</strong> الخزان <em>المغلق</em> له غطاء = <strong>6 أوجه</strong> كاملة ($2xy+2xz+2yz$).",
+            "من قيد الحجم: $z = \\frac{216}{xy}$.",
+            "نعوّض في المساحة الكلية (جميع الأوجه الستة): $$S(x,y) = 2xy + \\frac{432}{y} + \\frac{432}{x}$$",
+            "نساوي المشتقات الأولى بالصفر: $x^2y = 216$ و $xy^2 = 216$.",
+            "نستنتج $x=y$ ثم $x^3=216 \\Rightarrow x=y=z=6\\text{ m}$ (مكعب!).",
+            "التحقق بهسيان: $S_{xx}=4,\\; S_{yy}=4,\\; S_{xy}=2 \\Rightarrow D=12>0$ (صغرى!)، و $S_{\\min}=216\\text{ m}^2$.",
+            "<strong>تحقق ذهبي:</strong> أقل مساحة لخزان مغلق تكون دائماً مكعباً: $x=y=z=\\sqrt[3]{V}=6$."
         ],
         "result": "مكعب: $6\\text{ m} \\times 6\\text{ m} \\times 6\\text{ m} \\mid S_{\\min} = 216\\text{ m}^2$",
         "tip": "الخزان المغلق الأصغر مساحة يكون دائماً مكعباً ($x=y=z=\\sqrt[3]{V}$).",
         "reelIdx": 5
-      }
-    ],
+    }
+],
     "practice": [
       {
         "problem": "تمرين مشابه 1: خزان مغلق من 6 أوجه حجمه $V = 1000\\text{ m}^3$. أوجد أبعاده وأقل مساحة سطحية.",
