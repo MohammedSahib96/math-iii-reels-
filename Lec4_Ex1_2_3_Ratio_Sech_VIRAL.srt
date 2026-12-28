@@ -1,11 +1,27 @@
 1
-00:00:00,000 --> 00:00:39,720
-Freeze y: w' = y gives z_x = y cos(xy) → divide by y = cos(xy). Same for x!
+00:00:00,000 --> 00:01:08,290
+Pretend y = 5 → sin(5x)' = 5 cos(5x). Multiply by 1/y → y cancels!
 
 2
-00:00:39,720 --> 00:01:28,650
-Freeze y: break into cot⁻¹(x/y), x tanh(2y), and sech(x²y) using w' for each!
+00:01:08,290 --> 00:01:56,520
+Now freeze x like 5 → (xy)'_y = x. Multiply by 1/x → x cancels!
 
 3
-00:01:28,650 --> 00:02:05,570
-Watch the double minus sign in Piece 1: (−)(−) = +x/(x²+y²)!
+00:01:56,520 --> 00:02:53,910
+Break the long function into 3 pieces and keep the 3 mini rules ready!
+
+4
+00:02:53,910 --> 00:03:54,660
+w = x/y → w'_x = 1/y. Multiply top & bottom by y² to kill the inner fraction!
+
+5
+00:03:54,660 --> 00:04:52,400
+tanh(2y) is pure frozen constant! For sech(x²y), w'_x = 2xy.
+
+6
+00:04:52,400 --> 00:05:47,330
+w = xy⁻¹ → w'_y = −x/y². Watch minus × minus = PLUS, then × y²/y²!
+
+7
+00:05:47,330 --> 00:06:44,940
+Keep frozen x, chain rule on 2y gives ×2! For sech(x²y), w'_y = x².
