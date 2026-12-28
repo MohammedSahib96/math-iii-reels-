@@ -1,23 +1,19 @@
 1
-00:00:00,000 --> 00:00:11,740
-x_u and x_v are identical.
+00:00:00,000 --> 00:00:33,040
+w = f(x, y) with x = sec⁻¹(u+v) and y = tanh(u−v)!
 
 2
-00:00:11,740 --> 00:00:23,480
-1 / (|u+v|√((u+v)²-1)).
+00:00:33,040 --> 00:00:55,260
+Keep the absolute value |a| in sec⁻¹ and remember (tanh b)' = sech²(b)·b'!
 
 3
-00:00:23,480 --> 00:00:32,155
-y_u = +sech²(u-v), y_v = -sech²(u-v).
+00:00:55,260 --> 00:01:22,530
+∂/∂u(u+v) = +1 AND ∂/∂v(u+v) = +1 → x_u and x_v are identical!
 
 4
-00:00:32,155 --> 00:00:40,830
-w_u adds them, w_v subtracts!
+00:01:22,530 --> 00:01:51,540
+Sign trap! ∂/∂u(u−v) = +1, ∂/∂v(u−v) = −1 → minus sign on y_v!
 
 5
-00:00:40,830 --> 00:00:55,230
-Move 3 left to set F = 0, then compute F_x, F_y, F_z.
-
-6
-00:00:55,230 --> 00:01:09,630
-Apply -F_x/F_z and -F_y/F_z!
+00:01:51,540 --> 00:02:18,330
+First term identical in both; second term is + for w_u and − for w_v!

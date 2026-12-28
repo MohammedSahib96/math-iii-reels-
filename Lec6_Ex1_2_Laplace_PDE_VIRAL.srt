@@ -1,11 +1,19 @@
 1
-00:00:00,000 --> 00:00:28,430
-Verify u(x,y) = e^(−2y)cos(2x) + e^(2y)sin(2x) satisfies Laplace's equation u_xx + u_yy = 0.
+00:00:00,000 --> 00:00:30,630
+Goal: compute u_xx and u_yy, then show u_xx + u_yy = 0!
 
 2
-00:00:28,430 --> 00:01:04,090
-u_xx = −4e^(−2y)cos(2x) − 4e^(2y)sin(2x) = −4u.
+00:00:30,630 --> 00:01:05,590
+(cos 2x)' = −2 sin 2x, (sin 2x)' = +2 cos 2x! Keep e⁻²ʸ & e²ʸ frozen.
 
 3
-00:01:04,090 --> 00:01:38,420
-u_yy = +4u, so u_xx + u_yy = −4u + 4u = 0 ✓ Laplace Verified!
+00:01:05,590 --> 00:01:43,680
+Differentiate again w.r.t. x → both terms pick up −4! Factor: u_xx = −4u!
+
+4
+00:01:43,680 --> 00:02:27,240
+Freeze x! (−2)(−2) = +4 and (+2)(+2) = +4! So u_yy = +4u!
+
+5
+00:02:27,240 --> 00:03:01,830
+−4u + 4u = 0! Every single term cancels cleanly → Laplace Verified!
