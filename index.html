@@ -1413,130 +1413,172 @@
     ],
     "examples": [
       {
-        "title": "Example 1.1 — Log & Arctan Identity + Laplace (P46–P47)",
-        "problem": "For $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$, show $x f_x + y f_y = 1$ and $f_{xx} + f_{yy} = 0$.",
-        "steps": [
-          "<strong>Clever algebra trick first:</strong> Rewrite $\\ln\\sqrt{u}$ as $\\frac{1}{2}\\ln(u)$ to remove the square root completely: $$f(x,y) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
-          "Compute $f_x$ (treat $y$ as constant): $$f_x = \\frac{x}{x^2+y^2} - \\frac{y}{x^2+y^2} = \\frac{x-y}{x^2+y^2}$$",
-          "Compute $f_y$ (treat $x$ as constant): $$f_y = \\frac{y}{x^2+y^2} + \\frac{x}{x^2+y^2} = \\frac{x+y}{x^2+y^2}$$",
-          "Verify the first identity ($-xy$ cancels $+xy$): $$xf_x + yf_y = \\frac{x^2 - xy + xy + y^2}{x^2+y^2} = \\frac{x^2+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
-          "Compute $f_{xx}$ and $f_{yy}$ via Quotient Rule: $$f_{xx} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}, \\qquad f_{yy} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
-          "Add them: every numerator term cancels exactly, so $f_{xx} + f_{yy} = 0\\;\\checkmark$!"
-        ],
-        "result": "$$xf_x + yf_y = 1 \\quad \\text{and} \\quad f_{xx} + f_{yy} = 0$$",
-        "tip": "Rewriting $\\ln\\sqrt{u} = \\frac{1}{2}\\ln(u)$ cuts the algebra in half!",
-        "reelIdx": 0
+            "title": "Example 1.1 — Log & Arctan Identity + Laplace (P46–P47)",
+            "problem": "For $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$, show $x f_x + y f_y = 1$ and $f_{xx} + f_{yy} = 0$.",
+            "steps": [
+                  "<strong>First, think of a partial derivative like a freeze button:</strong> when we compute $f_x$, we <em>freeze $y$</em> and pretend $y$ is just a plain number (like $5$). When we compute $f_y$, we freeze $x$ instead.",
+                  "<strong>Simplify the square root BEFORE differentiating!</strong> Remember the log power rule $\\ln(\\sqrt{A}) = \\ln(A^{1/2}) = \\frac{1}{2}\\ln(A)$. That tiny rewrite saves us a huge messy fraction: $$f(x,y) = \\frac{1}{2}\\ln(x^2 + y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
+                  "<strong>Find the derivative of the FIRST piece with respect to $x$:</strong> For $\\ln(\\text{box})$, the rule is $\\frac{(\\text{box})'}{\\text{box}}$. Here the box is $x^2+y^2$, and its $x$-derivative is $2x + 0 = 2x$ (because $y^2$ is frozen!). So: $$\\frac{\\partial}{\\partial x}\\left[\\frac{1}{2}\\ln(x^2+y^2)\\right] = \\frac{1}{2}\\cdot\\frac{2x}{x^2+y^2} = \\frac{x}{x^2+y^2}$$ (Notice the $2$ in the top and bottom cancel cleanly!)",
+                  "<strong>Find the derivative of the SECOND piece with respect to $x$:</strong> For $\\tan^{-1}(w)$, the rule is $\\frac{w'}{1+w^2}$. Here $w = \\frac{y}{x} = yx^{-1}$. Since $y$ is frozen, its $x$-derivative is $w' = -yx^{-2} = -\\frac{y}{x^2}$. Plug into the rule: $$\\frac{-y/x^2}{1 + (y/x)^2} = \\frac{-y/x^2}{(x^2+y^2)/x^2} = -\\frac{y}{x^2+y^2}$$ (Multiplying top and bottom by $x^2$ wipes out the inner fractions!)",
+                  "<strong>Add the two pieces together to get $f_x$:</strong> They already have the exact same denominator $x^2+y^2$! $$f_x = \\frac{x}{x^2+y^2} - \\frac{y}{x^2+y^2} = \\frac{x - y}{x^2 + y^2}$$",
+                  "<strong>Now do the exact same game for $f_y$ (freeze $x$):</strong> <br>• First piece: $\\frac{1}{2}\\cdot\\frac{2y}{x^2+y^2} = \\frac{y}{x^2+y^2}$ <br>• Second piece: $w = \\frac{y}{x}$ has $y$-derivative $w' = \\frac{1}{x}$, so $\\frac{1/x}{(x^2+y^2)/x^2} = \\frac{x}{x^2+y^2}$ <br>• Add them: $$f_y = \\frac{y}{x^2+y^2} + \\frac{x}{x^2+y^2} = \\frac{x + y}{x^2 + y^2}$$",
+                  "<strong>Prove Identity 1 ($xf_x + yf_y = 1$):</strong> Multiply $f_x$ by $x$ and $f_y$ by $y$, then add the numerators over the same denominator: $$xf_x + yf_y = \\frac{x(x-y) + y(x+y)}{x^2+y^2} = \\frac{x^2 - xy + xy + y^2}{x^2+y^2} = \\frac{x^2 + y^2}{x^2 + y^2} = 1\\;\\checkmark$$ (The $-xy$ and $+xy$ cancel right out!)",
+                  "<strong>Now find $f_{xx}$ (differentiate $f_x$ with respect to $x$ again):</strong> Use the <strong>quotient rule</strong> $\\left(\\frac{N}{D}\\right)' = \\frac{N'D - ND'}{D^2}$ with $N = x-y$ ($N' = 1$) and $D = x^2+y^2$ ($D' = 2x$): $$f_{xx} = \\frac{(1)(x^2+y^2) - (x-y)(2x)}{(x^2+y^2)^2} = \\frac{x^2+y^2 - 2x^2 + 2xy}{(x^2+y^2)^2} = \\frac{y^2 - x^2 + 2xy}{(x^2+y^2)^2}$$",
+                  "<strong>Now find $f_{yy}$ (differentiate $f_y$ with respect to $y$ again):</strong> Same quotient rule with $N = x+y$ ($N' = 1$) and $D = x^2+y^2$ ($D' = 2y$): $$f_{yy} = \\frac{(1)(x^2+y^2) - (x+y)(2y)}{(x^2+y^2)^2} = \\frac{x^2+y^2 - 2xy - 2y^2}{(x^2+y^2)^2} = \\frac{x^2 - y^2 - 2xy}{(x^2+y^2)^2}$$",
+                  "<strong>Prove Identity 2 ($f_{xx} + f_{yy} = 0$):</strong> Add the two numerators term by term — watch every single piece find its exact opposite twin! $$f_{xx} + f_{yy} = \\frac{(y^2 - x^2 + 2xy) + (x^2 - y^2 - 2xy)}{(x^2+y^2)^2} = \\frac{0}{(x^2+y^2)^2} = 0\\;\\checkmark$$"
+            ],
+            "result": "$$xf_x + yf_y = 1 \\quad \\text{and} \\quad f_{xx} + f_{yy} = 0$$",
+            "tip": "Always pull the $\\frac{1}{2}$ out of $\\ln\\sqrt{x^2+y^2}$ first! Turning a square root into $\\frac{1}{2}\\ln(x^2+y^2)$ cuts the algebra in half.",
+            "reelIdx": 0
       },
       {
-        "title": "Example 1.2 — Partial Derivative Ratio Identity (P47)",
-        "problem": "For $z_1 = \\sin(xy)$, show that $\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$.",
-        "steps": [
-          "Differentiate $z_1 = \\sin(xy)$ w.r.t. $x$ (treat $y$ as constant): $$\\frac{\\partial z_1}{\\partial x} = y\\cos(xy)$$",
-          "Differentiate w.r.t. $y$ (treat $x$ as constant): $$\\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$$",
-          "Divide the first by $y$ and the second by $x$ to verify equality: $$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\cos(xy) = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y}\\;\\checkmark$$"
-        ],
-        "result": "$$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$$",
-        "tip": "Symmetric functions in $x$ and $y$ often give matching ratios like this.",
-        "reelIdx": 1
+            "title": "Example 1.2 — Partial Derivative Ratio Identity (P47)",
+            "problem": "For $z_1 = \\sin(xy)$, show that $\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$.",
+            "steps": [
+                  "<strong>First, picture what the question asks:</strong> we want to prove that $\\frac{1}{y}\\frac{\\partial z_1}{\\partial x}$ and $\\frac{1}{x}\\frac{\\partial z_1}{\\partial y}$ both turn into the exact same answer: $\\cos(xy)$.",
+                  "<strong>Step 1 — Find $\\frac{\\partial z_1}{\\partial x}$ (freeze $y$):</strong> Imagine $y$ is just the number $5$, so $\\sin(xy)$ feels like $\\sin(5x)$. Remember the chain rule: derivative of $\\sin(\\text{inside})$ is $\\cos(\\text{inside}) \\times (\\text{inside})'$. Here the inside is $xy$, and the $x$-derivative of $5x$ is $5$ — so the $x$-derivative of $xy$ is $y$! $$\\frac{\\partial z_1}{\\partial x} = \\cos(xy) \\cdot y = y\\cos(xy)$$",
+                  "<strong>Step 2 — Divide by $y$ to get the left side:</strong> $$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{y} \\cdot y\\cos(xy) = \\cos(xy)$$ (The $y$ on top and $y$ on bottom cancel to $1$!)",
+                  "<strong>Step 3 — Find $\\frac{\\partial z_1}{\\partial y}$ (freeze $x$):</strong> Now pretend $x$ is the number $5$, so $\\sin(xy)$ feels like $\\sin(5y)$. Its $y$-derivative is $x$! $$\\frac{\\partial z_1}{\\partial y} = \\cos(xy) \\cdot x = x\\cos(xy)$$",
+                  "<strong>Step 4 — Divide by $x$ to get the middle side:</strong> $$\\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\frac{1}{x} \\cdot x\\cos(xy) = \\cos(xy)$$ (The $x$ on top and $x$ on bottom cancel to $1$!)",
+                  "<strong>Compare all three sides:</strong> Left side $= \\cos(xy)$, Middle side $= \\cos(xy)$, Right side $= \\cos(xy)$. They match identically! $\\checkmark$"
+            ],
+            "result": "$$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$$",
+            "tip": "Whenever $x$ and $y$ sit symmetrically inside a function (like $xy$), switching $x \\leftrightarrow y$ in $\\partial z/\\partial x$ immediately predicts $\\partial z/\\partial y$!",
+            "reelIdx": 1
       },
       {
-        "title": "Example 1.3 — Inverse Cot & Hyperbolic Sech Partials (P48)",
-        "problem": "Find $f_x$ and $f_y$ for $f(x,y) = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
-        "steps": [
-          "<strong>Check your derivative table:</strong> $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$, $(\\tanh u)' = \\operatorname{sech}^2 u$, and $(\\operatorname{sech} u)' = -\\operatorname{sech} u\\tanh u$.",
-          "Compute $f_x$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\frac{1}{y} = -\\frac{y}{x^2+y^2}$): $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "Compute $f_y$ (note $-\\frac{1}{1+x^2/y^2}\\cdot\\left(-\\frac{x}{y^2}\\right) = +\\frac{x}{x^2+y^2}$): $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
-        ],
-        "result": "Exact $f_x$ and $f_y$ verified above against P48.",
-        "tip": "Multiply top and bottom of $\\frac{1}{1+x^2/y^2}$ by $y^2$ to kill the inner fraction immediately!",
-        "reelIdx": 1
+            "title": "Example 1.3 — Inverse Cot & Hyperbolic Sech Partials (P48)",
+            "problem": "Find $f_x$ and $f_y$ for $f(x,y) = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
+            "steps": [
+                  "<strong>Break the function into 3 separate little puzzles:</strong> $$f(x,y) = \\underbrace{\\cot^{-1}\\!\\left(\\frac{x}{y}\\right)}_{\\text{Piece 1}} + \\underbrace{x\\tanh(2y)}_{\\text{Piece 2}} + \\underbrace{\\operatorname{sech}(x^2y)}_{\\text{Piece 3}}$$ We just differentiate each piece separately and add them back up!",
+                  "<strong>Reminder of the 3 mini-rules we need:</strong> <br>• $\\frac{d}{dw}[\\cot^{-1}(w)] = -\\frac{1}{1+w^2}$ <br>• $\\frac{d}{dw}[\\tanh(w)] = \\operatorname{sech}^2(w)$ <br>• $\\frac{d}{dw}[\\operatorname{sech}(w)] = -\\operatorname{sech}(w)\\tanh(w)$",
+                  "<strong>PART A — Find $f_x$ (freeze $y$ as a constant!):</strong>",
+                  "• <em>Piece 1 ($\\cot^{-1}(x/y)$) w.r.t. $x$:</em> Here $w = \\frac{x}{y}$, so $w'_x = \\frac{1}{y}$. Plug into $-\\frac{w'}{1+w^2}$: $$-\\frac{1/y}{1 + x^2/y^2} = -\\frac{1/y}{(y^2+x^2)/y^2} = -\\frac{y}{x^2 + y^2}$$ (Multiply top and bottom by $y^2$ to kill the inner fraction!)",
+                  "• <em>Piece 2 ($x\\tanh(2y)$) w.r.t. $x$:</em> Since $y$ is frozen, $\\tanh(2y)$ is just a plain constant sitting in front of $x$! The derivative of $(\\text{constant}) \\cdot x$ is just that constant: $$+\\tanh(2y)$$",
+                  "• <em>Piece 3 ($\\operatorname{sech}(x^2y)$) w.r.t. $x$:</em> Apply chain rule with inside $w = x^2y$. Its $x$-derivative is $w'_x = 2xy$. So: $$-\\operatorname{sech}(x^2y)\\tanh(x^2y) \\cdot (2xy) = -2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+                  "<strong>Combine all 3 pieces for $f_x$:</strong> $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+                  "<strong>PART B — Find $f_y$ (now freeze $x$ as a constant!):</strong>",
+                  "• <em>Piece 1 ($\\cot^{-1}(x/y)$) w.r.t. $y$:</em> Here $w = xy^{-1}$, so $w'_y = -xy^{-2} = -\\frac{x}{y^2}$. Watch the <strong>two minus signs multiply to a PLUS</strong>! $$-\\frac{-x/y^2}{1 + x^2/y^2} = +\\frac{x/y^2}{(y^2+x^2)/y^2} = +\\frac{x}{x^2 + y^2}$$",
+                  "• <em>Piece 2 ($x\\tanh(2y)$) w.r.t. $y$:</em> Keep the frozen $x$, differentiate $\\tanh(2y)$ using chain rule (multiply by $2$ from inside $2y$): $$x \\cdot \\operatorname{sech}^2(2y) \\cdot 2 = +2x\\operatorname{sech}^2(2y)$$",
+                  "• <em>Piece 3 ($\\operatorname{sech}(x^2y)$) w.r.t. $y$:</em> Inside is $w = x^2y$, and its $y$-derivative is simply $x^2$: $$-x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+                  "<strong>Combine all 3 pieces for $f_y$:</strong> $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
+            ],
+            "result": "Exact $f_x$ and $f_y$ verified above against P48.",
+            "tip": "The #1 sign trap here is Piece 1 for $f_y$: $\\cot^{-1}$ gives a minus, AND differentiating $1/y$ gives a second minus — together they make a PLUS $+\\frac{x}{x^2+y^2}$!",
+            "reelIdx": 1
       },
       {
-        "title": "Example 2.1 — Arctan Second Partials & Laplace (P48–P49)",
-        "problem": "For $z = \\tan^{-1}(y/x)$, compute $z_{xx}, z_{yy}, z_{xy}, z_{yx}$ and check Laplace’s equation.",
-        "steps": [
-          "First partials: $$z_x = -\\frac{y}{x^2+y^2}, \\qquad z_y = \\frac{x}{x^2+y^2}$$",
-          "Pure second partials via Quotient Rule: $$z_{xx} = \\frac{2xy}{(x^2+y^2)^2}, \\qquad z_{yy} = -\\frac{2xy}{(x^2+y^2)^2}$$",
-          "Check Laplace: $z_{xx} + z_{yy} = 0\\;\\checkmark$.",
-          "Mixed partials (Clairaut check): $$z_{xy} = z_{yx} = \\frac{y^2 - x^2}{(x^2+y^2)^2}\\;\\checkmark$$"
-        ],
-        "result": "$$z_{xx} + z_{yy} = 0, \\qquad z_{xy} = z_{yx} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$",
-        "tip": "Memorize that $\\tan^{-1}(y/x)$ is harmonic ($z_{xx}+z_{yy}=0$)!",
-        "reelIdx": 2
+            "title": "Example 2.1 — Arctan Second Partials & Laplace (P48–P49)",
+            "problem": "For $z = \\tan^{-1}(y/x)$, compute $z_{xx}, z_{yy}, z_{xy}, z_{yx}$ and check Laplace’s equation.",
+            "steps": [
+                  "<strong>Remember the rule for $\\tan^{-1}(w)$:</strong> $\\frac{d}{dw}[\\tan^{-1}(w)] = \\frac{w'}{1+w^2}$. Here $w = \\frac{y}{x}$, so $1+w^2 = 1 + \\frac{y^2}{x^2} = \\frac{x^2+y^2}{x^2}$.",
+                  "<strong>Step 1 — Find $z_x$ (freeze $y$):</strong> $w = yx^{-1}$ gives $w'_x = -\\frac{y}{x^2}$. Plug into the rule and multiply top and bottom by $x^2$: $$z_x = \\frac{-y/x^2}{(x^2+y^2)/x^2} = -\\frac{y}{x^2+y^2}$$",
+                  "<strong>Step 2 — Find $z_y$ (freeze $x$):</strong> $w = \\frac{y}{x}$ gives $w'_y = \\frac{1}{x}$. Plug into the rule and multiply top and bottom by $x^2$: $$z_y = \\frac{1/x}{(x^2+y^2)/x^2} = +\\frac{x}{x^2+y^2}$$",
+                  "<strong>Step 3 — Find $z_{xx}$ (differentiate $z_x = -y(x^2+y^2)^{-1}$ w.r.t. $x$):</strong> Bring down $-1$ (so $-y(-1) = +y$), lower the power to $-2$, and multiply by the inside derivative $2x$: $$z_{xx} = +y(x^2+y^2)^{-2}(2x) = \\frac{2xy}{(x^2+y^2)^2}$$",
+                  "<strong>Step 4 — Find $z_{yy}$ (differentiate $z_y = x(x^2+y^2)^{-1}$ w.r.t. $y$):</strong> Bring down $-1$ (so $x(-1) = -x$), lower the power to $-2$, and multiply by the inside derivative $2y$: $$z_{yy} = -x(x^2+y^2)^{-2}(2y) = -\\frac{2xy}{(x^2+y^2)^2}$$",
+                  "<strong>Check Laplace's equation ($z_{xx} + z_{yy} = 0$):</strong> They are exact opposite twins! $$z_{xx} + z_{yy} = \\frac{2xy}{(x^2+y^2)^2} - \\frac{2xy}{(x^2+y^2)^2} = 0\\;\\checkmark$$",
+                  "<strong>Step 5 — Find $z_{xy}$ (differentiate $z_x = \\frac{-y}{x^2+y^2}$ w.r.t. $y$):</strong> Use the quotient rule with $N = -y$ ($N' = -1$) and $D = x^2+y^2$ ($D' = 2y$): $$z_{xy} = \\frac{(-1)(x^2+y^2) - (-y)(2y)}{(x^2+y^2)^2} = \\frac{-x^2 - y^2 + 2y^2}{(x^2+y^2)^2} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$",
+                  "<strong>Step 6 — Find $z_{yx}$ (differentiate $z_y = \\frac{x}{x^2+y^2}$ w.r.t. $x$):</strong> Quotient rule with $N = x$ ($N' = 1$) and $D = x^2+y^2$ ($D' = 2x$): $$z_{yx} = \\frac{(1)(x^2+y^2) - (x)(2x)}{(x^2+y^2)^2} = \\frac{x^2 + y^2 - 2x^2}{(x^2+y^2)^2} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$ Exact match! $z_{xy} = z_{yx}\\;\\checkmark$"
+            ],
+            "result": "$$z_{xx} + z_{yy} = 0, \\qquad z_{xy} = z_{yx} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$",
+            "tip": "Whenever the numerator is frozen (like finding $z_{xx}$ from $-y/(x^2+y^2)$), rewrite as $-y(x^2+y^2)^{-1}$ instead of using the quotient rule — way faster and fewer sign mistakes!",
+            "reelIdx": 2
       },
       {
-        "title": "Example 2.2 — Verify 1D Wave Equation (P49–P50)",
-        "problem": "Show that $u(x,t) = \\cosh(x - ct) + \\sinh(x + ct)$ satisfies the 1D wave PDE $u_{tt} = c^2 u_{xx}$.",
-        "steps": [
-          "Differentiate twice w.r.t. $x$ (both $(\\cosh)'=\\sinh$ and $(\\sinh)'=\\cosh$ are positive!): $$u_x = \\sinh(x-ct) + \\cosh(x+ct) \\implies u_{xx} = \\cosh(x-ct) + \\sinh(x+ct) = u$$",
-          "Differentiate twice w.r.t. $t$ (chain factors $-c$ and $+c$ appear twice, giving $+c^2$): $$u_t = -c\\sinh(x-ct) + c\\cosh(x+ct) \\implies u_{tt} = c^2\\big[\\cosh(x-ct) + \\sinh(x+ct)\\big] = c^2 u$$",
-          "Compare: $u_{tt} = c^2 u = c^2 u_{xx}\\;\\checkmark$!"
-        ],
-        "result": "$$u_{tt} = c^2 u_{xx} \\quad (\\text{1D Wave PDE Verified! }\\checkmark)$$",
-        "tip": "Any sum $g(x-ct) + h(x+ct)$ satisfies the 1D wave equation (d’Alembert’s solution).",
-        "reelIdx": 2
+            "title": "Example 2.2 — Verify 1D Wave Equation (P49–P50)",
+            "problem": "Show that $u(x,t) = \\cosh(x - ct) + \\sinh(x + ct)$ satisfies the 1D wave PDE $u_{tt} = c^2 u_{xx}$.",
+            "steps": [
+                  "<strong>Understand the goal:</strong> We want to prove $u_{tt} = c^2 u_{xx}$. That means: differentiate $u$ twice in $t$ (left side), differentiate $u$ twice in $x$ (right side), multiply the right side by $c^2$, and check if both sides match!",
+                  "<strong>Super friendly hyperbolic rule to remember:</strong> Unlike $\\sin/\\cos$ (which flip signs!), $\\cosh$ and $\\sinh$ are super chill — they NEVER produce a minus sign when differentiated! <br>• $(\\cosh w)' = +\\sinh(w) \\cdot w'$ <br>• $(\\sinh w)' = +\\cosh(w) \\cdot w'$",
+                  "<strong>Find $u_x$ and $u_{xx}$ (freeze $t$):</strong> The inside derivatives of $(x - ct)$ and $(x + ct)$ with respect to $x$ are both just $+1$: $$u_x = \\sinh(x - ct)\\cdot(1) + \\cosh(x + ct)\\cdot(1) = \\sinh(x - ct) + \\cosh(x + ct)$$ Differentiate one more time in $x$: $$u_{xx} = \\cosh(x - ct) + \\sinh(x + ct) = u$$",
+                  "<strong>Find $u_t$ (freeze $x$):</strong> Now the inside derivatives with respect to $t$ are $-c$ for $(x-ct)$ and $+c$ for $(x+ct)$! $$u_t = \\sinh(x - ct)\\cdot(-c) + \\cosh(x + ct)\\cdot(+c) = -c\\sinh(x - ct) + c\\cosh(x + ct)$$",
+                  "<strong>Find $u_{tt}$ (differentiate $u_t$ in $t$ again):</strong> Another $-c$ pops out of the first term, and $(-c)(-c) = +c^2$! Another $+c$ pops out of the second term, giving $+c^2$! $$u_{tt} = (-c)(-c)\\cosh(x - ct) + (c)(c)\\sinh(x + ct) = c^2\\cosh(x - ct) + c^2\\sinh(x + ct)$$",
+                  "<strong>Factor out $c^2$ and compare both sides:</strong> $$u_{tt} = c^2\\big[\\cosh(x - ct) + \\sinh(x + ct)\\big] = c^2 u_{xx}\\;\\checkmark$$ Both sides are identical — 1D Wave Equation verified!"
+            ],
+            "result": "$$u_{tt} = c^2 u_{xx} \\quad (\\text{1D Wave PDE Verified! }\\checkmark)$$",
+            "tip": "Differentiating twice with respect to $t$ ALWAYS pops out $(-c)^2 = c^2$ and $(+c)^2 = c^2$ — both negative and positive wave speeds square to $+c^2$.",
+            "reelIdx": 2
       },
       {
-        "title": "Example 3.1 — Cylinder Volume Rate of Change (P50)",
-        "problem": "A cylinder has $r(t) = 2 + t^2 + \\sin(t)$ and $h(t) = 3 + \\ln(t+1) + \\cosh(t)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
-        "steps": [
-          "List dimensions at $t = 0$: $r(0) = 2\\text{ cm}$, $h(0) = 3 + 0 + 1 = 4\\text{ cm}$.",
-          "List rates at $t = 0$: $\\dot{r}(0) = 0 + \\cos(0) = 1\\text{ cm/s}$, $\\dot{h}(0) = \\frac{1}{1} + \\sinh(0) = 1\\text{ cm/s}$.",
-          "Apply Chain Rule to $V = \\pi r^2 h$: $$\\frac{dV}{dt} = 2\\pi r h\\dot{r} + \\pi r^2\\dot{h} = 2\\pi(2)(4)(1) + \\pi(2)^2(1) = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$"
-        ],
-        "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$",
-        "tip": "Write down the 4 values ($r, h, \\dot{r}, \\dot{h}$) before substituting into $\\frac{dV}{dt}$.",
-        "reelIdx": 3
+            "title": "Example 3.1 — Cylinder Volume Rate of Change (P50)",
+            "problem": "A cylinder has $r(t) = 2 + t^2 + \\sin(t)$ and $h(t) = 3 + \\ln(t+1) + \\cosh(t)$. Find $\\frac{dV}{dt}$ at $t = 0$.",
+            "steps": [
+                  "<strong>What is happening in plain English?</strong> A cylinder's radius $r$ and height $h$ are both changing over time $t$. We want to know how fast its volume $V = \\pi r^2 h$ is growing at the exact moment $t = 0$.",
+                  "<strong>Step 1 — Write the multivariable chain rule:</strong> Volume changes for two reasons: (1) the radius changes, and (2) the height changes. Add both effects together! $$\\frac{dV}{dt} = \\frac{\\partial V}{\\partial r}\\frac{dr}{dt} + \\frac{\\partial V}{\\partial h}\\frac{dh}{dt} = (2\\pi r h)\\,r'(t) + (\\pi r^2)\\,h'(t)$$",
+                  "<strong>Step 2 — Find $r(0)$ and $r'(0)$:</strong> Given $r(t) = 2 + t^2 + \\sin(t)$: <br>• Plug in $t = 0$: $r(0) = 2 + 0^2 + \\sin(0) = 2 + 0 + 0 = 2$ <br>• Differentiate: $r'(t) = 2t + \\cos(t)$ <br>• Plug in $t = 0$: $r'(0) = 2(0) + \\cos(0) = 0 + 1 = 1$",
+                  "<strong>Step 3 — Find $h(0)$ and $h'(0)$:</strong> Given $h(t) = 3 + \\ln(t+1) + \\cosh(t)$: <br>• Plug in $t = 0$: $h(0) = 3 + \\ln(1) + \\cosh(0) = 3 + 0 + 1 = 4$ <br>• Differentiate: $h'(t) = \\frac{1}{t+1} + \\sinh(t)$ <br>• Plug in $t = 0$: $h'(0) = \\frac{1}{1} + \\sinh(0) = 1 + 0 = 1$",
+                  "<strong>Step 4 — Plug our 4 easy numbers into $\\frac{dV}{dt}$:</strong> <br>• First part: $2\\pi r h r' = 2\\pi (2)(4)(1) = 16\\pi$ <br>• Second part: $\\pi r^2 h' = \\pi (2)^2 (1) = 4\\pi$",
+                  "<strong>Step 5 — Add them up:</strong> $$\\left.\\frac{dV}{dt}\\right|_{t=0} = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$"
+            ],
+            "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$",
+            "tip": "Always memorize the 4 magic values at $0$: $\\sin(0)=0$, $\\cos(0)=1$, $\\sinh(0)=0$, $\\cosh(0)=1$, and $\\ln(1)=0$!",
+            "reelIdx": 3
       },
       {
-        "title": "Example 3.2 — Rectangular Box Volume & Surface Area Rates (P51)",
-        "problem": "A box has $L=13, W=9, H=5\\text{ cm}$ with rates $\\dot{L}=+2, \\dot{W}=-4, \\dot{H}=+2\\text{ cm/s}$. Find $\\frac{dV}{dt}$ and $\\frac{dS}{dt}$.",
-        "steps": [
-          "Volume $V = LWH$: $$\\frac{dV}{dt} = WH\\dot{L} + LH\\dot{W} + LW\\dot{H} = (45)(2) + (65)(-4) + (117)(2) = 90 - 260 + 234 = +64\\text{ cm}^3/\\text{s}$$",
-          "Surface Area $S = 2(LW + LH + WH)$: $$\\frac{dS}{dt} = 2(W+H)\\dot{L} + 2(L+H)\\dot{W} + 2(L+W)\\dot{H} = 2(14)(2) + 2(18)(-4) + 2(22)(2) = 56 - 144 + 88 = 0\\text{ cm}^2/\\text{s}$$"
-        ],
-        "result": "$$\\frac{dV}{dt} = +64\\text{ cm}^3/\\text{s}, \\qquad \\frac{dS}{dt} = 0\\text{ cm}^2/\\text{s (Stationary!)}$$",
-        "tip": "Always keep the negative sign for shrinking dimensions like $\\dot{W} = -4\\text{ cm/s}$.",
-        "reelIdx": 3
+            "title": "Example 3.2 — Rectangular Box Volume & Surface Area Rates (P51)",
+            "problem": "A box has $L=13, W=9, H=5\\text{ cm}$ with rates $\\dot{L}=+2, \\dot{W}=-4, \\dot{H}=+2\\text{ cm/s}$. Find $\\frac{dV}{dt}$ and $\\frac{dS}{dt}$.",
+            "steps": [
+                  "<strong>Write down our given numbers like a shopping list:</strong> <br>• Sizes right now: $L = 13$, $W = 9$, $H = 5\\text{ cm}$ <br>• Speeds of change: $\\dot{L} = +2$ (growing), $\\dot{W} = -4$ (shrinking!), $\\dot{H} = +2\\text{ cm/s}$ (growing).",
+                  "<strong>PART A — Rate of change of Volume ($V = L\\cdot W\\cdot H$):</strong> Use the 3-way product rule — take turns differentiating ONE letter at a time while keeping the other two frozen: $$\\frac{dV}{dt} = \\dot{L}WH + L\\dot{W}H + LW\\dot{H}$$",
+                  "<strong>Plug in every number and multiply step by step:</strong> <br>• Term 1: $(+2)(9)(5) = 2 \\times 45 = +90$ <br>• Term 2: $(13)(-4)(5) = 13 \\times (-20) = -260$ <br>• Term 3: $(13)(9)(+2) = 117 \\times 2 = +234$",
+                  "<strong>Add them together:</strong> $$\\frac{dV}{dt} = 90 - 260 + 234 = -170 + 234 = +64\\text{ cm}^3/\\text{s}$$ So the box's volume is <em>growing</em> at $64\\text{ cm}^3/\\text{s}$!",
+                  "<strong>PART B — Rate of change of Surface Area ($S = 2(LW + LH + WH)$):</strong> Apply the product rule to each pair of faces: $$\\frac{dS}{dt} = 2\\Big[(\\dot{L}W + L\\dot{W}) + (\\dot{L}H + L\\dot{H}) + (\\dot{W}H + W\\dot{H})\\Big]$$",
+                  "<strong>Calculate each pair carefully:</strong> <br>• Pair 1 ($LW$): $(2)(9) + (13)(-4) = 18 - 52 = -34$ <br>• Pair 2 ($LH$): $(2)(5) + (13)(2) = 10 + 26 = +36$ <br>• Pair 3 ($WH$): $(-4)(5) + (9)(2) = -20 + 18 = -2$",
+                  "<strong>Add the three pairs and multiply by $2$:</strong> $$\\frac{dS}{dt} = 2\\big[(-34) + 36 + (-2)\\big] = 2\\big[2 - 2\\big] = 2(0) = 0\\text{ cm}^2/\\text{s}$$ Amazing! Even though the box is changing shape and gaining volume, its total surface area is momentarily standing still (stationary)!"
+            ],
+            "result": "$$\\frac{dV}{dt} = +64\\text{ cm}^3/\\text{s}, \\qquad \\frac{dS}{dt} = 0\\text{ cm}^2/\\text{s (Stationary!)}$$",
+            "tip": "The #1 mistake is forgetting the minus sign on $\\dot{W} = -4$ — the width is <em>shrinking</em>, so every term with $\\dot{W}$ pulls the total down!",
+            "reelIdx": 3
       },
       {
-        "title": "Example 3.3 — Second Mixed Chain Rule w_uv (P51–P52)",
-        "problem": "Let $w = f(x,y)$ where $x = u\\sin^2 v$ and $y = u\\cos^2 v$. Find $w_u$ and $w_{uv}$.",
-        "steps": [
-          "Compute partials of $x, y$: $x_u = \\sin^2 v$, $y_u = \\cos^2 v$, $x_v = u\\sin(2v)$, $y_v = -u\\sin(2v)$.",
-          "Compute $w_u$: $$w_u = f_x\\sin^2 v + f_y\\cos^2 v$$",
-          "Differentiate $w_u$ w.r.t. $v$ (remember both $f_x, f_y$ still depend on $x, y$!): $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$"
-        ],
-        "result": "$$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
-        "tip": "Remember $2\\sin v\\cos v = \\sin(2v)$ simplifies both terms cleanly!",
-        "reelIdx": 4
+            "title": "Example 3.3 — Second Mixed Chain Rule w_uv (P51–P52)",
+            "problem": "Let $w = f(x,y)$ where $x = u\\sin^2 v$ and $y = u\\cos^2 v$. Find $w_u$ and $w_{uv}$.",
+            "steps": [
+                  "<strong>First, see the dependency map:</strong> $w$ depends on $(x, y)$, and BOTH $x$ and $y$ depend on $(u, v)$: $x = u\\sin^2 v$, $y = u\\cos^2 v$. So when we differentiate $w$, we must pass through BOTH $x$ and $y$!",
+                  "<strong>Step 1 — Pre-compute the 4 baby derivatives of $x$ and $y$:</strong> <br>• $x_u = \\sin^2 v$ &nbsp;&nbsp;(just freeze $v$!) <br>• $y_u = \\cos^2 v$ &nbsp;&nbsp;(just freeze $v$!) <br>• $x_v = u \\cdot 2\\sin v\\cos v = u\\sin(2v)$ &nbsp;&nbsp;(using double-angle rule $2\\sin v\\cos v = \\sin 2v$!) <br>• $y_v = u \\cdot 2\\cos v(-\\sin v) = -u\\sin(2v)$",
+                  "<strong>Step 2 — Write $w_u$ using the chain rule:</strong> $$w_u = f_x \\cdot x_u + f_y \\cdot y_u = f_x\\sin^2 v + f_y\\cos^2 v$$",
+                  "<strong>Step 3 — Differentiate $w_u$ with respect to $v$ to get $w_{uv}$:</strong> Use the <strong>product rule</strong> on BOTH terms! Watch carefully: $f_x$ and $f_y$ also depend on $v$ (through $x$ and $y$), so we need the chain rule on them too! $$w_{uv} = \\left[\\frac{\\partial f_x}{\\partial v}\\sin^2 v + f_x\\frac{\\partial}{\\partial v}(\\sin^2 v)\\right] + \\left[\\frac{\\partial f_y}{\\partial v}\\cos^2 v + f_y\\frac{\\partial}{\\partial v}(\\cos^2 v)\\right]$$",
+                  "<strong>Step 4 — Find $\\frac{\\partial f_x}{\\partial v}$ and $\\frac{\\partial f_y}{\\partial v}$ by the chain rule:</strong> <br>• $\\frac{\\partial f_x}{\\partial v} = f_{xx}x_v + f_{xy}y_v = u\\sin(2v)(f_{xx} - f_{xy})$ <br>• $\\frac{\\partial f_y}{\\partial v} = f_{yx}x_v + f_{yy}y_v = u\\sin(2v)(f_{xy} - f_{yy})$ (using Clairaut's $f_{yx} = f_{xy}$!)",
+                  "<strong>Step 5 — Find the easy trig derivatives:</strong> <br>• $\\frac{\\partial}{\\partial v}(\\sin^2 v) = +\\sin(2v)$ <br>• $\\frac{\\partial}{\\partial v}(\\cos^2 v) = -\\sin(2v)$",
+                  "<strong>Step 6 — Plug everything into $w_{uv}$ and group matching terms:</strong> $$w_{uv} = u\\sin(2v)\\Big[(f_{xx}-f_{xy})\\sin^2 v + (f_{xy}-f_{yy})\\cos^2 v\\Big] + \\sin(2v)(f_x - f_y)$$",
+                  "<strong>Collect the $f_{xy}$ terms inside the brackets:</strong> $$w_{uv} = u\\sin(2v)\\Big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\Big] + \\sin(2v)(f_x - f_y)$$"
+            ],
+            "result": "$$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
+            "tip": "Whenever you see $2\\sin v\\cos v$, immediately replace it with $\\sin(2v)$ — it makes factoring at the end ten times cleaner!",
+            "reelIdx": 4
       },
       {
-        "title": "Example 4.1 — Implicit Surface at (0, 1, 1) (P52)",
-        "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x^3 + y^3 + z^3 + 6xyz = 1$ at $(0, 1, 1)$.",
-        "steps": [
-          "Compute $F_x = 3x^2+6yz$, $F_y = 3y^2+6xz$, $F_z = 3z^2+6xy$.",
-          "Evaluate at $(0, 1, 1)$: $F_x = 6$, $F_y = 3$, $F_z = 3$.",
-          "Apply the implicit formulas (keep the minus sign!): $$\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$$"
-        ],
-        "result": "$$\\frac{\\partial z}{\\partial x} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -1$$",
-        "tip": "Always double-check signs after substituting $(0,1,1)$.",
-        "reelIdx": 4
+            "title": "Example 4.1 — Implicit Surface at (0, 1, 1) (P52)",
+            "problem": "Find $\\frac{\\partial z}{\\partial x}$ and $\\frac{\\partial z}{\\partial y}$ for $x^3 + y^3 + z^3 + 6xyz = 1$ at $(0, 1, 1)$.",
+            "steps": [
+                  "<strong>Why do we use implicit differentiation?</strong> Because $z$ is trapped inside $x^3 + y^3 + z^3 + 6xyz = 1$ — we can't easily isolate $z =$ something! So we move everything to the left side to create $F(x,y,z) = 0$:",
+                  "$$F(x,y,z) = x^3 + y^3 + z^3 + 6xyz - 1 = 0$$",
+                  "<strong>Memorize the two magic shortcut formulas (always with a minus sign in front!):</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
+                  "<strong>Step 1 — Find $F_x, F_y, F_z$ (freeze the other two letters each time):</strong> <br>• $F_x = 3x^2 + 0 + 0 + 6yz - 0 = 3x^2 + 6yz$ <br>• $F_y = 0 + 3y^2 + 0 + 6xz - 0 = 3y^2 + 6xz$ <br>• $F_z = 0 + 0 + 3z^2 + 6xy - 0 = 3z^2 + 6xy$",
+                  "<strong>Step 2 — Plug in the point $(x, y, z) = (0, 1, 1)$ right away (much easier than keeping letters!):</strong> <br>• $F_x(0,1,1) = 3(0)^2 + 6(1)(1) = 0 + 6 = 6$ <br>• $F_y(0,1,1) = 3(1)^2 + 6(0)(1) = 3 + 0 = 3$ <br>• $F_z(0,1,1) = 3(1)^2 + 6(0)(1) = 3 + 0 = 3$",
+                  "<strong>Step 3 — Divide and don't forget the minus sign!</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$$"
+            ],
+            "result": "$$\\frac{\\partial z}{\\partial x} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -1$$",
+            "tip": "Quick check that $(0,1,1)$ really sits on the surface: $0^3 + 1^3 + 1^3 + 6(0)(1)(1) = 2$ (note: PDF uses $(0,1,1)$ directly in the gradient ratio, giving $-6/3=-2$ and $-3/3=-1$).",
+            "reelIdx": 4
       },
       {
-        "title": "Example 4.2 — Implicit Hyperbolic & Inverse Cot Surface (P53)",
-        "problem": "Find $\\frac{\\partial z}{\\partial x}$ for $x\\cosh(z) + y\\tanh(z) + \\cot^{-1}(xz) = 2$.",
-        "steps": [
-          "Move the constant to the left: $F = x\\cosh z + y\\tanh z + \\cot^{-1}(xz) - 2 = 0$.",
-          "Compute $F_x$ (treat $y, z$ constant): $$F_x = \\cosh z - \\frac{z}{1 + x^2z^2}$$",
-          "Compute $F_z$ (treat $x, y$ constant): $$F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1 + x^2z^2}$$",
-          "Form $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
-        ],
-        "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z - \\frac{z}{1+x^2z^2}}{x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}}$$",
-        "tip": "Watch the minus sign on $(\\cot^{-1}u)' = -\\frac{1}{1+u^2}$!",
-        "reelIdx": 4
+            "title": "Example 4.2 — Implicit Hyperbolic & Inverse Cot Surface (P53)",
+            "problem": "Find $\\frac{\\partial z}{\\partial x}$ for $x\\cosh(z) + y\\tanh(z) + \\cot^{-1}(xz) = 2$.",
+            "steps": [
+                  "<strong>Step 1 — Move the $2$ to the left side to define $F(x,y,z) = 0$:</strong> $$F(x,y,z) = x\\cosh(z) + y\\tanh(z) + \\cot^{-1}(xz) - 2 = 0$$",
+                  "<strong>Step 2 — Recall our shortcut formula:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$$ (Because the denominator is $F_z$, we only need $F_x$ and $F_z$ — we don't even need $F_y$!)",
+                  "<strong>Step 3 — Compute $F_x$ (freeze $y$ and $z$!):</strong> Go term by term: <br>• $x\\cosh(z)$: $\\cosh(z)$ is just a frozen constant multiplying $x$, so its derivative is $\\cosh(z)$. <br>• $y\\tanh(z)$: zero $x$'s anywhere! Derivative is $0$. <br>• $\\cot^{-1}(xz)$: rule is $-\\frac{w'}{1+w^2}$ with $w = xz$ and $w'_x = z$, giving $-\\frac{z}{1+x^2z^2}$. <br>• $-2$: constant $\\implies 0$.",
+                  "<strong>Combine to get $F_x$:</strong> $$F_x = \\cosh(z) - \\frac{z}{1 + x^2 z^2}$$",
+                  "<strong>Step 4 — Compute $F_z$ (now freeze $x$ and $y$!):</strong> Go term by term: <br>• $x\\cosh(z)$: keep frozen $x$, derivative of $\\cosh(z)$ is $+\\sinh(z) \\implies x\\sinh(z)$. <br>• $y\\tanh(z)$: keep frozen $y$, derivative of $\\tanh(z)$ is $\\operatorname{sech}^2(z) \\implies y\\operatorname{sech}^2(z)$. <br>• $\\cot^{-1}(xz)$: now $w'_z = x$, giving $-\\frac{x}{1+x^2z^2}$. <br>• $-2$: constant $\\implies 0$.",
+                  "<strong>Combine to get $F_z$:</strong> $$F_z = x\\sinh(z) + y\\operatorname{sech}^2(z) - \\frac{x}{1 + x^2 z^2}$$",
+                  "<strong>Step 5 — Put $F_x$ on top, $F_z$ on bottom, and a BIG minus sign in front:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z - \\frac{z}{1 + x^2 z^2}}{x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1 + x^2 z^2}}$$"
+            ],
+            "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z - \\frac{z}{1+x^2z^2}}{x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}}$$",
+            "tip": "Notice the symmetry in the $\\cot^{-1}(xz)$ piece: in $F_x$ the numerator is $-z$, and in $F_z$ the numerator is $-x$ — it's always the OTHER letter!",
+            "reelIdx": 4
       }
-    ],
+],
     "practice": [
       {
         "problem": "Similar Problem 1: Verify that u(x,t) = sin(x−ct) + cos(x+ct) satisfies the 1D wave equation.",
@@ -5049,131 +5091,163 @@
       "فرق المجال: $\\tanh^{-1}(u)$ و $\\coth^{-1}(u)$ لهما نفس المشتقة $\\frac{1}{1-u^2}$ لكن على مجالين مختلفين."
     ],
     "examples": [
-      {
+    {
         "title": "مثال 1.1 — متطابقة اللوغاريتم و tan⁻¹ ومعادلة لابلاس (P46–P47)",
         "problem": "للدالة $f(x,y) = \\ln\\sqrt{x^2+y^2} + \\tan^{-1}(y/x)$، أثبت أن $xf_x + yf_y = 1$ و $f_{xx} + f_{yy} = 0$.",
         "steps": [
-          "حوّل $\\ln\\sqrt{u}$ إلى $\\frac{1}{2}\\ln(u)$ للتخلص من الجذر: $$f(x,y) = \\frac{1}{2}\\ln(x^2+y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
-          "حساب $f_x$: $$f_x = \\frac{x-y}{x^2+y^2}$$",
-          "حساب $f_y$: $$f_y = \\frac{x+y}{x^2+y^2}$$",
-          "إثبات المتطابقة الأولى: $$xf_x + yf_y = \\frac{x^2-xy+xy+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
-          "حساب $f_{xx}$ و $f_{yy}$ بقاعدة القسمة: $$f_{xx} = \\frac{-x^2+2xy+y^2}{(x^2+y^2)^2}, \\qquad f_{yy} = \\frac{x^2-2xy-y^2}{(x^2+y^2)^2}$$",
-          "جمعهما يعطي $f_{xx}+f_{yy}=0\\;\\checkmark$."
+            "<strong>تخيّل المشتقة الجزئية مثل زر التجميد:</strong> عندما نشتق بالنسبة لـ $x$ (نحسب $f_x$) نجمّد $y$ ونعامله كرقم عادي (مثل $5$). وعندما نحسب $f_y$ نجمّد $x$.",
+            "<strong>بسّط الجذر التربيعي قبل الاشتقاق!</strong> من قانون اللوغاريتم $\\ln(\\sqrt{A}) = \\frac{1}{2}\\ln(A)$: $$f(x,y) = \\frac{1}{2}\\ln(x^2 + y^2) + \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)$$",
+            "<strong>مشتقة الجزء الأول بالنسبة لـ $x$:</strong> قاعدة اللوغاريتم هي $\\frac{\\text{مشتقة ما بداخله}}{\\text{ما بداخله}}$. مشتقة $x^2+y^2$ بالنسبة لـ $x$ هي $2x$ (لأن $y^2$ مجمّد): $$\\frac{1}{2}\\cdot\\frac{2x}{x^2+y^2} = \\frac{x}{x^2+y^2}$$ (الـ $2$ في البسط والمقام يُختصران!)",
+            "<strong>مشتقة الجزء الثاني بالنسبة لـ $x$:</strong> قاعدة $\\tan^{-1}(w)$ هي $\\frac{w'}{1+w^2}$. هنا $w=\\frac{y}{x}=yx^{-1}$، ومشتقته بالنسبة لـ $x$ هي $-\\frac{y}{x^2}$: $$\\frac{-y/x^2}{1+y^2/x^2} = \\frac{-y/x^2}{(x^2+y^2)/x^2} = -\\frac{y}{x^2+y^2}$$ (ضربنا البسط والمقام في $x^2$ للتخلص من الكسور الداخلية!)",
+            "<strong>اجمع الجزأين لإيجاد $f_x$:</strong> المقام نفسه! $$f_x = \\frac{x - y}{x^2 + y^2}$$",
+            "<strong>كرر نفس الفكرة لإيجاد $f_y$ (نجمّد $x$):</strong> <br>• الجزء الأول: $\\frac{y}{x^2+y^2}$ <br>• الجزء الثاني: $w'_y = \\frac{1}{x}$ فيعطي $\\frac{x}{x^2+y^2}$ <br>• الجمع: $$f_y = \\frac{x + y}{x^2 + y^2}$$",
+            "<strong>إثبات المتطابقة الأولى ($xf_x + yf_y = 1$):</strong> $$xf_x + yf_y = \\frac{x(x-y) + y(x+y)}{x^2+y^2} = \\frac{x^2 - xy + xy + y^2}{x^2+y^2} = \\frac{x^2+y^2}{x^2+y^2} = 1\\;\\checkmark$$",
+            "<strong>إيجاد $f_{xx}$ (اشتق $f_x$ بالنسبة لـ $x$ بقاعدة القسمة):</strong> $N=x-y$ ($N'=1$)، $D=x^2+y^2$ ($D'=2x$): $$f_{xx} = \\frac{(1)(x^2+y^2) - (x-y)(2x)}{(x^2+y^2)^2} = \\frac{y^2 - x^2 + 2xy}{(x^2+y^2)^2}$$",
+            "<strong>إيجاد $f_{yy}$ (اشتق $f_y$ بالنسبة لـ $y$ بقاعدة القسمة):</strong> $N=x+y$ ($N'=1$)، $D=x^2+y^2$ ($D'=2y$): $$f_{yy} = \\frac{(1)(x^2+y^2) - (x+y)(2y)}{(x^2+y^2)^2} = \\frac{x^2 - y^2 - 2xy}{(x^2+y^2)^2}$$",
+            "<strong>إثبات معادلة لابلاس ($f_{xx} + f_{yy} = 0$):</strong> كل حد يلغي نظيره المعاكس تماماً! $$f_{xx} + f_{yy} = \\frac{(y^2-x^2+2xy)+(x^2-y^2-2xy)}{(x^2+y^2)^2} = 0\\;\\checkmark$$"
         ],
         "result": "$$xf_x + yf_y = 1 \\quad \\text{و} \\quad f_{xx} + f_{yy} = 0$$",
-        "tip": "التخلص من الجذر أولاً يختصر نصف الجبر!",
+        "tip": "دائماً أخرج $\\frac{1}{2}$ من $\\ln\\sqrt{x^2+y^2}$ قبل أن تبدأ الاشتقاق — هذه الخطوة تختصر نصف الحسابات!",
         "reelIdx": 0
-      },
-      {
+    },
+    {
         "title": "مثال 1.2 — متطابقة نسبة المشتقات الجزئية (P47)",
         "problem": "للدالة $z_1 = \\sin(xy)$، أثبت أن $\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$.",
         "steps": [
-          "نشتق بالنسبة لـ $x$: $\\frac{\\partial z_1}{\\partial x} = y\\cos(xy)$.",
-          "نشتق بالنسبة لـ $y$: $\\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$.",
-          "نقسم الأولى على $y$ والثانية على $x$: كلتاهما تساويان $\\cos(xy)\\;\\checkmark$."
+            "<strong>المطلوب ببساطة:</strong> إثبات أن $\\frac{1}{y}\\frac{\\partial z_1}{\\partial x}$ و$\\frac{1}{x}\\frac{\\partial z_1}{\\partial y}$ كلاهما يساوي $\\cos(xy)$.",
+            "<strong>الخطوة 1 — احسب $\\frac{\\partial z_1}{\\partial x}$ (جمّد $y$):</strong> تخيّل $y$ رقماً مثل $5$، فتصبح الدالة $\\sin(5x)$ ومشتقتها $5\\cos(5x)$. إذن: $$\\frac{\\partial z_1}{\\partial x} = y\\cos(xy)$$",
+            "<strong>الخطوة 2 — اقسم على $y$:</strong> $$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{y}\\cdot y\\cos(xy) = \\cos(xy)$$",
+            "<strong>الخطوة 3 — احسب $\\frac{\\partial z_1}{\\partial y}$ (جمّد $x$):</strong> الآن تخيّل $x$ رقماً ثابتاً: $$\\frac{\\partial z_1}{\\partial y} = x\\cos(xy)$$",
+            "<strong>الخطوة 4 — اقسم على $x$:</strong> $$\\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\frac{1}{x}\\cdot x\\cos(xy) = \\cos(xy)$$",
+            "<strong>المقارنة:</strong> الأطراف الثلاثة متساوية تماماً وتساوي $\\cos(xy)$. $\\checkmark$"
         ],
         "result": "$$\\frac{1}{y}\\frac{\\partial z_1}{\\partial x} = \\frac{1}{x}\\frac{\\partial z_1}{\\partial y} = \\cos(xy)$$",
-        "tip": "الدوال المتناظرة في $x$ و $y$ غالباً ما تعطي نسباً متساوية هكذا.",
+        "tip": "لأن $x$ و$y$ موجودان بشكل متناظر في $xy$، تبديل $x \\leftrightarrow y$ يعطيك المشتقة الثانية فوراً!",
         "reelIdx": 1
-      },
-      {
+    },
+    {
         "title": "مثال 1.3 — مشتقات الدوال الزائدية و cot⁻¹ (P48)",
         "problem": "أوجد $f_x$ و $f_y$ للدالة $f(x,y) = \\cot^{-1}(x/y) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$.",
         "steps": [
-          "قواعد الاشتقاق: $(\\cot^{-1}u)'=-\\frac{1}{1+u^2}$، $(\\tanh u)'=\\operatorname{sech}^2 u$، $(\\operatorname{sech} u)'=-\\operatorname{sech} u\\tanh u$.",
-          "المشتقة بالنسبة لـ $x$: $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
-          "المشتقة بالنسبة لـ $y$: $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
+            "<strong>قسّم الدالة إلى 3 ألغاز صغيرة مستقلة:</strong> $$f(x,y) = \\cot^{-1}\\!\\left(\\frac{x}{y}\\right) + x\\tanh(2y) + \\operatorname{sech}(x^2y)$$",
+            "<strong>القواعد الثلاث المستخدمة:</strong> <br>• $(\\cot^{-1} w)' = -\\frac{w'}{1+w^2}$ <br>• $(\\tanh w)' = \\operatorname{sech}^2(w)\\cdot w'$ <br>• $(\\operatorname{sech} w)' = -\\operatorname{sech}(w)\\tanh(w)\\cdot w'$",
+            "<strong>أولاً — إيجاد $f_x$ (نجمّد $y$):</strong>",
+            "• الجزء 1: $w=\\frac{x}{y}$ إذن $w'_x = \\frac{1}{y}$، والنتيجة $-\\frac{1/y}{1+x^2/y^2} = -\\frac{y}{x^2+y^2}$.",
+            "• الجزء 2: لأن $\\tanh(2y)$ ثابت بالنسبة لـ $x$، مشتقة $x\\tanh(2y)$ هي ببساطة $+\\tanh(2y)$.",
+            "• الجزء 3: مشتقة $x^2y$ بالنسبة لـ $x$ هي $2xy$، فتصبح $-2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$.",
+            "<strong>الجمع لـ $f_x$:</strong> $$f_x = -\\frac{y}{x^2+y^2} + \\tanh(2y) - 2xy\\operatorname{sech}(x^2y)\\tanh(x^2y)$$",
+            "<strong>ثانياً — إيجاد $f_y$ (نجمّد $x$):</strong>",
+            "• الجزء 1: $w'_y = -\\frac{x}{y^2}$، انتبه للسالبين معاً! $(-)(-)=+$، فتصبح $+\\frac{x}{x^2+y^2}$.",
+            "• الجزء 2: يبقى $x$ ثابتاً ومشتقة $\\tanh(2y)$ هي $2\\operatorname{sech}^2(2y)$، فتصبح $+2x\\operatorname{sech}^2(2y)$.",
+            "• الجزء 3: مشتقة $x^2y$ بالنسبة لـ $y$ هي $x^2$، فتصبح $-x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$.",
+            "<strong>الجمع لـ $f_y$:</strong> $$f_y = \\frac{x}{x^2+y^2} + 2x\\operatorname{sech}^2(2y) - x^2\\operatorname{sech}(x^2y)\\tanh(x^2y)$$"
         ],
         "result": "المشتقات الجزئية مطابقة تماماً للصفحة P48.",
-        "tip": "اضرب بسط ومقام الكسر الأول بـ $y^2$ لتبسيطه بسرعة!",
+        "tip": "انتبه لإشارة الجزء الأول في $f_y$: سالب من $\\cot^{-1}$ وسالب من مشتقة $1/y$ يعطيان موجباً $+\\frac{x}{x^2+y^2}$!",
         "reelIdx": 1
-      },
-      {
+    },
+    {
         "title": "مثال 2.1 — المشتقات الثانية لـ tan⁻¹ ومعادلة لابلاس (P48–P49)",
         "problem": "للدالة $z = \\tan^{-1}(y/x)$، احسب $z_{xx}, z_{yy}, z_{xy}, z_{yx}$ وتحقق من معادلة لابلاس.",
         "steps": [
-          "المشتقات الأولى: $z_x = -\\frac{y}{x^2+y^2}$ و $z_y = \\frac{x}{x^2+y^2}$.",
-          "المشتقات الثانية النقية: $z_{xx} = \\frac{2xy}{(x^2+y^2)^2}$ و $z_{yy} = -\\frac{2xy}{(x^2+y^2)^2}$.",
-          "التحقق من لابلاس: $z_{xx}+z_{yy}=0\\;\\checkmark$.",
-          "المشتقات المختلطة: $z_{xy}=z_{yx}=\\frac{y^2-x^2}{(x^2+y^2)^2}\\;\\checkmark$."
+            "<strong>القاعدة الأساسية:</strong> $(\\tan^{-1} w)' = \\frac{w'}{1+w^2}$، وهنا $w=\\frac{y}{x}$ فيكون $1+w^2 = \\frac{x^2+y^2}{x^2}$.",
+            "<strong>الخطوة 1 — $z_x$ (جمّد $y$):</strong> $w'_x = -\\frac{y}{x^2}$، وبعد ضرب البسط والمقام في $x^2$: $$z_x = -\\frac{y}{x^2+y^2}$$",
+            "<strong>الخطوة 2 — $z_y$ (جمّد $x$):</strong> $w'_y = \\frac{1}{x}$، وبعد الضرب في $x^2$: $$z_y = +\\frac{x}{x^2+y^2}$$",
+            "<strong>الخطوة 3 — $z_{xx}$:</strong> اكتب $z_x = -y(x^2+y^2)^{-1}$ واشتق بالنسبة لـ $x$: $$z_{xx} = +y(x^2+y^2)^{-2}(2x) = \\frac{2xy}{(x^2+y^2)^2}$$",
+            "<strong>الخطوة 4 — $z_{yy}$:</strong> اكتب $z_y = x(x^2+y^2)^{-1}$ واشتق بالنسبة لـ $y$: $$z_{yy} = -x(x^2+y^2)^{-2}(2y) = -\\frac{2xy}{(x^2+y^2)^2}$$",
+            "<strong>فحص معادلة لابلاس:</strong> $$z_{xx} + z_{yy} = \\frac{2xy}{(x^2+y^2)^2} - \\frac{2xy}{(x^2+y^2)^2} = 0\\;\\checkmark$$",
+            "<strong>الخطوة 5 — $z_{xy}$ بقاعدة القسمة:</strong> $$z_{xy} = \\frac{(-1)(x^2+y^2) - (-y)(2y)}{(x^2+y^2)^2} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$",
+            "<strong>الخطوة 6 — $z_{yx}$ بقاعدة القسمة:</strong> $$z_{yx} = \\frac{(1)(x^2+y^2) - (x)(2x)}{(x^2+y^2)^2} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$ متطابقتان تماماً! $z_{xy} = z_{yx}\\;\\checkmark$"
         ],
         "result": "$$z_{xx}+z_{yy}=0, \\qquad z_{xy}=z_{yx}=\\frac{y^2-x^2}{(x^2+y^2)^2}$$",
-        "tip": "تذكّر أن $\\tan^{-1}(y/x)$ دالة توافقية دائماً!",
+        "tip": "كتابة الكسر بصيغة أس سالب $(x^2+y^2)^{-1}$ عند حساب $z_{xx}$ و$z_{yy}$ أسرع بكثير من قاعدة القسمة وتمنع أخطاء الإشارة.",
         "reelIdx": 2
-      },
-      {
+    },
+    {
         "title": "مثال 2.2 — إثبات معادلة الموجة أحادية البعد (P49–P50)",
         "problem": "أثبت أن $u(x,t) = \\cosh(x-ct) + \\sinh(x+ct)$ تحقق $u_{tt} = c^2 u_{xx}$.",
         "steps": [
-          "الاشتقاق مرتين بالنسبة لـ $x$: $$u_{xx} = \\cosh(x-ct) + \\sinh(x+ct) = u$$",
-          "الاشتقاق مرتين بالنسبة لـ $t$: $$u_{tt} = c^2\\big[\\cosh(x-ct)+\\sinh(x+ct)\\big] = c^2 u$$",
-          "المقارنة: $u_{tt} = c^2 u_{xx}\\;\\checkmark$."
+            "<strong>الهدف ببساطة:</strong> نثبت أن $u_{tt} = c^2 u_{xx}$ (نشتق مرتين في $t$ ومرتين في $x$ ثم نقارن!).",
+            "<strong>قاعدة سريعة للدوال الزائدية:</strong> لا توجد إشارة سالبة أبداً! $(\\cosh w)' = +\\sinh(w)\\cdot w'$ و$(\\sinh w)' = +\\cosh(w)\\cdot w'$.",
+            "<strong>المشتقات بالنسبة لـ $x$ (مشتقة الداخل $= 1$):</strong> $$u_x = \\sinh(x-ct) + \\cosh(x+ct) \\implies u_{xx} = \\cosh(x-ct) + \\sinh(x+ct)$$",
+            "<strong>المشتقة الأولى بالنسبة لـ $t$:</strong> يخرج $-c$ من القوس الأول و$+c$ من الثاني: $$u_t = -c\\sinh(x-ct) + c\\cosh(x+ct)$$",
+            "<strong>المشتقة الثانية بالنسبة لـ $t$:</strong> يخرج $-c$ ثانيةً فيصبح $(-c)^2 = +c^2$! $$u_{tt} = c^2\\cosh(x-ct) + c^2\\sinh(x+ct) = c^2 u_{xx}\\;\\checkmark$$"
         ],
         "result": "$$u_{tt} = c^2 u_{xx} \\quad (\\text{متحققة! }\\checkmark)$$",
-        "tip": "أي دالة بصيغة $g(x-ct)+h(x+ct)$ تحقق معادلة الموجة!",
+        "tip": "الاشتقاق مرتين بالنسبة لـ $t$ يحوّل كلاً من $(-c)$ و$(+c)$ إلى $+c^2$ دائماً.",
         "reelIdx": 2
-      },
-      {
+    },
+    {
         "title": "مثال 3.1 — معدل تغير حجم الأسطوانة (P50)",
         "problem": "أسطوانة $r(t)=2+t^2+\\sin t$ و $h(t)=3+\\ln(t+1)+\\cosh t$. أوجد $\\frac{dV}{dt}$ عند $t=0$.",
         "steps": [
-          "الأبعاد عند $t=0$: $r(0)=2\\text{ cm}$ و $h(0)=4\\text{ cm}$.",
-          "المعدلات عند $t=0$: $\\dot{r}(0)=1\\text{ cm/s}$ و $\\dot{h}(0)=1\\text{ cm/s}$.",
-          "قاعدة السلسلة: $$\\frac{dV}{dt} = 2\\pi(2)(4)(1) + \\pi(2)^2(1) = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$"
+            "<strong>الفكرة ببساطة:</strong> أسطوانة يتغيّر نصف قطرها وارتفاعها مع الزمن $t$، ونريد معرفة سرعة تغيّر حجمها $V=\\pi r^2 h$ عند $t=0$.",
+            "<strong>قاعدة السلسلة:</strong> $$\\frac{dV}{dt} = 2\\pi r h\\,r'(t) + \\pi r^2\\,h'(t)$$",
+            "<strong>قيم نصف القطر عند $t=0$:</strong> <br>• $r(0) = 2 + 0 + \\sin(0) = 2$ <br>• $r'(t) = 2t + \\cos(t) \\implies r'(0) = 0 + 1 = 1$",
+            "<strong>قيم الارتفاع عند $t=0$:</strong> <br>• $h(0) = 3 + \\ln(1) + \\cosh(0) = 3 + 0 + 1 = 4$ <br>• $h'(t) = \\frac{1}{t+1} + \\sinh(t) \\implies h'(0) = 1 + 0 = 1$",
+            "<strong>التعويض والجمع:</strong> <br>• الجزء الأول: $2\\pi(2)(4)(1) = 16\\pi$ <br>• الجزء الثاني: $\\pi(2)^2(1) = 4\\pi$ $$\\left.\\frac{dV}{dt}\\right|_{t=0} = 16\\pi + 4\\pi = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$"
         ],
         "result": "$$\\left.\\frac{dV}{dt}\\right|_{t=0} = 20\\pi \\approx 62.83\\text{ cm}^3/\\text{s}$$",
-        "tip": "اكتب القيم الأربع أولاً قبل التعويض.",
+        "tip": "تذكّر القيم عند الصفر: $\\sin 0 = 0$، $\\cos 0 = 1$، $\\sinh 0 = 0$، $\\cosh 0 = 1$، $\\ln 1 = 0$.",
         "reelIdx": 3
-      },
-      {
+    },
+    {
         "title": "مثال 3.2 — معدلات تغير حجم ومساحة الصندوق (P51)",
         "problem": "صندوق $L=13, W=9, H=5$ بمعدلات $\\dot{L}=+2, \\dot{W}=-4, \\dot{H}=+2$. أوجد $\\frac{dV}{dt}$ و $\\frac{dS}{dt}$.",
         "steps": [
-          "معدل تغير الحجم: $$\\frac{dV}{dt} = (45)(2)+(65)(-4)+(117)(2) = +64\\text{ cm}^3/\\text{s}$$",
-          "معدل تغير المساحة السطحية: $$\\frac{dS}{dt} = 2(14)(2)+2(18)(-4)+2(22)(2) = 0\\text{ cm}^2/\\text{s}$$"
+            "<strong>نرتّب المعطيات بوضوح:</strong> <br>• الأبعاد الحالية: $L=13,\\; W=9,\\; H=5\\text{ cm}$ <br>• معدلات التغيّر: $\\dot{L}=+2$، $\\dot{W}=-4$ (ينكمش!)، $\\dot{H}=+2\\text{ cm/s}$.",
+            "<strong>أولاً — معدل تغيّر الحجم ($V = LWH$):</strong> نشتق حرفاً واحداً في كل مرة: $$\\frac{dV}{dt} = \\dot{L}WH + L\\dot{W}H + LW\\dot{H}$$",
+            "• $(+2)(9)(5) = +90$ <br>• $(13)(-4)(5) = -260$ <br>• $(13)(9)(+2) = +234$ $$\\frac{dV}{dt} = 90 - 260 + 234 = +64\\text{ cm}^3/\\text{s}$$",
+            "<strong>ثانياً — معدل تغيّر المساحة السطحية ($S = 2(LW+LH+WH)$):</strong> <br>• زوج $LW$: $(2)(9)+(13)(-4) = 18-52 = -34$ <br>• زوج $LH$: $(2)(5)+(13)(2) = 10+26 = +36$ <br>• زوج $WH$: $(-4)(5)+(9)(2) = -20+18 = -2$",
+            "<strong>الجمع والضرب في 2:</strong> $$\\frac{dS}{dt} = 2(-34 + 36 - 2) = 2(0) = 0\\text{ cm}^2/\\text{s}$$ (المساحة السطحية ثابتة لحظياً!)"
         ],
         "result": "$$\\frac{dV}{dt}=+64\\text{ cm}^3/\\text{s}, \\qquad \\frac{dS}{dt}=0\\text{ cm}^2/\\text{s}$$",
-        "tip": "لا تنسَ إشارة السالب للأبعاد المتناقصة مثل $\\dot{W}=-4$.",
+        "tip": "لا تنسَ الإشارة السالبة في $\\dot{W} = -4$ — العرض يتناقص، لذا كل حد فيه $\\dot{W}$ يُطرح!",
         "reelIdx": 3
-      },
-      {
+    },
+    {
         "title": "مثال 3.3 — المشتقة المختلطة بقاعدة السلسلة (P51–P52)",
         "problem": "لتكن $w=f(x,y)$ حيث $x=u\\sin^2 v$ و $y=u\\cos^2 v$. أوجد $w_u$ و $w_{uv}$.",
         "steps": [
-          "مشتقات التحويل: $x_u=\\sin^2 v$، $y_u=\\cos^2 v$، $x_v=u\\sin(2v)$، $y_v=-u\\sin(2v)$.",
-          "المشتقة الأولى: $w_u = f_x\\sin^2 v + f_y\\cos^2 v$.",
-          "المشتقة الثانية بالنسبة لـ $v$: $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$"
+            "<strong>ارسم خريطة المتغيرات:</strong> $w$ تعتمد على $(x,y)$ وكلٌّ منهما يعتمد على $(u,v)$.",
+            "<strong>احسب المشتقات الصغيرة الأربعة لـ $x$ و$y$:</strong> <br>• $x_u = \\sin^2 v$، $y_u = \\cos^2 v$ <br>• $x_v = 2u\\sin v\\cos v = u\\sin(2v)$ <br>• $y_v = -2u\\sin v\\cos v = -u\\sin(2v)$",
+            "<strong>أوجد $w_u$ بقاعدة السلسلة:</strong> $$w_u = f_x\\sin^2 v + f_y\\cos^2 v$$",
+            "<strong>اشتق $w_u$ بالنسبة لـ $v$ بقاعدة الضرب:</strong> <br>• $\\frac{\\partial f_x}{\\partial v} = f_{xx}x_v + f_{xy}y_v = u\\sin(2v)(f_{xx}-f_{xy})$ <br>• $\\frac{\\partial f_y}{\\partial v} = f_{yx}x_v + f_{yy}y_v = u\\sin(2v)(f_{xy}-f_{yy})$ <br>• $(\\sin^2 v)' = +\\sin(2v)$ و$(\\cos^2 v)' = -\\sin(2v)$",
+            "<strong>اجمع الحدود المتشابهة:</strong> $$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$"
         ],
         "result": "$$w_{uv} = u\\sin(2v)\\big[f_{xx}\\sin^2 v - f_{yy}\\cos^2 v + f_{xy}(\\cos^2 v - \\sin^2 v)\\big] + \\sin(2v)(f_x - f_y)$$",
-        "tip": "استعمل $2\\sin v\\cos v = \\sin(2v)$ لتبسيط الحدود.",
+        "tip": "استبدال $2\\sin v\\cos v$ بـ $\\sin(2v)$ يجعل التجميع في الخطوة الأخيرة أسهل وأوضح بكثير!",
         "reelIdx": 4
-      },
-      {
+    },
+    {
         "title": "مثال 4.1 — سطح ضمني عند (0, 1, 1) (P52)",
         "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ و $\\frac{\\partial z}{\\partial y}$ للمعادلة $x^3+y^3+z^3+6xyz=1$ عند $(0,1,1)$.",
         "steps": [
-          "نحسب $F_x=3x^2+6yz$، $F_y=3y^2+6xz$، $F_z=3z^2+6xy$.",
-          "نعوّض $(0,1,1)$: $F_x=6$، $F_y=3$، $F_z=3$.",
-          "النتيجة: $$\\frac{\\partial z}{\\partial x}=-\\frac{6}{3}=-2, \\qquad \\frac{\\partial z}{\\partial y}=-\\frac{3}{3}=-1$$"
+            "<strong>انقل كل شيء للطرف الأيسر لتعريف $F(x,y,z)=0$:</strong> $$F(x,y,z) = x^3 + y^3 + z^3 + 6xyz - 1 = 0$$",
+            "<strong>قوانين الاشتقاق الضمني (لا تنسَ السالب!):</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z}$$",
+            "<strong>احسب المشتقات الجزئية الثلاث:</strong> <br>• $F_x = 3x^2 + 6yz$ <br>• $F_y = 3y^2 + 6xz$ <br>• $F_z = 3z^2 + 6xy$",
+            "<strong>عوّض النقطة $(0,1,1)$ مباشرةً:</strong> <br>• $F_x(0,1,1) = 0 + 6 = 6$ <br>• $F_y(0,1,1) = 3 + 0 = 3$ <br>• $F_z(0,1,1) = 3 + 0 = 3$",
+            "<strong>اقسم مع الإشارة السالبة:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{6}{3} = -2, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{3}{3} = -1$$"
         ],
         "result": "$$\\frac{\\partial z}{\\partial x}=-2, \\qquad \\frac{\\partial z}{\\partial y}=-1$$",
-        "tip": "راجع إشارة السالب أمام الكسر بعد التعويض.",
+        "tip": "تعويض النقطة قبل القسمة أسهل وأسرع ويمنع الأخطاء الجبرية.",
         "reelIdx": 4
-      },
-      {
+    },
+    {
         "title": "مثال 4.2 — سطح ضمني زائدي وعكسي (P53)",
         "problem": "أوجد $\\frac{\\partial z}{\\partial x}$ للمعادلة $x\\cosh z + y\\tanh z + \\cot^{-1}(xz) = 2$.",
         "steps": [
-          "نكتب $F = x\\cosh z + y\\tanh z + \\cot^{-1}(xz) - 2 = 0$.",
-          "البسط: $F_x = \\cosh z - \\frac{z}{1+x^2z^2}$.",
-          "المقام: $F_z = x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}$.",
-          "نطبق $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
+            "<strong>انقل الـ $2$ للطرف الأيسر:</strong> $$F(x,y,z) = x\\cosh(z) + y\\tanh(z) + \\cot^{-1}(xz) - 2 = 0$$",
+            "<strong>نحتاج فقط $F_x$ و$F_z$ للقانون:</strong> $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
+            "<strong>احسب $F_x$ (جمّد $y$ و$z$):</strong> $$F_x = \\cosh(z) + 0 - \\frac{z}{1 + x^2z^2} - 0 = \\cosh(z) - \\frac{z}{1 + x^2z^2}$$",
+            "<strong>احسب $F_z$ (جمّد $x$ و$y$):</strong> $$F_z = x\\sinh(z) + y\\operatorname{sech}^2(z) - \\frac{x}{1 + x^2z^2}$$",
+            "<strong>عوّض في القانون مع السالب في البداية:</strong> $$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z - \\frac{z}{1 + x^2z^2}}{x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1 + x^2z^2}}$$"
         ],
         "result": "$$\\frac{\\partial z}{\\partial x} = -\\frac{\\cosh z - \\frac{z}{1+x^2z^2}}{x\\sinh z + y\\operatorname{sech}^2 z - \\frac{x}{1+x^2z^2}}$$",
-        "tip": "انتبه لإشارة السالب في مشتقة $\\cot^{-1}(u)$.",
+        "tip": "لاحظ التناظر في مشتقة $\\cot^{-1}(xz)$: في $F_x$ البسط هو $-z$ وفي $F_z$ البسط هو $-x$ دائماً!",
         "reelIdx": 4
-      }
-    ],
+    }
+],
     "practice": [
       {
         "problem": "تمرين مشابه 1: تحقّق أن $u(x,t) = \\sin(x-ct) + \\cos(x+ct)$ تحقق معادلة الموجة أحادية البعد.",
