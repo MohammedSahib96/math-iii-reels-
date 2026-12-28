@@ -1,11 +1,19 @@
 1
-00:00:00,000 --> 00:00:33,250
-Hyperbolic rule: cosh and sinh NEVER flip sign! (cosh w)' = +sinh(w)·w'.
+00:00:00,000 --> 00:01:14,410
+Unlike sin/cos, cosh & sinh NEVER flip signs! Prove u_tt = c²·u_xx.
 
 2
-00:00:33,250 --> 00:01:01,890
-w'_x = +1 on both terms, so u_xx returns the exact original u!
+00:01:14,410 --> 00:02:08,940
+Freeze t and c! Inside derivatives: (x−ct)'_x = 1−0 = +1, (x+ct)'_x = 1+0 = +1.
 
 3
-00:01:01,890 --> 00:01:35,070
-Both (−c)² and (+c)² become +c², so u_tt = c² u_xx ✓!
+00:02:08,940 --> 00:03:00,030
+Differentiate again in x (both w' = +1). We get back u itself! Multiply by c².
+
+4
+00:03:00,030 --> 00:03:50,790
+Freeze x and c! Now (x−ct)'_t = 0−c = −c and (x+ct)'_t = 0+c = +c.
+
+5
+00:03:50,790 --> 00:04:48,200
+(−c)(−c) = +c² and (+c)(+c) = +c²! Factor out c² → exact match with c²u_xx!
