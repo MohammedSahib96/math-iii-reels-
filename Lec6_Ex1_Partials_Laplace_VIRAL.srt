@@ -1,27 +1,19 @@
 1
-00:00:00,000 --> 00:00:12,340
-Differentiate all three terms w.r.t. x.
+00:00:00,000 --> 00:00:40,210
+Recall the 3 chain-rule formulas — watch the minus signs on cot⁻¹ and csch!
 
 2
-00:00:12,340 --> 00:00:24,680
-Watch the minus signs on cot⁻¹ and csch!
+00:00:40,210 --> 00:01:32,110
+Freeze y! Piece 1: w' = 2xy. Piece 3: w' = y (keep the minus sign!).
 
 3
-00:00:24,680 --> 00:00:31,275
-For y, the cot⁻¹ term flips positive!
+00:01:32,110 --> 00:02:34,740
+Multiply top & bottom by y² to clear the double fraction → −y/(x² + y²)!
 
 4
-00:00:31,275 --> 00:00:37,870
-Complete partial f_y!
+00:02:34,740 --> 00:03:37,380
+Freeze x! (−)(−x/y²) flips to +x/y²! Multiply top & bottom by y² → +x/(x²+y²)!
 
 5
-00:00:37,870 --> 00:00:50,382
-Twice in x gives -4u.
-
-6
-00:00:50,382 --> 00:01:00,392
-Twice in y gives +4u.
-
-7
-00:01:00,392 --> 00:01:09,150
-Sum = 0. Laplace verified!
+00:03:37,380 --> 00:04:36,140
+Piece 1: w'_y = x². Piece 2: +x/(x²+y²). Piece 3: −x csch(xy)coth(xy)!
