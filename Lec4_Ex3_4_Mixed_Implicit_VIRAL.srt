@@ -1,23 +1,11 @@
 1
-00:00:00,000 --> 00:00:12,290
-x = u sin²v and y = u cos²v.
+00:00:00,000 --> 00:00:35,260
+4 baby derivatives + 2sin(v)cos(v) = sin(2v) → clean factored w_uv!
 
 2
-00:00:12,290 --> 00:00:24,580
-So w_u = f_x sin²v + f_y cos²v.
+00:00:35,260 --> 00:01:15,150
+Shortcut: ∂z/∂x = −F_x/F_z = −6/3 = −2, ∂z/∂y = −F_y/F_z = −3/3 = −1!
 
 3
-00:00:24,580 --> 00:00:35,490
-Both trig derivatives share sin(2v).
-
-4
-00:00:35,490 --> 00:00:46,400
-Factor sin(2v) out for the exact mixed partial!
-
-5
-00:00:46,400 --> 00:01:00,220
-Ex 4.1 at (0,1,1): z_x = -2 and z_y = -1.
-
-6
-00:01:00,220 --> 00:01:14,040
-Ex 4.2: apply -F_x / F_z cleanly!
+00:01:15,150 --> 00:01:54,200
+For w = xz: w'_x = z (in F_x) and w'_z = x (in F_z). Put −F_x/F_z!
