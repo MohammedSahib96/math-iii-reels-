@@ -1,11 +1,31 @@
 1
-00:00:00,000 --> 00:00:35,260
-4 baby derivatives + 2sin(v)cos(v) = sin(2v) → clean factored w_uv!
+00:00:00,000 --> 00:01:28,900
+2sin(v)cos(v) = sin(2v)! Pre-compute x_u, y_u, x_v, y_v then write w_u.
 
 2
-00:00:35,260 --> 00:01:15,150
-Shortcut: ∂z/∂x = −F_x/F_z = −6/3 = −2, ∂z/∂y = −F_y/F_z = −3/3 = −1!
+00:01:28,900 --> 00:02:31,160
+Differentiate f_x and f_y with respect to v via chain rule! (sin²v)' = +sin(2v), (cos²v)' = −sin(2v).
 
 3
-00:01:15,150 --> 00:01:54,200
-For w = xz: w'_x = z (in F_x) and w'_z = x (in F_z). Put −F_x/F_z!
+00:02:31,160 --> 00:03:32,850
+cos²v − sin²v = cos(2v)! Factor u·sin(2v) and sin(2v) cleanly.
+
+4
+00:03:32,850 --> 00:04:53,300
+Move 1 to left → F = 0. Freeze the other two letters for each partial!
+
+5
+00:04:53,300 --> 00:05:47,050
+F_x = 0+6 = 6, F_y = 3+0 = 3, F_z = 3+0 = 3 → −6/3 = −2, −3/3 = −1!
+
+6
+00:05:47,050 --> 00:06:30,790
+Move 2 left → F = 0. For F_x, w = xz gives w'_x = z!
+
+7
+00:06:30,790 --> 00:07:38,210
+w = xz now gives w'_z = x! Notice the symmetry with w'_x = z.
+
+8
+00:07:38,210 --> 00:08:17,440
+Put F_x on top, F_z on bottom, and a BIG minus sign in front! All of Lec 4 done!
